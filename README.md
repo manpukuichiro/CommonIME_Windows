@@ -84,9 +84,10 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 - **最近アプリ**: https://play.google.com/store/apps/details?id=com.manpukuichiro.recentapp  
   MRU アルゴリズムによる端末内アプリの並び替えを行うランチャーアプリです。
 - **横書き青空文庫**:
-  - Android 版（Google Play）: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader
-  - ブラウザ版: https://manpukuichiro.github.io/aozora-yokogaki/
-  - CommonIME とほぼ共通の変換コアを使って、自動ルビ振り機能を実装しています。
+  - Android 版（Google Play）: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader  
+    CommonIME とほぼ共通の変換コアを使って、自動ルビ振り機能を実装しています。
+  - ブラウザ版: https://manpukuichiro.github.io/aozora-yokogaki/  
+    ※ 自動ルビ機能は本体には内蔵しておらず、ブラウザ拡張経由での対応となります。
 
 ---
 
