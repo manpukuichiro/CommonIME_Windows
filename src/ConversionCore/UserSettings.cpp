@@ -29,7 +29,7 @@ UserSettings UserSettings::Load(const std::filesystem::path& path) {
         if (file.peek() != EOF) return {};
         return {data[1] != 0, data[2] != 0, data[3] != 0,
                 static_cast<int>(data[4]), static_cast<int>(data[5]),
-                static_cast<int>(data[6]), data[7] != 0, false, 800, true, 0};
+                static_cast<int>(data[6]), data[7] != 0, false, 400, false, 0};
     }
     if (data[0] == 2) {
         file.read(reinterpret_cast<char*>(&data[8]), sizeof(std::uint32_t));
@@ -37,7 +37,7 @@ UserSettings UserSettings::Load(const std::filesystem::path& path) {
             file.peek() != EOF || data[8] > 1) return {};
         return {data[1] != 0, data[2] != 0, data[3] != 0,
                 static_cast<int>(data[4]), static_cast<int>(data[5]),
-                static_cast<int>(data[6]), data[7] != 0, data[8] != 0, 800, true, 0};
+                static_cast<int>(data[6]), data[7] != 0, data[8] != 0, 400, false, 0};
     }
     if (data[0] == 3) {
         file.read(reinterpret_cast<char*>(&data[8]), sizeof(std::uint32_t) * 3);
