@@ -3,6 +3,8 @@
 完全オフライン・単体 C++20 DLL（Windows Text Services Framework）で動作する、Windows 10 / 11 向け日本語 IME です。  
 外部クラウド API や Python ランタイムは実行時に一切使わず、辞書・Kneser-Ney 言語モデル・小型ニューラル／Transformer リランカーをすべてローカル C++20 で推論します。
 
+- **Android 版（Google Play）**: https://play.google.com/store/apps/details?id=com.manpukuichiro.commonime
+
 ---
 
 ## 主な特徴
