@@ -272,6 +272,7 @@ struct AppState final {
     ButtonControlState btn_clear{L"すべて消去…", ButtonKind::Danger, true};
     ButtonControlState btn_defaults{L"設定を初期値に戻す", ButtonKind::Secondary, false};
     ButtonControlState btn_licenses{L"OSS ライセンス…", ButtonKind::Secondary, false};
+    ButtonControlState btn_privacy{L"プライバシーポリシー…", ButtonKind::Secondary, false};
     ButtonControlState btn_close{L"閉じる", ButtonKind::Primary, false};
 
     ~AppState() {
@@ -1092,9 +1093,10 @@ void LayoutControls(AppState& state) {
     move(IDC_PREVIEW, 446, 194, 280, 388);
 
     // Footer bar (y=616..652)
-    move(IDC_DEFAULTS, 20, 620, 154, 34);
-    move(IDC_LICENSES, 182, 620, 122, 34);
-    move(IDC_STATUS, 314, 620, 318, 34);
+    move(IDC_DEFAULTS, 20, 620, 128, 34);
+    move(IDC_LICENSES, 156, 620, 118, 34);
+    move(IDC_PRIVACY, 282, 620, 148, 34);
+    move(IDC_STATUS, 438, 620, 198, 34);
     move(IDCANCEL, 644, 620, 96, 34);
     move(IDC_SAVE, 0, 0, 1, 1);
 
@@ -1217,8 +1219,8 @@ void PaintMainWindow(HWND hwnd, AppState& state) {
         if (!state.status_text.empty()) {
             brush->SetColor(ToD2DColor(state.status_is_error ? pal.danger_text : pal.muted));
             const D2D1_RECT_F status_rect = D2D1::RectF(
-                ScaleF(314.0f, dpi), ScaleF(620.0f, dpi),
-                ScaleF(632.0f, dpi), ScaleF(654.0f, dpi));
+                ScaleF(438.0f, dpi), ScaleF(620.0f, dpi),
+                ScaleF(636.0f, dpi), ScaleF(654.0f, dpi));
             rt->DrawTextW(
                 state.status_text.c_str(), static_cast<UINT32>(state.status_text.size()),
                 state.status_format.Get(), status_rect, brush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
@@ -1293,6 +1295,7 @@ void CreateChildControls(HWND window, HINSTANCE instance, AppState& state) {
 
     create_button(IDC_DEFAULTS, state.btn_defaults);
     create_button(IDC_LICENSES, state.btn_licenses);
+    create_button(IDC_PRIVACY, state.btn_privacy);
     // Keep IDC_STATUS & IDC_SAVE child handles for accessibility and UI test compatibility.
     state.status_hwnd = CreateWindowExW(
         0, L"STATIC", L"",
@@ -1307,16 +1310,17 @@ void CreateChildControls(HWND window, HINSTANCE instance, AppState& state) {
     create_button(IDCANCEL, state.btn_close, BS_DEFPUSHBUTTON);
 }
 
-void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
-    constexpr wchar_t kClassName[] = L"CommonIME.LicensesDialog";
-    struct LicenseDialogState final {
+void ShowInfoTextDialog(
+    HWND owner, UINT dpi, bool dark_mode, const wchar_t* title, const wchar_t* body_text) {
+    constexpr wchar_t kClassName[] = L"CommonIME.InfoTextDialog";
+    struct InfoDialogState final {
         bool closed = false;
         HFONT font = nullptr;
         HBRUSH bg_brush = nullptr;
         bool dark_mode = false;
     };
     const auto wnd_proc = [](HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) -> LRESULT {
-        auto* st = reinterpret_cast<LicenseDialogState*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
+        auto* st = reinterpret_cast<InfoDialogState*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
         if (msg == WM_NCCREATE) {
             const auto* cs = reinterpret_cast<const CREATESTRUCTW*>(lp);
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(cs->lpCreateParams));
@@ -1354,7 +1358,7 @@ void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
     wc.lpszClassName = kClassName;
     (void)RegisterClassExW(&wc);
 
-    LicenseDialogState dlg_state{};
+    InfoDialogState dlg_state{};
     dlg_state.dark_mode = dark_mode;
     dlg_state.bg_brush = CreateSolidBrush(dark_mode ? RGB(43, 43, 43) : RGB(255, 255, 255));
     dlg_state.font = CreateFontW(
@@ -1370,7 +1374,7 @@ void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
     const int y = owner_rect.top + ((owner_rect.bottom - owner_rect.top) - dlg_h) / 2;
 
     HWND dlg = CreateWindowExW(
-        WS_EX_DLGMODALFRAME, kClassName, L"日本語共通ライブ入力 — OSS ライセンス・出典",
+        WS_EX_DLGMODALFRAME, kClassName, title,
         WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE,
         x, y, dlg_w, dlg_h, owner, nullptr, instance, &dlg_state);
     if (dlg != nullptr) {
@@ -1386,45 +1390,8 @@ void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
         const int btn_h = Scale(32, dpi);
         const int edit_h = (client.bottom - client.top) - pad * 3 - btn_h;
 
-        static constexpr wchar_t kLicenseText[] =
-            L"日本語共通ライブ入力 (CommonIME) オープンソースライセンス・出典情報\r\n"
-            L"==================================================\r\n\r\n"
-            L"■ UniDic（かな漢字変換辞書）\r\n"
-            L"国立国語研究所「現代書き言葉UniDic ver.2025.12」から読み・表記・語コストを抽出して生成しています。\r\n"
-            L"Copyright (c) 2023 National Institute for Japanese Language and Linguistics\r\n"
-            L"License: 修正BSDライセンス (BSD 3-Clause)\r\n\r\n"
-            L"■ llm-jp/llm-jp-3-1.8b（第2段蒸留Transformerリランカー）\r\n"
-            L"国立情報学研究所（NII）LLM-jp チームの llm-jp/llm-jp-3-1.8b を学習時の教師モデルとして使用し、知識蒸留により小型int8モデルを生成しています（本体は非同梱）。\r\n"
-            L"License: Apache License 2.0\r\n"
-            L"https://huggingface.co/llm-jp/llm-jp-3-1.8b\r\n\r\n"
-            L"■ Wikipedia 日本語版（同梱言語モデル）\r\n"
-            L"Wikipedia日本語版ダンプ（2026-10-01）の本文から統計を推定しています。\r\n"
-            L"License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)\r\n"
-            L"https://creativecommons.org/licenses/by-sa/4.0/\r\n\r\n"
-            L"■ Tatoeba（言語モデル・リランカー学習）\r\n"
-            L"Tatoeba contributors の日本語文データから統計・学習例を抽出しています。\r\n"
-            L"License: Creative Commons Attribution 2.0 France (CC BY 2.0 FR)\r\n"
-            L"https://tatoeba.org/en/downloads\r\n\r\n"
-            L"■ Web NDL Authorities / NDLSH（国立国会図書館）\r\n"
-            L"国立国会図書館件名標目表（NDLSH）の典拠データを編集・加工して追加辞書を生成しています。\r\n"
-            L"https://id.ndl.go.jp/information/download/\r\n\r\n"
-            L"■ Wikidata（固有名詞候補）\r\n"
-            L"Wikidata の日本語ラベルおよび読み仮名（P1814）スナップショットから生成しています。\r\n"
-            L"License: Creative Commons CC0 1.0 Universal\r\n"
-            L"https://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n"
-            L"■ Unihan / Unicode Character Database（常用漢字判定）\r\n"
-            L"Copyright (c) 1991-2026 Unicode, Inc.\r\n"
-            L"License: Unicode License V3\r\n\r\n"
-            L"■ 官公庁オープンデータ（デジタル庁・中小企業庁・農林水産省・厚生労働省・気象庁）\r\n"
-            L"公共データ利用規約第1.0版（PDL 1.0）に従って統計を作成しています。\r\n"
-            L"https://www.digital.go.jp/resources/open_data/public_data_license_v1.0\r\n\r\n"
-            L"■ Microsoft Windows-classic-samples（TSF実装参照）\r\n"
-            L"Copyright (c) Microsoft Corporation\r\n"
-            L"License: MIT License\r\n"
-            L"https://github.com/microsoft/Windows-classic-samples\r\n";
-
         HWND edit = CreateWindowExW(
-            WS_EX_CLIENTEDGE, L"EDIT", kLicenseText,
+            WS_EX_CLIENTEDGE, L"EDIT", body_text,
             WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
             pad, pad, (client.right - client.left) - pad * 2, edit_h,
             dlg, nullptr, instance, nullptr);
@@ -1459,6 +1426,79 @@ void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
     if (dlg_state.bg_brush != nullptr) DeleteObject(dlg_state.bg_brush);
     if (dark_mode && wc.hbrBackground != nullptr) DeleteObject(wc.hbrBackground);
     UnregisterClassW(kClassName, instance);
+}
+
+void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
+    static constexpr wchar_t kLicenseText[] =
+        L"日本語共通ライブ入力 (CommonIME) オープンソースライセンス・出典情報\r\n"
+        L"==================================================\r\n\r\n"
+        L"■ UniDic（かな漢字変換辞書）\r\n"
+        L"国立国語研究所「現代書き言葉UniDic ver.2025.12」から読み・表記・語コストを抽出して生成しています。\r\n"
+        L"Copyright (c) 2023 National Institute for Japanese Language and Linguistics\r\n"
+        L"License: 修正BSDライセンス (BSD 3-Clause)\r\n\r\n"
+        L"■ llm-jp/llm-jp-3-1.8b（第2段蒸留Transformerリランカー）\r\n"
+        L"国立情報学研究所（NII）LLM-jp チームの llm-jp/llm-jp-3-1.8b を学習時の教師モデルとして使用し、知識蒸留により小型int8モデルを生成しています（本体は非同梱）。\r\n"
+        L"License: Apache License 2.0\r\n"
+        L"https://huggingface.co/llm-jp/llm-jp-3-1.8b\r\n\r\n"
+        L"■ Wikipedia 日本語版（同梱言語モデル）\r\n"
+        L"Wikipedia日本語版ダンプ（2026-10-01）の本文から統計を推定しています。\r\n"
+        L"License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)\r\n"
+        L"https://creativecommons.org/licenses/by-sa/4.0/\r\n\r\n"
+        L"■ Tatoeba（言語モデル・リランカー学習）\r\n"
+        L"Tatoeba contributors の日本語文データから統計・学習例を抽出しています。\r\n"
+        L"License: Creative Commons Attribution 2.0 France (CC BY 2.0 FR)\r\n"
+        L"https://tatoeba.org/en/downloads\r\n\r\n"
+        L"■ Web NDL Authorities / NDLSH（国立国会図書館）\r\n"
+        L"国立国会図書館件名標目表（NDLSH）の典拠データを編集・加工して追加辞書を生成しています。\r\n"
+        L"https://id.ndl.go.jp/information/download/\r\n\r\n"
+        L"■ Wikidata（固有名詞候補）\r\n"
+        L"Wikidata の日本語ラベルおよび読み仮名（P1814）スナップショットから生成しています。\r\n"
+        L"License: Creative Commons CC0 1.0 Universal\r\n"
+        L"https://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n"
+        L"■ Unihan / Unicode Character Database（常用漢字判定）\r\n"
+        L"Copyright (c) 1991-2026 Unicode, Inc.\r\n"
+        L"License: Unicode License V3\r\n\r\n"
+        L"■ 官公庁オープンデータ（デジタル庁・中小企業庁・農林水産省・厚生労働省・気象庁）\r\n"
+        L"公共データ利用規約第1.0版（PDL 1.0）に従って統計を作成しています。\r\n"
+        L"https://www.digital.go.jp/resources/open_data/public_data_license_v1.0\r\n\r\n"
+        L"■ Microsoft Windows-classic-samples（TSF実装参照）\r\n"
+        L"Copyright (c) Microsoft Corporation\r\n"
+        L"License: MIT License\r\n"
+        L"https://github.com/microsoft/Windows-classic-samples\r\n";
+
+    ShowInfoTextDialog(
+        owner, dpi, dark_mode,
+        L"日本語共通ライブ入力 — OSS ライセンス・出典",
+        kLicenseText);
+}
+
+void ShowPrivacyPolicyDialog(HWND owner, UINT dpi, bool dark_mode) {
+    static constexpr wchar_t kPrivacyText[] =
+        L"日本語共通ライブ入力 (CommonIME) プライバシーポリシー\r\n"
+        L"==================================================\r\n\r\n"
+        L"1. 完全オフライン動作・外部送信なし\r\n"
+        L"日本語共通ライブ入力（CommonIME）は完全オフラインで動作します。\r\n"
+        L"入力された文字、変換履歴、直前文脈テキスト、学習データ、ユーザー辞書、設定内容、端末情報のいずれも外部サーバーへ一切送信しません。\r\n"
+        L"広告 SDK、クラッシュレポート自動送信、アクセス解析（テレメトリ）も一切含まれていません。\r\n\r\n"
+        L"2. ローカル端末に保存されるデータ\r\n"
+        L"本アプリは現在の Windows ユーザーのローカルフォルダー（%LOCALAPPDATA%\\CommonIME\\）にのみ、以下のファイルを保存します。\r\n"
+        L"・settings.ini：設定画面で変更した動作設定\r\n"
+        L"・learning.bin：候補を明示的に選び直して確定した単語の学習データ（学習がオンの場合のみ）\r\n"
+        L"・user-dictionary.tsv：ユーザーが明示的に登録した単語辞書\r\n\r\n"
+        L"3. 直前文脈の参照について\r\n"
+        L"自然な変換候補を提示するため、入力中アプリの同一行にある確定済み直前テキストをメモリ上でのみ一時的に参照します。\r\n"
+        L"参照した本文はファイルへの保存も外部送信も一切行いません。\r\n\r\n"
+        L"4. ユーザーによるデータの管理と削除\r\n"
+        L"学習機能は設定画面からいつでもオン／オフを切り替えられます。\r\n"
+        L"保存された学習データは設定画面の「消去」ボタンからいつでも削除できるほか、%LOCALAPPDATA%\\CommonIME\\ フォルダーを削除することで全データを完全に消去できます。\r\n\r\n"
+        L"5. ソースコードの公開\r\n"
+        L"透明性確保のため、本アプリのソースコードは GitHub で公開しています。\r\n"
+        L"https://github.com/manpukuichiro/CommonIME_Windows\r\n";
+
+    ShowInfoTextDialog(
+        owner, dpi, dark_mode,
+        L"日本語共通ライブ入力 — プライバシーポリシー",
+        kPrivacyText);
 }
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) {
@@ -1563,6 +1603,10 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
             }
             if (id == IDC_LICENSES && notify == BN_CLICKED) {
                 ShowLicensesDialog(hwnd, state->dpi, state->dark_mode);
+                return 0;
+            }
+            if (id == IDC_PRIVACY && notify == BN_CLICKED) {
+                ShowPrivacyPolicyDialog(hwnd, state->dpi, state->dark_mode);
                 return 0;
             }
             if (id == IDC_DEFAULTS) {
