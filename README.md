@@ -41,8 +41,10 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 - **横書き青空文庫**:
   - Android 版: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader （CommonIME とほぼ共通のコアで自動ルビを実装）
   - ブラウザ版: https://manpukuichiro.github.io/aozora-yokogaki/ （自動ルビは下記の拡張経由で対応）
-- **日本語自動ルビ95（Firefox アドオン）**: https://addons.mozilla.org/ja/firefox/addon/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/  
-  Web ページ上の日本語に自動でルビを振る拡張機能です。
+- **日本語自動ルビ95（Chrome / Firefox 拡張機能）**:
+  - Chrome ウェブストア: https://chromewebstore.google.com/detail/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/ambclhhhoboaikfdeieaaefookahhmkh
+  - Firefox Add-ons: https://addons.mozilla.org/ja/firefox/addon/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/  
+  Web ページ上の日本語に自動でルビを振る拡張機能です（JLPT レベル別フィルタ対応）。
 
 ### ライセンス
 
@@ -87,8 +89,10 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 - **Horizontal Aozora Bunko Reader**:
   - Android: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader (implements automatic furigana/ruby using nearly the same core engine as CommonIME)
   - Web version: https://manpukuichiro.github.io/aozora-yokogaki/ (automatic ruby is supported via the browser add-on below)
-- **Japanese Auto Ruby 95 (Firefox Add-on)**: https://addons.mozilla.org/ja/firefox/addon/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/  
-  A Firefox extension that automatically adds furigana/ruby to Japanese text on web pages.
+- **Japanese Auto Ruby 95 (Chrome / Firefox Extension)**:
+  - Chrome Web Store: https://chromewebstore.google.com/detail/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/ambclhhhoboaikfdeieaaefookahhmkh
+  - Firefox Add-ons: https://addons.mozilla.org/ja/firefox/addon/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/  
+  A browser extension that automatically adds furigana/ruby to Japanese text on web pages (with JLPT level filtering).
 
 ### License
 
