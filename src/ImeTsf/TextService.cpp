@@ -792,6 +792,7 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* context, WPARAM key, LPARAM flag
             composer_.SetSettings(settings_);
             learning_.SetLearningEnabled(settings_.learn);
             candidate_window_.SetFontSize(settings_.font_size);
+            candidate_window_.SetEnglishUi(settings_.UseEnglishUi());
             live_mode_ = settings_.live_conversion;
             live_editing_ = false;
             live_hint_visible_ = false;

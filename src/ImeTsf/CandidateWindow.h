@@ -110,6 +110,7 @@ public:
         bool preview_mode = false);
     void Hide();
     void SetFontSize(int size);
+    void SetEnglishUi(bool english_ui) noexcept { english_ui_ = english_ui; }
 
     using SelectionCallback = void (*)(void*, std::size_t, const std::wstring&);
     using FilterCallback = void (*)(void*, commonime::CandidateFilter);
@@ -203,6 +204,7 @@ private:
     bool preview_mode_ = false;
     bool dark_mode_ = false;
     bool high_contrast_ = false;
+    bool english_ui_ = false;
     bool visual_settings_initialized_ = false;
     bool dwm_border_supported_ = false;
     int row_height_ = 34;

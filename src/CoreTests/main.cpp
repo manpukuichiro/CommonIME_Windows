@@ -4014,19 +4014,33 @@ int wmain(int argument_count, wchar_t** arguments) {
                 L"書いてます",
                 actual_converter.Convert(L"かいてます").front().text);
 
-            // UserSettings v3 round-trip (hint delay & next-word prediction).
+            // UserSettings v3/v4 round-trip (hint delay, next-word prediction, UI language).
             {
                 const std::filesystem::path temp_settings =
-                    std::filesystem::temp_directory_path() / L"commonime_test_settings_v3.bin";
+                    std::filesystem::temp_directory_path() / L"commonime_test_settings_v4.bin";
                 std::error_code ec;
                 std::filesystem::remove(temp_settings, ec);
                 commonime::UserSettings custom;
                 custom.live_conversion = true;
                 custom.live_hint_delay_ms = 600;
                 custom.next_word_prediction = false;
-                ExpectTrue(L"settings v3 save succeeds", custom.Save(temp_settings));
+                custom.ui_language = 2;
+                ExpectTrue(L"settings v4 save succeeds", custom.Save(temp_settings));
                 const commonime::UserSettings loaded = commonime::UserSettings::Load(temp_settings);
-                ExpectTrue(L"settings v3 round-trip matches", loaded == custom);
+                ExpectTrue(L"settings v4 round-trip matches", loaded == custom);
+                ExpectTrue(L"ui_language=2 forces English UI", loaded.UseEnglishUi());
+                commonime::UserSettings forced_ja = loaded;
+                forced_ja.ui_language = 1;
+                ExpectTrue(L"ui_language=1 forces Japanese UI", !forced_ja.UseEnglishUi());
+                {
+                    const std::array<std::uint32_t, 11> v3{3, 1, 1, 1, 3, 15, 0, 1, 1, 600, 0};
+                    std::ofstream out(temp_settings, std::ios::binary | std::ios::trunc);
+                    out.write(reinterpret_cast<const char*>(v3.data()), sizeof(v3));
+                }
+                const commonime::UserSettings loaded_v3 = commonime::UserSettings::Load(temp_settings);
+                ExpectTrue(L"v3 settings remain readable with ui_language=0",
+                           loaded_v3.live_conversion && loaded_v3.live_hint_delay_ms == 600 &&
+                           !loaded_v3.next_word_prediction && loaded_v3.ui_language == 0);
                 std::filesystem::remove(temp_settings, ec);
             }
 

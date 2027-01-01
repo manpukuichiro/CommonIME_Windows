@@ -429,7 +429,7 @@ struct AppState final {
             const BOOL use_dark = dark_mode ? TRUE : FALSE;
             DwmSetWindowAttribute(window, kUseImmersiveDarkMode, &use_dark, sizeof(use_dark));
             DwmSetWindowAttribute(window, kWindowCornerPreference, &kRoundCorners, sizeof(kRoundCorners));
-            for (int id : {IDC_PUNCTUATION, IDC_KATAKANA, IDC_FONT_SIZE}) {
+            for (int id : {IDC_LIVE_HINT_DELAY, IDC_PUNCTUATION, IDC_KATAKANA, IDC_FONT_SIZE, IDC_UI_LANGUAGE}) {
                 HWND combo = GetDlgItem(window, id);
                 if (combo != nullptr) {
                     SetWindowTheme(
@@ -518,6 +518,7 @@ commonime::UserSettings ReadSettingsFromControls(HWND window) {
     const int font_idx = (std::clamp)(ComboSelection(window, IDC_FONT_SIZE), 0, 2);
     const int punct_idx = (std::clamp)(ComboSelection(window, IDC_PUNCTUATION), 0, 3);
     const int hint_idx = (std::clamp)(ComboSelection(window, IDC_LIVE_HINT_DELAY), 0, 4);
+    const int lang_idx = (std::clamp)(ComboSelection(window, IDC_UI_LANGUAGE), 0, 2);
     return {
         IsDlgButtonChecked(window, IDC_INCREMENTAL) == BST_CHECKED,
         IsDlgButtonChecked(window, IDC_PREDICTION) == BST_CHECKED,
@@ -528,7 +529,115 @@ commonime::UserSettings ReadSettingsFromControls(HWND window) {
         IsDlgButtonChecked(window, IDC_LEARN) == BST_CHECKED,
         IsDlgButtonChecked(window, IDC_LIVE_CONVERSION) == BST_CHECKED,
         std::array{0, 400, 600, 800, 1000}.at(static_cast<std::size_t>(hint_idx)),
-        IsDlgButtonChecked(window, IDC_NEXT_WORD) == BST_CHECKED};
+        IsDlgButtonChecked(window, IDC_NEXT_WORD) == BST_CHECKED,
+        lang_idx};
+}
+
+void RepopulateCombo(HWND window, int id, std::initializer_list<const wchar_t*> items, int selection) {
+    HWND combo = GetDlgItem(window, id);
+    if (combo == nullptr) return;
+    SendMessageW(combo, CB_RESETCONTENT, 0, 0);
+    for (const wchar_t* item : items) {
+        SendMessageW(combo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(item));
+    }
+    SendMessageW(combo, CB_SETCURSEL, (std::max)(0, selection), 0);
+}
+
+void ApplyUiLanguage(AppState& state) {
+    const bool en = state.current.UseEnglishUi();
+    if (en) {
+        state.toggle_live_conversion.title = L"Enable live conversion";
+        state.toggle_live_conversion.description = L"Convert kana to kanji automatically as you type";
+        state.toggle_incremental.title = L"Show candidates while typing";
+        state.toggle_incremental.description = L"Update candidates in real time for each kana";
+        state.toggle_prediction.title = L"Show predictions";
+        state.toggle_prediction.description = L"Enable prefix predictions and Tab continuation";
+        state.toggle_next_word.title = L"Predict next word after commit";
+        state.toggle_next_word.description = L"Show likely next words after committing (keys 1-4)";
+        state.toggle_correction.title = L"Show typo corrections";
+        state.toggle_correction.description = L"Suggest corrections for kana and romaji typos";
+        state.toggle_learn.title = L"Learn selected candidates";
+        state.toggle_learn.description = L"Existing learned data is kept even when turned off";
+
+        state.btn_user_dict.label = L"User Dict…";
+        state.btn_backup.label = L"Backup…";
+        state.btn_restore.label = L"Restore…";
+        state.btn_clear.label = L"Clear All…";
+        state.btn_defaults.label = L"Reset Defaults";
+        state.btn_licenses.label = L"OSS Licenses…";
+        state.btn_privacy.label = L"Privacy Policy…";
+        state.btn_close.label = L"Close";
+    } else {
+        state.toggle_live_conversion.title = L"ライブ変換を使う";
+        state.toggle_live_conversion.description = L"区切りや入力の合間に自動でかな漢字変換します";
+        state.toggle_incremental.title = L"入力中に候補を表示";
+        state.toggle_incremental.description = L"ひらがな入力ごとに候補をリアルタイム更新します";
+        state.toggle_prediction.title = L"予測候補を表示";
+        state.toggle_prediction.description = L"前方一致予測と Tab の続き予測を有効にします";
+        state.toggle_next_word.title = L"確定後に次の語を予測";
+        state.toggle_next_word.description = L"確定直後に続きやすい語を表示し、1〜4キーで入力します";
+        state.toggle_correction.title = L"入力ミスの補正候補を表示";
+        state.toggle_correction.description = L"かな・ローマ字の打ち間違いから候補を補います";
+        state.toggle_learn.title = L"選んだ候補を新しく学習する";
+        state.toggle_learn.description = L"オフにしても、これまでの学習は引き続き使います";
+
+        state.btn_user_dict.label = L"ユーザー辞書…";
+        state.btn_backup.label = L"バックアップ…";
+        state.btn_restore.label = L"復元…";
+        state.btn_clear.label = L"すべて消去…";
+        state.btn_defaults.label = L"設定を初期値に戻す";
+        state.btn_licenses.label = L"OSS ライセンス…";
+        state.btn_privacy.label = L"プライバシーポリシー…";
+        state.btn_close.label = L"閉じる";
+    }
+
+    if (state.window == nullptr) return;
+    SetWindowTextW(state.window, en ? L"CommonIME Settings" : L"日本語共通ライブ入力 の設定");
+
+    const auto sync_text = [window = state.window](int id, const std::wstring& text) {
+        if (HWND ctrl = GetDlgItem(window, id); ctrl != nullptr) {
+            SetWindowTextW(ctrl, text.c_str());
+            InvalidateRect(ctrl, nullptr, FALSE);
+        }
+    };
+    sync_text(IDC_LIVE_CONVERSION, state.toggle_live_conversion.title);
+    sync_text(IDC_INCREMENTAL, state.toggle_incremental.title);
+    sync_text(IDC_PREDICTION, state.toggle_prediction.title);
+    sync_text(IDC_NEXT_WORD, state.toggle_next_word.title);
+    sync_text(IDC_CORRECTION, state.toggle_correction.title);
+    sync_text(IDC_LEARN, state.toggle_learn.title);
+    sync_text(IDC_USER_DICTIONARY, state.btn_user_dict.label);
+    sync_text(IDC_BACKUP, state.btn_backup.label);
+    sync_text(IDC_RESTORE, state.btn_restore.label);
+    sync_text(IDC_CLEAR, state.btn_clear.label);
+    sync_text(IDC_DEFAULTS, state.btn_defaults.label);
+    sync_text(IDC_LICENSES, state.btn_licenses.label);
+    sync_text(IDC_PRIVACY, state.btn_privacy.label);
+    sync_text(IDCANCEL, state.btn_close.label);
+
+    const bool prev_init = state.initializing;
+    state.initializing = true;
+    const int hint_sel = ComboSelection(state.window, IDC_LIVE_HINT_DELAY);
+    const int kata_sel = ComboSelection(state.window, IDC_KATAKANA);
+    const int font_sel = ComboSelection(state.window, IDC_FONT_SIZE);
+    const int lang_sel = state.current.ui_language;
+    if (en) {
+        RepopulateCombo(state.window, IDC_LIVE_HINT_DELAY, {L"Off", L"400ms", L"600ms", L"800ms", L"1000ms"}, hint_sel);
+        RepopulateCombo(state.window, IDC_KATAKANA, {L"2nd", L"3rd", L"No priority"}, kata_sel);
+        RepopulateCombo(state.window, IDC_FONT_SIZE, {L"Small", L"Normal", L"Large"}, font_sel);
+        RepopulateCombo(state.window, IDC_UI_LANGUAGE, {L"Auto (Windows)", L"日本語", L"English"}, lang_sel);
+    } else {
+        RepopulateCombo(state.window, IDC_LIVE_HINT_DELAY, {L"オフ", L"400ms", L"600ms", L"800ms", L"1000ms"}, hint_sel);
+        RepopulateCombo(state.window, IDC_KATAKANA, {L"2位", L"3位", L"優先しない"}, kata_sel);
+        RepopulateCombo(state.window, IDC_FONT_SIZE, {L"小", L"標準", L"大"}, font_sel);
+        RepopulateCombo(state.window, IDC_UI_LANGUAGE, {L"自動（Windows）", L"日本語", L"English"}, lang_sel);
+    }
+    state.initializing = prev_init;
+
+    InvalidateRect(state.window, nullptr, TRUE);
+    if (state.preview_hwnd != nullptr) {
+        InvalidateRect(state.preview_hwnd, nullptr, FALSE);
+    }
 }
 
 void SetStatus(AppState& state, std::wstring message, bool is_error = false) {
@@ -556,8 +665,11 @@ void RefreshPreview(AppState& state) {
 void SaveCurrentSettings(AppState& state, const wchar_t* success_message) {
     RefreshPreview(state);
     if (!state.current.Save()) {
-        SetStatus(state, L"設定を保存できませんでした。", true);
-        MessageBoxW(state.window, L"設定を保存できませんでした。", L"CommonIME", MB_OK | MB_ICONERROR);
+        const wchar_t* err = state.current.UseEnglishUi()
+            ? L"Could not save settings."
+            : L"設定を保存できませんでした。";
+        SetStatus(state, err, true);
+        MessageBoxW(state.window, err, L"CommonIME", MB_OK | MB_ICONERROR);
         return;
     }
     SetStatus(state, success_message, false);
@@ -565,6 +677,7 @@ void SaveCurrentSettings(AppState& state, const wchar_t* success_message) {
 
 void FillControlsFromSettings(AppState& state, const commonime::UserSettings& settings) {
     state.initializing = true;
+    state.current = settings;
     CheckDlgButton(state.window, IDC_LIVE_CONVERSION, settings.live_conversion ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(state.window, IDC_INCREMENTAL, settings.incremental ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(state.window, IDC_PREDICTION, settings.prediction ? BST_CHECKED : BST_UNCHECKED);
@@ -583,6 +696,8 @@ void FillControlsFromSettings(AppState& state, const commonime::UserSettings& se
         state.window, IDC_FONT_SIZE, CB_SETCURSEL,
         settings.font_size == 13 ? 0 : (settings.font_size == 15 ? 1 : 2), 0);
     SendDlgItemMessageW(state.window, IDC_PUNCTUATION, CB_SETCURSEL, settings.punctuation, 0);
+    SendDlgItemMessageW(state.window, IDC_UI_LANGUAGE, CB_SETCURSEL, settings.ui_language, 0);
+    ApplyUiLanguage(state);
     state.initializing = false;
     RefreshPreview(state);
     for (int id : {IDC_LIVE_CONVERSION, IDC_INCREMENTAL, IDC_PREDICTION, IDC_NEXT_WORD, IDC_CORRECTION, IDC_LEARN}) {
@@ -592,11 +707,13 @@ void FillControlsFromSettings(AppState& state, const commonime::UserSettings& se
     }
 }
 
-std::filesystem::path ChooseFile(HWND window, bool save) {
+std::filesystem::path ChooseFile(HWND window, bool save, bool english_ui) {
     wchar_t filename[32768] = L"CommonIME-learning.bin";
     OPENFILENAMEW dialog{sizeof(dialog)};
     dialog.hwndOwner = window;
-    dialog.lpstrFilter = L"CommonIME 学習データ (*.bin)\0*.bin\0\0";
+    dialog.lpstrFilter = english_ui
+        ? L"CommonIME Learning Data (*.bin)\0*.bin\0\0"
+        : L"CommonIME 学習データ (*.bin)\0*.bin\0\0";
     dialog.lpstrFile = filename;
     dialog.nMaxFile = static_cast<DWORD>(std::size(filename));
     dialog.lpstrDefExt = L"bin";
@@ -604,7 +721,11 @@ std::filesystem::path ChooseFile(HWND window, bool save) {
                    (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
     if (save ? GetSaveFileNameW(&dialog) : GetOpenFileNameW(&dialog)) return filename;
     if (CommDlgExtendedError()) {
-        MessageBoxW(window, L"ファイル選択画面を開けませんでした。", L"CommonIME", MB_OK | MB_ICONERROR);
+        MessageBoxW(
+            window,
+            english_ui ? L"Could not open file dialog." : L"ファイル選択画面を開けませんでした。",
+            L"CommonIME",
+            MB_OK | MB_ICONERROR);
     }
     return {};
 }
@@ -854,22 +975,23 @@ struct PreviewRow final {
 };
 
 std::vector<PreviewRow> BuildPreviewRows(const commonime::UserSettings& settings) {
+    const bool en = settings.UseEnglishUi();
     std::vector<PreviewRow> rows;
-    rows.push_back({L"漢字", {}, L"学習", BadgeTone::Learned, false});
+    rows.push_back({L"漢字", {}, en ? L"Learned" : L"学習", BadgeTone::Learned, false});
     if (settings.katakana_rank == 2) {
-        rows.push_back({L"カンジ", {}, L"かな", BadgeTone::Neutral, false});
+        rows.push_back({L"カンジ", {}, en ? L"Kana" : L"かな", BadgeTone::Neutral, false});
         rows.push_back({L"感じ", {}, {}, BadgeTone::Neutral, false});
     } else if (settings.katakana_rank == 3) {
         rows.push_back({L"感じ", {}, {}, BadgeTone::Neutral, false});
-        rows.push_back({L"カンジ", {}, L"かな", BadgeTone::Neutral, false});
+        rows.push_back({L"カンジ", {}, en ? L"Kana" : L"かな", BadgeTone::Neutral, false});
     } else {
         rows.push_back({L"感じ", {}, {}, BadgeTone::Neutral, false});
         rows.push_back({L"幹事", {}, {}, BadgeTone::Neutral, false});
     }
     if (settings.correction) {
-        rows.push_back({L"幹事", L"← かんじ", L"補正", BadgeTone::Correction, true});
+        rows.push_back({L"幹事", L"← かんじ", en ? L"Fix" : L"補正", BadgeTone::Correction, true});
     } else if (settings.prediction) {
-        rows.push_back({L"漢字変換", {}, L"予測", BadgeTone::Prediction, true});
+        rows.push_back({L"漢字変換", {}, en ? L"Predict" : L"予測", BadgeTone::Prediction, true});
     } else {
         rows.push_back({L"監事", {}, {}, BadgeTone::Neutral, false});
     }
@@ -899,8 +1021,9 @@ LRESULT CALLBACK PreviewWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARA
                 state->dark_mode, state->high_contrast, state->accent_color);
             rt->Clear(ToD2DColor(sp.card));
 
+            const bool en = state->current.UseEnglishUi();
             const std::wstring sample =
-                L"入力例：" + state->current.Punctuate(L"きょうは、てんきです。");
+                (en ? L"Sample: " : L"入力例：") + state->current.Punctuate(L"きょうは、てんきです。");
             const D2D1_RECT_F sample_rect = D2D1::RectF(
                 ScaleF(2.0f, dpi), 0.0f,
                 static_cast<float>(client.right) - ScaleF(2.0f, dpi), ScaleF(22.0f, dpi));
@@ -1041,11 +1164,16 @@ LRESULT CALLBACK PreviewWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARA
                 brush, 1.0f);
 
             const std::wstring footer_note =
-                state->current.live_conversion
-                    ? L"ライブ変換オン（Space・矢印で修正）"
-                    : (state->current.incremental
-                           ? (state->current.prediction ? L"入力中表示・予測オン" : L"入力中表示オン")
-                           : L"Space 変換時のみ表示");
+                en ? (state->current.live_conversion
+                          ? L"Live conversion on (Space / Arrows to edit)"
+                          : (state->current.incremental
+                                 ? (state->current.prediction ? L"While typing · Predictions on" : L"Show while typing")
+                                 : L"Show on Space only"))
+                   : (state->current.live_conversion
+                          ? L"ライブ変換オン（Space・矢印で修正）"
+                          : (state->current.incremental
+                                 ? (state->current.prediction ? L"入力中表示・予測オン" : L"入力中表示オン")
+                                 : L"Space 変換時のみ表示"));
             const D2D1_RECT_F ftext_rect = D2D1::RectF(
                 popup_rect.left + pad_x, list_bottom,
                 popup_rect.right - pad_x, popup_rect.bottom);
@@ -1090,7 +1218,8 @@ void LayoutControls(AppState& state) {
     // Right column: 候補表示 card (x=432..740, y=88..596)
     move(IDC_KATAKANA, 600, 100, 126, 120);
     move(IDC_FONT_SIZE, 600, 144, 126, 120);
-    move(IDC_PREVIEW, 446, 194, 280, 388);
+    move(IDC_UI_LANGUAGE, 600, 190, 126, 120);
+    move(IDC_PREVIEW, 446, 236, 280, 346);
 
     // Footer bar (y=616..652)
     move(IDC_DEFAULTS, 20, 620, 128, 34);
@@ -1100,7 +1229,7 @@ void LayoutControls(AppState& state) {
     move(IDCANCEL, 644, 620, 96, 34);
     move(IDC_SAVE, 0, 0, 1, 1);
 
-    for (int id : {IDC_LIVE_HINT_DELAY, IDC_PUNCTUATION, IDC_KATAKANA, IDC_FONT_SIZE}) {
+    for (int id : {IDC_LIVE_HINT_DELAY, IDC_PUNCTUATION, IDC_KATAKANA, IDC_FONT_SIZE, IDC_UI_LANGUAGE}) {
         if (HWND combo = GetDlgItem(state.window, id); combo != nullptr) {
             SendMessageW(combo, WM_SETFONT, reinterpret_cast<WPARAM>(state.ui_font), TRUE);
             SendMessageW(combo, CB_SETITEMHEIGHT, static_cast<WPARAM>(-1), Scale(22, dpi));
@@ -1111,6 +1240,7 @@ void LayoutControls(AppState& state) {
 void PaintMainWindow(HWND hwnd, AppState& state) {
     PaintBufferedD2D(hwnd, state, [&](ID2D1DCRenderTarget* rt, ID2D1SolidColorBrush* brush, const RECT& client) {
         const UINT dpi = state.dpi;
+        const bool en = state.current.UseEnglishUi();
         const SettingsPalette pal = BuildSettingsPalette(
             state.dark_mode, state.high_contrast, state.accent_color);
         rt->Clear(ToD2DColor(pal.canvas));
@@ -1120,16 +1250,18 @@ void PaintMainWindow(HWND hwnd, AppState& state) {
             ScaleF(22.0f, dpi), ScaleF(14.0f, dpi),
             static_cast<float>(client.right) - ScaleF(22.0f, dpi), ScaleF(40.0f, dpi));
         brush->SetColor(ToD2DColor(pal.text));
-        constexpr wchar_t title[] = L"日本語共通ライブ入力 の設定";
-        rt->DrawTextW(title, static_cast<UINT32>(std::size(title) - 1),
+        const wchar_t* title = en ? L"CommonIME Settings" : L"日本語共通ライブ入力 の設定";
+        rt->DrawTextW(title, static_cast<UINT32>(wcslen(title)),
                       state.title_format.Get(), title_rect, brush);
 
         const D2D1_RECT_F sub_rect = D2D1::RectF(
             ScaleF(22.0f, dpi), ScaleF(40.0f, dpi),
             static_cast<float>(client.right) - ScaleF(22.0f, dpi), ScaleF(58.0f, dpi));
         brush->SetColor(ToD2DColor(pal.muted));
-        constexpr wchar_t subtitle[] = L"変更は自動で保存され、次の入力開始時から反映されます";
-        rt->DrawTextW(subtitle, static_cast<UINT32>(std::size(subtitle) - 1),
+        const wchar_t* subtitle = en
+            ? L"Changes are saved automatically and take effect on the next input"
+            : L"変更は自動で保存され、次の入力開始時から反映されます";
+        rt->DrawTextW(subtitle, static_cast<UINT32>(wcslen(subtitle)),
                       state.desc_format.Get(), sub_rect, brush);
 
         const auto draw_section = [&](const wchar_t* label, float x, float y, float w) {
@@ -1157,8 +1289,8 @@ void PaintMainWindow(HWND hwnd, AppState& state) {
                          D2D1::Point2F(ScaleF(x2, dpi), py), brush, 1.0f);
         };
 
-        // Left: 入力 card
-        draw_section(L"入力", 22.0f, 66.0f, 200.0f);
+        // Left: Input card
+        draw_section(en ? L"Input" : L"入力", 22.0f, 66.0f, 200.0f);
         draw_card(20.0f, 88.0f, 396.0f, 342.0f);
         draw_divider(34.0f, 402.0f, 139.0f);
         draw_divider(34.0f, 402.0f, 187.0f);
@@ -1168,50 +1300,64 @@ void PaintMainWindow(HWND hwnd, AppState& state) {
         draw_divider(34.0f, 402.0f, 379.0f);
 
         brush->SetColor(ToD2DColor(pal.text));
-        rt->DrawTextW(L"ライブ変換の待機ヒント", 11, state.body_format.Get(),
+        const wchar_t* hint_label = en ? L"Live conversion hint delay" : L"ライブ変換の待機ヒント";
+        rt->DrawTextW(hint_label, static_cast<UINT32>(wcslen(hint_label)), state.body_format.Get(),
                       D2D1::RectF(ScaleF(40.0f, dpi), ScaleF(144.0f, dpi),
                                   ScaleF(246.0f, dpi), ScaleF(164.0f, dpi)),
                       brush);
         brush->SetColor(ToD2DColor(pal.muted));
-        constexpr wchar_t hint_desc[] = L"無入力で上位4候補を表示する待ち時間";
-        rt->DrawTextW(hint_desc, static_cast<UINT32>(std::size(hint_desc) - 1),
+        const wchar_t* hint_desc = en
+            ? L"Wait time before showing top 4 candidates"
+            : L"無入力で上位4候補を表示する待ち時間";
+        rt->DrawTextW(hint_desc, static_cast<UINT32>(wcslen(hint_desc)),
                       state.desc_format.Get(),
                       D2D1::RectF(ScaleF(40.0f, dpi), ScaleF(163.0f, dpi),
                                   ScaleF(246.0f, dpi), ScaleF(181.0f, dpi)),
                       brush);
 
         brush->SetColor(ToD2DColor(pal.text));
-        rt->DrawTextW(L"句読点", 3, state.body_format.Get(),
+        const wchar_t* punct_label = en ? L"Punctuation" : L"句読点";
+        rt->DrawTextW(punct_label, static_cast<UINT32>(wcslen(punct_label)), state.body_format.Get(),
                       D2D1::RectF(ScaleF(40.0f, dpi), ScaleF(384.0f, dpi),
                                   ScaleF(240.0f, dpi), ScaleF(404.0f, dpi)),
                       brush);
         brush->SetColor(ToD2DColor(pal.muted));
-        constexpr wchar_t punct_desc[] = L"全角の読点・句点の組み合わせ";
-        rt->DrawTextW(punct_desc, static_cast<UINT32>(std::size(punct_desc) - 1),
+        const wchar_t* punct_desc = en
+            ? L"Full-width comma and period style"
+            : L"全角の読点・句点の組み合わせ";
+        rt->DrawTextW(punct_desc, static_cast<UINT32>(wcslen(punct_desc)),
                       state.desc_format.Get(),
                       D2D1::RectF(ScaleF(40.0f, dpi), ScaleF(403.0f, dpi),
                                   ScaleF(246.0f, dpi), ScaleF(421.0f, dpi)),
                       brush);
 
-        // Left: 学習データ・辞書 card
-        draw_section(L"学習データ・辞書", 22.0f, 442.0f, 220.0f);
+        // Left: Learning & Dictionary card
+        draw_section(en ? L"Learning & Dictionary" : L"学習データ・辞書", 22.0f, 442.0f, 240.0f);
         draw_card(20.0f, 464.0f, 396.0f, 128.0f);
         draw_divider(34.0f, 402.0f, 520.0f);
 
-        // Right: 候補表示 card
-        draw_section(L"候補表示とプレビュー", 434.0f, 66.0f, 240.0f);
+        // Right: Candidates & Preview card
+        draw_section(en ? L"Display & Preview" : L"候補表示とプレビュー", 434.0f, 66.0f, 240.0f);
         draw_card(432.0f, 88.0f, 308.0f, 504.0f);
         draw_divider(446.0f, 726.0f, 136.0f);
         draw_divider(446.0f, 726.0f, 182.0f);
+        draw_divider(446.0f, 726.0f, 226.0f);
 
         brush->SetColor(ToD2DColor(pal.text));
-        rt->DrawTextW(L"カタカナ候補の位置", 9, state.body_format.Get(),
+        const wchar_t* katakana_label = en ? L"Katakana rank" : L"カタカナ候補の位置";
+        rt->DrawTextW(katakana_label, static_cast<UINT32>(wcslen(katakana_label)), state.body_format.Get(),
                       D2D1::RectF(ScaleF(446.0f, dpi), ScaleF(96.0f, dpi),
                                   ScaleF(594.0f, dpi), ScaleF(130.0f, dpi)),
                       brush);
-        rt->DrawTextW(L"候補の文字サイズ", 8, state.body_format.Get(),
+        const wchar_t* font_label = en ? L"Candidate font size" : L"候補の文字サイズ";
+        rt->DrawTextW(font_label, static_cast<UINT32>(wcslen(font_label)), state.body_format.Get(),
                       D2D1::RectF(ScaleF(446.0f, dpi), ScaleF(140.0f, dpi),
                                   ScaleF(594.0f, dpi), ScaleF(176.0f, dpi)),
+                      brush);
+        const wchar_t* lang_label = en ? L"Display language" : L"表示言語";
+        rt->DrawTextW(lang_label, static_cast<UINT32>(wcslen(lang_label)), state.body_format.Get(),
+                      D2D1::RectF(ScaleF(446.0f, dpi), ScaleF(186.0f, dpi),
+                                  ScaleF(594.0f, dpi), ScaleF(220.0f, dpi)),
                       brush);
 
         // Footer divider & status text
@@ -1286,6 +1432,7 @@ void CreateChildControls(HWND window, HINSTANCE instance, AppState& state) {
 
     create_combo(IDC_KATAKANA, {L"2位", L"3位", L"優先しない"});
     create_combo(IDC_FONT_SIZE, {L"小", L"標準", L"大"});
+    create_combo(IDC_UI_LANGUAGE, {L"自動（Windows）", L"日本語", L"English"});
 
     state.preview_hwnd = CreateWindowExW(
         0, kPreviewWindowClass, L"",
@@ -1311,7 +1458,8 @@ void CreateChildControls(HWND window, HINSTANCE instance, AppState& state) {
 }
 
 void ShowInfoTextDialog(
-    HWND owner, UINT dpi, bool dark_mode, const wchar_t* title, const wchar_t* body_text) {
+    HWND owner, UINT dpi, bool dark_mode, bool english_ui,
+    const wchar_t* title, const wchar_t* body_text) {
     constexpr wchar_t kClassName[] = L"CommonIME.InfoTextDialog";
     struct InfoDialogState final {
         bool closed = false;
@@ -1396,7 +1544,7 @@ void ShowInfoTextDialog(
             pad, pad, (client.right - client.left) - pad * 2, edit_h,
             dlg, nullptr, instance, nullptr);
         HWND close_btn = CreateWindowExW(
-            0, L"BUTTON", L"閉じる",
+            0, L"BUTTON", english_ui ? L"Close" : L"閉じる",
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON,
             client.right - pad - btn_w, client.bottom - pad - btn_h, btn_w, btn_h,
             dlg, reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDOK)), instance, nullptr);
@@ -1428,8 +1576,8 @@ void ShowInfoTextDialog(
     UnregisterClassW(kClassName, instance);
 }
 
-void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
-    static constexpr wchar_t kLicenseText[] =
+void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode, bool english_ui) {
+    static constexpr wchar_t kLicenseTextJa[] =
         L"日本語共通ライブ入力 (CommonIME) オープンソースライセンス・出典情報\r\n"
         L"==================================================\r\n\r\n"
         L"■ UniDic（かな漢字変換辞書）\r\n"
@@ -1466,14 +1614,51 @@ void ShowLicensesDialog(HWND owner, UINT dpi, bool dark_mode) {
         L"License: MIT License\r\n"
         L"https://github.com/microsoft/Windows-classic-samples\r\n";
 
+    static constexpr wchar_t kLicenseTextEn[] =
+        L"CommonIME Open Source Licenses & Attributions\r\n"
+        L"==================================================\r\n\r\n"
+        L"* UniDic (Kana-Kanji Conversion Dictionary)\r\n"
+        L"Generated from readings, surfaces, and word costs extracted from NINJAL UniDic ver.2025.12.\r\n"
+        L"Copyright (c) 2023 National Institute for Japanese Language and Linguistics\r\n"
+        L"License: BSD 3-Clause License\r\n\r\n"
+        L"* llm-jp/llm-jp-3-1.8b (Stage-2 Distilled Transformer Reranker)\r\n"
+        L"Used as the offline teacher model during knowledge distillation to train a compact int8 reranker (model weights not bundled).\r\n"
+        L"License: Apache License 2.0\r\n"
+        L"https://huggingface.co/llm-jp/llm-jp-3-1.8b\r\n\r\n"
+        L"* Japanese Wikipedia (Bundled Language Model)\r\n"
+        L"Statistics estimated from Japanese Wikipedia dump (2026-10-01).\r\n"
+        L"License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)\r\n"
+        L"https://creativecommons.org/licenses/by-sa/4.0/\r\n\r\n"
+        L"* Tatoeba (Language Model & Reranker Training)\r\n"
+        L"Statistics and training examples extracted from Japanese sentences by Tatoeba contributors.\r\n"
+        L"License: Creative Commons Attribution 2.0 France (CC BY 2.0 FR)\r\n"
+        L"https://tatoeba.org/en/downloads\r\n\r\n"
+        L"* Web NDL Authorities / NDLSH (National Diet Library)\r\n"
+        L"Supplemental dictionary generated by processing NDL Subject Headings authority data.\r\n"
+        L"https://id.ndl.go.jp/information/download/\r\n\r\n"
+        L"* Wikidata (Proper Noun Candidates)\r\n"
+        L"Generated from Japanese labels and readings (P1814) in Wikidata.\r\n"
+        L"License: Creative Commons CC0 1.0 Universal\r\n"
+        L"https://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n"
+        L"* Unihan / Unicode Character Database\r\n"
+        L"Copyright (c) 1991-2026 Unicode, Inc.\r\n"
+        L"License: Unicode License V3\r\n\r\n"
+        L"* Japanese Government Open Data\r\n"
+        L"Statistics created under Public Data License 1.0 (PDL 1.0).\r\n"
+        L"https://www.digital.go.jp/resources/open_data/public_data_license_v1.0\r\n\r\n"
+        L"* Microsoft Windows-classic-samples (TSF Reference)\r\n"
+        L"Copyright (c) Microsoft Corporation\r\n"
+        L"License: MIT License\r\n"
+        L"https://github.com/microsoft/Windows-classic-samples\r\n";
+
     ShowInfoTextDialog(
-        owner, dpi, dark_mode,
-        L"日本語共通ライブ入力 — OSS ライセンス・出典",
-        kLicenseText);
+        owner, dpi, dark_mode, english_ui,
+        english_ui ? L"CommonIME — OSS Licenses" : L"日本語共通ライブ入力 — OSS ライセンス・出典",
+        english_ui ? kLicenseTextEn : kLicenseTextJa);
 }
 
-void ShowPrivacyPolicyDialog(HWND owner, UINT dpi, bool dark_mode) {
-    static constexpr wchar_t kPrivacyText[] =
+void ShowPrivacyPolicyDialog(HWND owner, UINT dpi, bool dark_mode, bool english_ui) {
+    static constexpr wchar_t kPrivacyTextJa[] =
         L"日本語共通ライブ入力 (CommonIME) プライバシーポリシー\r\n"
         L"==================================================\r\n\r\n"
         L"1. 完全オフライン動作・外部送信なし\r\n"
@@ -1482,7 +1667,7 @@ void ShowPrivacyPolicyDialog(HWND owner, UINT dpi, bool dark_mode) {
         L"広告 SDK、クラッシュレポート自動送信、アクセス解析（テレメトリ）も一切含まれていません。\r\n\r\n"
         L"2. ローカル端末に保存されるデータ\r\n"
         L"本アプリは現在の Windows ユーザーのローカルフォルダー（%LOCALAPPDATA%\\CommonIME\\）にのみ、以下のファイルを保存します。\r\n"
-        L"・settings.ini：設定画面で変更した動作設定\r\n"
+        L"・settings.bin：設定画面で変更した動作設定\r\n"
         L"・learning.bin：候補を明示的に選び直して確定した単語の学習データ（学習がオンの場合のみ）\r\n"
         L"・user-dictionary.tsv：ユーザーが明示的に登録した単語辞書\r\n\r\n"
         L"3. 直前文脈の参照について\r\n"
@@ -1490,15 +1675,37 @@ void ShowPrivacyPolicyDialog(HWND owner, UINT dpi, bool dark_mode) {
         L"参照した本文はファイルへの保存も外部送信も一切行いません。\r\n\r\n"
         L"4. ユーザーによるデータの管理と削除\r\n"
         L"学習機能は設定画面からいつでもオン／オフを切り替えられます。\r\n"
-        L"保存された学習データは設定画面の「消去」ボタンからいつでも削除できるほか、%LOCALAPPDATA%\\CommonIME\\ フォルダーを削除することで全データを完全に消去できます。\r\n\r\n"
+        L"保存された学習データは設定画面の「すべて消去…」ボタンからいつでも削除できるほか、%LOCALAPPDATA%\\CommonIME\\ フォルダーを削除することで全データを完全に消去できます。\r\n\r\n"
         L"5. ソースコードの公開\r\n"
         L"透明性確保のため、本アプリのソースコードは GitHub で公開しています。\r\n"
         L"https://github.com/manpukuichiro/CommonIME_Windows\r\n";
 
+    static constexpr wchar_t kPrivacyTextEn[] =
+        L"CommonIME Privacy Policy\r\n"
+        L"==================================================\r\n\r\n"
+        L"1. 100% Offline — No External Transmission\r\n"
+        L"CommonIME runs completely offline.\r\n"
+        L"Typed text, conversion history, preceding context, learning data, user dictionary entries, settings, and device information are never transmitted to any external server.\r\n"
+        L"CommonIME contains no ad SDKs, crash reporting, or analytics/telemetry.\r\n\r\n"
+        L"2. Data Stored Locally on Your Device\r\n"
+        L"CommonIME stores only the following files in your local Windows user folder (%LOCALAPPDATA%\\CommonIME\\):\r\n"
+        L"- settings.bin: Your IME preferences configured in Settings\r\n"
+        L"- learning.bin: Candidates you explicitly selected and committed (only when learning is enabled)\r\n"
+        L"- user-dictionary.tsv: Custom words you explicitly registered\r\n\r\n"
+        L"3. Preceding Context Reference\r\n"
+        L"To improve conversion accuracy, CommonIME temporarily reads committed text on the same line in memory only.\r\n"
+        L"This text is never written to disk or transmitted anywhere.\r\n\r\n"
+        L"4. User Control & Data Deletion\r\n"
+        L"You can enable or disable learning at any time in Settings.\r\n"
+        L"You can delete all learned data using the \"Clear All…\" button, or remove all local data completely by deleting %LOCALAPPDATA%\\CommonIME\\.\r\n\r\n"
+        L"5. Open Source Transparency\r\n"
+        L"The source code of CommonIME is publicly available on GitHub:\r\n"
+        L"https://github.com/manpukuichiro/CommonIME_Windows\r\n";
+
     ShowInfoTextDialog(
-        owner, dpi, dark_mode,
-        L"日本語共通ライブ入力 — プライバシーポリシー",
-        kPrivacyText);
+        owner, dpi, dark_mode, english_ui,
+        english_ui ? L"CommonIME — Privacy Policy" : L"日本語共通ライブ入力 — プライバシーポリシー",
+        english_ui ? kPrivacyTextEn : kPrivacyTextJa);
 }
 
 LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) {
@@ -1578,40 +1785,63 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
                 DestroyWindow(hwnd);
                 return 0;
             }
+            const bool en = state->current.UseEnglishUi();
             if ((id == IDC_LIVE_CONVERSION || id == IDC_INCREMENTAL || id == IDC_PREDICTION ||
                  id == IDC_NEXT_WORD || id == IDC_CORRECTION || id == IDC_LEARN) &&
                 notify == BN_CLICKED) {
-                SaveCurrentSettings(*state, L"✓ 保存しました（次の入力開始時から反映）");
+                SaveCurrentSettings(
+                    *state,
+                    en ? L"✓ Saved (applies on next input)"
+                       : L"✓ 保存しました（次の入力開始時から反映）");
                 return 0;
             }
             if ((id == IDC_LIVE_HINT_DELAY || id == IDC_PUNCTUATION ||
-                 id == IDC_KATAKANA || id == IDC_FONT_SIZE) &&
+                 id == IDC_KATAKANA || id == IDC_FONT_SIZE || id == IDC_UI_LANGUAGE) &&
                 notify == CBN_SELCHANGE) {
-                SaveCurrentSettings(*state, L"✓ 保存しました（次の入力開始時から反映）");
+                state->current = ReadSettingsFromControls(hwnd);
+                if (id == IDC_UI_LANGUAGE) {
+                    ApplyUiLanguage(*state);
+                }
+                const bool now_en = state->current.UseEnglishUi();
+                SaveCurrentSettings(
+                    *state,
+                    now_en ? L"✓ Saved (applies on next input)"
+                           : L"✓ 保存しました（次の入力開始時から反映）");
                 return 0;
             }
             if (id == IDC_USER_DICTIONARY && notify == BN_CLICKED) {
                 if (commonime::settings::ShowUserDictionaryDialog(
-                        hwnd, GetModuleHandleW(nullptr), state->dpi, state->dark_mode)) {
-                    SetStatus(*state, L"✓ ユーザー辞書を更新しました（次の入力開始時から反映）", false);
+                        hwnd, GetModuleHandleW(nullptr), state->dpi, state->dark_mode, en)) {
+                    SetStatus(
+                        *state,
+                        en ? L"✓ User dictionary updated"
+                           : L"✓ ユーザー辞書を更新しました（次の入力開始時から反映）",
+                        false);
                 }
                 return 0;
             }
             if (id == IDC_SAVE) {
-                SaveCurrentSettings(*state, L"✓ 保存しました（次の入力開始時から反映）");
+                SaveCurrentSettings(
+                    *state,
+                    en ? L"✓ Saved (applies on next input)"
+                       : L"✓ 保存しました（次の入力開始時から反映）");
                 return 0;
             }
             if (id == IDC_LICENSES && notify == BN_CLICKED) {
-                ShowLicensesDialog(hwnd, state->dpi, state->dark_mode);
+                ShowLicensesDialog(hwnd, state->dpi, state->dark_mode, en);
                 return 0;
             }
             if (id == IDC_PRIVACY && notify == BN_CLICKED) {
-                ShowPrivacyPolicyDialog(hwnd, state->dpi, state->dark_mode);
+                ShowPrivacyPolicyDialog(hwnd, state->dpi, state->dark_mode, en);
                 return 0;
             }
             if (id == IDC_DEFAULTS) {
                 FillControlsFromSettings(*state, {});
-                SaveCurrentSettings(*state, L"✓ 初期値に戻して保存しました（学習データは保持）");
+                const bool now_en = state->current.UseEnglishUi();
+                SaveCurrentSettings(
+                    *state,
+                    now_en ? L"✓ Reset to defaults (learning kept)"
+                           : L"✓ 初期値に戻して保存しました（学習データは保持）");
                 return 0;
             }
             if (id == IDC_BACKUP || id == IDC_RESTORE || id == IDC_CLEAR) {
@@ -1619,9 +1849,11 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
                     MessageBoxW(
                         hwnd,
                         id == IDC_CLEAR
-                            ? L"これまでの学習をすべて消去しますか？\nこの操作は元に戻せません。必要なら先にバックアップしてください。"
-                            : L"選んだファイルで、現在の学習を置き換えますか？\n設定は変更しません。",
-                        L"日本語共通ライブ入力 学習データ",
+                            ? (en ? L"Clear all learned data?\nThis cannot be undone. Back up first if needed."
+                                  : L"これまでの学習をすべて消去しますか？\nこの操作は元に戻せません。必要なら先にバックアップしてください。")
+                            : (en ? L"Replace current learning data with the selected file?\nSettings will not be changed."
+                                  : L"選んだファイルで、現在の学習を置き換えますか？\n設定は変更しません。"),
+                        en ? L"CommonIME Learning Data" : L"日本語共通ライブ入力 学習データ",
                         MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) {
                     return 0;
                 }
@@ -1629,24 +1861,29 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
                 if (id == IDC_CLEAR) {
                     success = state->learning.ClearLearning();
                 } else {
-                    const auto path = ChooseFile(hwnd, id == IDC_BACKUP);
+                    const auto path = ChooseFile(hwnd, id == IDC_BACKUP, en);
                     if (path.empty()) return 0;
                     success = id == IDC_BACKUP ? state->learning.Backup(path)
                                                : state->learning.Restore(path);
                 }
                 if (!success) {
-                    SetStatus(*state, L"学習データの操作に失敗しました。", true);
+                    SetStatus(
+                        *state,
+                        en ? L"Learning data operation failed."
+                           : L"学習データの操作に失敗しました。",
+                        true);
                     MessageBoxW(
                         hwnd,
-                        L"操作に失敗しました。ファイルの形式・保存先・アクセス権を確認してください。",
+                        en ? L"Operation failed. Please check the file format, destination, and permissions."
+                           : L"操作に失敗しました。ファイルの形式・保存先・アクセス権を確認してください。",
                         L"CommonIME",
                         MB_OK | MB_ICONERROR);
                 } else {
                     SetStatus(
                         *state,
                         id == IDC_BACKUP
-                            ? L"✓ 学習データをバックアップしました。"
-                            : L"✓ 学習データを更新しました（次の入力から反映）",
+                            ? (en ? L"✓ Learning data backed up." : L"✓ 学習データをバックアップしました。")
+                            : (en ? L"✓ Learning data updated." : L"✓ 学習データを更新しました（次の入力から反映）"),
                         false);
                 }
                 return 0;
@@ -1663,7 +1900,12 @@ LRESULT CALLBACK MainWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
             break;
         }
     } catch (...) {
-        MessageBoxW(hwnd, L"設定の処理に失敗しました。", L"CommonIME", MB_OK | MB_ICONERROR);
+        const bool en = state != nullptr && state->current.UseEnglishUi();
+        MessageBoxW(
+            hwnd,
+            en ? L"An error occurred while processing settings." : L"設定の処理に失敗しました。",
+            L"CommonIME",
+            MB_OK | MB_ICONERROR);
         return 0;
     }
     return DefWindowProcW(hwnd, message, wparam, lparam);
@@ -1719,7 +1961,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show_command) {
     HWND window = CreateWindowExW(
         0,
         kSettingsWindowClass,
-        L"日本語共通ライブ入力 の設定",
+        state.current.UseEnglishUi() ? L"CommonIME Settings" : L"日本語共通ライブ入力 の設定",
         style,
         (std::max)(static_cast<int>(monitor_info.rcWork.left), pos_x),
         (std::max)(static_cast<int>(monitor_info.rcWork.top), pos_y),

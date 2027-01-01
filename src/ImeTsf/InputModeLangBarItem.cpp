@@ -15,6 +15,7 @@
 #include "Guids.h"
 #include "Module.h"
 #include "TextService.h"
+#include "../ConversionCore/UserSettings.h"
 
 namespace commonime::tsf {
 namespace {
@@ -315,8 +316,10 @@ STDMETHODIMP InputModeLangBarItem::Show(BOOL show) {
 
 STDMETHODIMP InputModeLangBarItem::GetTooltipString(BSTR* tooltip) {
     if (tooltip == nullptr) return E_POINTER;
+    const bool en = commonime::UserSettings::Load().UseEnglishUi();
     *tooltip = SysAllocString(
-        japanese_input_ ? L"CommonIME 日本語入力" : L"CommonIME 直接入力");
+        en ? (japanese_input_ ? L"CommonIME Japanese Input" : L"CommonIME Direct Input")
+           : (japanese_input_ ? L"CommonIME 日本語入力" : L"CommonIME 直接入力"));
     return *tooltip != nullptr ? S_OK : E_OUTOFMEMORY;
 }
 
@@ -330,18 +333,21 @@ STDMETHODIMP InputModeLangBarItem::OnClick(
         if (menu == nullptr) {
             return E_OUTOFMEMORY;
         }
+        const bool en = commonime::UserSettings::Load().UseEnglishUi();
         AppendMenuW(
             menu,
             MF_STRING | (japanese_input_ ? MF_CHECKED : MF_UNCHECKED),
             kMenuJapaneseInput,
-            L"日本語入力（あ）");
+            en ? L"Japanese Input (あ)" : L"日本語入力（あ）");
         AppendMenuW(
             menu,
             MF_STRING | (!japanese_input_ ? MF_CHECKED : MF_UNCHECKED),
             kMenuDirectInput,
-            L"直接入力（A）");
+            en ? L"Direct Input (A)" : L"直接入力（A）");
         AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-        AppendMenuW(menu, MF_STRING, kMenuOpenSettings, L"日本語共通ライブ入力 の設定…");
+        AppendMenuW(
+            menu, MF_STRING, kMenuOpenSettings,
+            en ? L"CommonIME Settings…" : L"日本語共通ライブ入力 の設定…");
         const UINT selected = TrackPopupMenu(
             menu,
             TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON,
@@ -358,16 +364,17 @@ STDMETHODIMP InputModeLangBarItem::OnClick(
 
 STDMETHODIMP InputModeLangBarItem::InitMenu(ITfMenu* menu) {
     if (!menu) return E_INVALIDARG;
-    constexpr wchar_t jp_label[] = L"日本語入力（あ）";
-    constexpr wchar_t direct_label[] = L"直接入力（A）";
-    constexpr wchar_t settings_label[] = L"日本語共通ライブ入力 の設定…";
+    const bool en = commonime::UserSettings::Load().UseEnglishUi();
+    const wchar_t* jp_label = en ? L"Japanese Input (あ)" : L"日本語入力（あ）";
+    const wchar_t* direct_label = en ? L"Direct Input (A)" : L"直接入力（A）";
+    const wchar_t* settings_label = en ? L"CommonIME Settings…" : L"日本語共通ライブ入力 の設定…";
     (void)menu->AddMenuItem(
         kMenuJapaneseInput,
         japanese_input_ ? TF_LBMENUF_RADIOCHECKED : 0,
         nullptr,
         nullptr,
         jp_label,
-        static_cast<ULONG>(std::size(jp_label) - 1),
+        static_cast<ULONG>(wcslen(jp_label)),
         nullptr);
     (void)menu->AddMenuItem(
         kMenuDirectInput,
@@ -375,7 +382,7 @@ STDMETHODIMP InputModeLangBarItem::InitMenu(ITfMenu* menu) {
         nullptr,
         nullptr,
         direct_label,
-        static_cast<ULONG>(std::size(direct_label) - 1),
+        static_cast<ULONG>(wcslen(direct_label)),
         nullptr);
     (void)menu->AddMenuItem(0, TF_LBMENUF_SEPARATOR, nullptr, nullptr, nullptr, 0, nullptr);
     return menu->AddMenuItem(
@@ -384,7 +391,7 @@ STDMETHODIMP InputModeLangBarItem::InitMenu(ITfMenu* menu) {
         nullptr,
         nullptr,
         settings_label,
-        static_cast<ULONG>(std::size(settings_label) - 1),
+        static_cast<ULONG>(wcslen(settings_label)),
         nullptr);
 }
 
@@ -411,7 +418,13 @@ STDMETHODIMP InputModeLangBarItem::OnMenuSelect(UINT identifier) {
         PROCESS_INFORMATION process{};
         if (!CreateProcessW(executable.c_str(), command.data(), nullptr, nullptr, FALSE, 0, nullptr,
                             executable.parent_path().c_str(), &startup, &process)) {
-            MessageBoxW(nullptr, L"設定画面を開けませんでした。日本語共通ライブ入力を再インストールしてください。", L"日本語共通ライブ入力", MB_OK | MB_ICONERROR);
+            const bool en = commonime::UserSettings::Load().UseEnglishUi();
+            MessageBoxW(
+                nullptr,
+                en ? L"Could not open CommonIME Settings. Please reinstall CommonIME."
+                   : L"設定画面を開けませんでした。日本語共通ライブ入力を再インストールしてください。",
+                en ? L"CommonIME" : L"日本語共通ライブ入力",
+                MB_OK | MB_ICONERROR);
             return E_FAIL;
         }
         CloseHandle(process.hThread);

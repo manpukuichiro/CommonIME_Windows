@@ -15,7 +15,7 @@ std::filesystem::path UserSettings::DefaultPath() {
     return std::filesystem::path(folder) / L"CommonIME" / L"settings.bin";
 }
 UserSettings UserSettings::Load(const std::filesystem::path& path) {
-    std::array<std::uint32_t, 11> data{};
+    std::array<std::uint32_t, 12> data{};
     std::ifstream file(path, std::ios::binary);
     if (!file) return {};
     file.read(reinterpret_cast<char*>(data.data()), sizeof(std::uint32_t) * 8);
@@ -29,7 +29,7 @@ UserSettings UserSettings::Load(const std::filesystem::path& path) {
         if (file.peek() != EOF) return {};
         return {data[1] != 0, data[2] != 0, data[3] != 0,
                 static_cast<int>(data[4]), static_cast<int>(data[5]),
-                static_cast<int>(data[6]), data[7] != 0, false, 800, true};
+                static_cast<int>(data[6]), data[7] != 0, false, 800, true, 0};
     }
     if (data[0] == 2) {
         file.read(reinterpret_cast<char*>(&data[8]), sizeof(std::uint32_t));
@@ -37,7 +37,7 @@ UserSettings UserSettings::Load(const std::filesystem::path& path) {
             file.peek() != EOF || data[8] > 1) return {};
         return {data[1] != 0, data[2] != 0, data[3] != 0,
                 static_cast<int>(data[4]), static_cast<int>(data[5]),
-                static_cast<int>(data[6]), data[7] != 0, data[8] != 0, 800, true};
+                static_cast<int>(data[6]), data[7] != 0, data[8] != 0, 800, true, 0};
     }
     if (data[0] == 3) {
         file.read(reinterpret_cast<char*>(&data[8]), sizeof(std::uint32_t) * 3);
@@ -48,7 +48,19 @@ UserSettings UserSettings::Load(const std::filesystem::path& path) {
         return {data[1] != 0, data[2] != 0, data[3] != 0,
                 static_cast<int>(data[4]), static_cast<int>(data[5]),
                 static_cast<int>(data[6]), data[7] != 0, data[8] != 0,
-                static_cast<int>(data[9]), data[10] != 0};
+                static_cast<int>(data[9]), data[10] != 0, 0};
+    }
+    if (data[0] == 4) {
+        file.read(reinterpret_cast<char*>(&data[8]), sizeof(std::uint32_t) * 4);
+        const bool valid_hint = data[9] == 0 || data[9] == 400 || data[9] == 600 ||
+                                data[9] == 800 || data[9] == 1000;
+        if (file.gcount() != static_cast<std::streamsize>(sizeof(std::uint32_t) * 4) ||
+            file.peek() != EOF || data[8] > 1 || !valid_hint || data[10] > 1 ||
+            data[11] > 2) return {};
+        return {data[1] != 0, data[2] != 0, data[3] != 0,
+                static_cast<int>(data[4]), static_cast<int>(data[5]),
+                static_cast<int>(data[6]), data[7] != 0, data[8] != 0,
+                static_cast<int>(data[9]), data[10] != 0, static_cast<int>(data[11])};
     }
     return {};
 }
@@ -58,11 +70,12 @@ bool UserSettings::Save(const std::filesystem::path& path) const {
                             live_hint_delay_ms == 1000;
     if (path.empty() || (katakana_rank != 0 && katakana_rank != 2 && katakana_rank != 3) ||
         (font_size != 13 && font_size != 15 && font_size != 19) || punctuation < 0 ||
-        punctuation > 3 || !valid_hint) return false;
-    const std::array<std::uint32_t, 11> data{3, incremental, prediction, correction,
+        punctuation > 3 || !valid_hint || ui_language < 0 || ui_language > 2) return false;
+    const std::array<std::uint32_t, 12> data{4, incremental, prediction, correction,
         static_cast<std::uint32_t>(katakana_rank), static_cast<std::uint32_t>(font_size),
         static_cast<std::uint32_t>(punctuation), learn, live_conversion,
-        static_cast<std::uint32_t>(live_hint_delay_ms), next_word_prediction};
+        static_cast<std::uint32_t>(live_hint_delay_ms), next_word_prediction,
+        static_cast<std::uint32_t>(ui_language)};
     std::error_code error;
     std::filesystem::create_directories(path.parent_path(), error);
     if (error) return false;
@@ -83,5 +96,13 @@ std::wstring UserSettings::Punctuate(std::wstring text) const {
         if (ch == L'。' && punctuation >= 2) ch = L'．';
     }
     return text;
+}
+bool UserSettings::IsSystemJapanese() noexcept {
+    return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_JAPANESE;
+}
+bool UserSettings::UseEnglishUi() const noexcept {
+    if (ui_language == 1) return false;
+    if (ui_language == 2) return true;
+    return !IsSystemJapanese();
 }
 }

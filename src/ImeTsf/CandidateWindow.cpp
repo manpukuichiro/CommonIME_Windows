@@ -80,43 +80,44 @@ void FrameSolid(HDC device_context, const RECT& rectangle, COLORREF color) {
     return (candidate_count + CandidateWindow::kPageSize - 1) / CandidateWindow::kPageSize;
 }
 
-[[nodiscard]] std::wstring FilterLabel(commonime::CandidateFilter filter) {
+[[nodiscard]] std::wstring FilterLabel(commonime::CandidateFilter filter, bool english_ui) {
     switch (filter) {
     case commonime::CandidateFilter::Normal:
-        return L"通常";
+        return english_ui ? L"Normal" : L"通常";
     case commonime::CandidateFilter::SingleKanji:
-        return L"単漢字";
+        return english_ui ? L"Kanji" : L"単漢字";
     case commonime::CandidateFilter::Kana:
-        return L"かな";
+        return english_ui ? L"Kana" : L"かな";
     default:
-        return L"すべて";
+        return english_ui ? L"All" : L"すべて";
     }
 }
 
-[[nodiscard]] BadgeInfo CandidateBadgeInfo(const commonime::ConversionCandidate& candidate) noexcept {
+[[nodiscard]] BadgeInfo CandidateBadgeInfo(
+    const commonime::ConversionCandidate& candidate, bool english_ui) noexcept {
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiCorrection)) {
-        return {L"補正", BadgeTone::Correction};
+        return {english_ui ? L"Fix" : L"補正", BadgeTone::Correction};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiLearned)) {
-        return {L"学習", BadgeTone::Learned};
+        return {english_ui ? L"Learned" : L"学習", BadgeTone::Learned};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiPrediction)) {
-        return {L"予測", BadgeTone::Prediction};
+        return {english_ui ? L"Predict" : L"予測", BadgeTone::Prediction};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiOrthographicVariant)) {
-        return {L"表記", BadgeTone::Neutral};
+        return {english_ui ? L"Variant" : L"表記", BadgeTone::Neutral};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiSingleKanji)) {
-        return {L"単漢字", BadgeTone::Neutral};
+        return {english_ui ? L"Kanji" : L"単漢字", BadgeTone::Neutral};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiProperNoun)) {
-        return {L"固有", BadgeTone::Neutral};
+        return {english_ui ? L"Proper" : L"固有", BadgeTone::Neutral};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiKana)) {
-        return {L"かな", BadgeTone::Neutral};
+        return {english_ui ? L"Kana" : L"かな", BadgeTone::Neutral};
     }
     if (HasCandidateUiFlag(candidate.ui_flags, kCandidateUiSymbol)) {
-        return {L"記号", BadgeTone::Neutral};
+        return {english_ui ? L"Symbol" : L"記号", BadgeTone::Neutral};
     }
     return {};
 }
@@ -139,19 +140,23 @@ void FrameSolid(HDC device_context, const RECT& rectangle, COLORREF color) {
     bool show_number_shortcuts,
     std::size_t candidate_count,
     std::size_t active_segment_index,
-    std::size_t segment_count) {
+    std::size_t segment_count,
+    bool english_ui) {
     if (preview_mode && show_number_shortcuts) {
         const std::size_t max_shortcut = (std::min)(candidate_count, CandidateWindow::kPageSize);
         if (max_shortcut >= 2) {
-            return L"1-" + std::to_wstring(max_shortcut) + L" で選択  ・  Space 詳細";
+            return english_ui
+                ? (L"1-" + std::to_wstring(max_shortcut) + L" Select  ·  Space Details")
+                : (L"1-" + std::to_wstring(max_shortcut) + L" で選択  ・  Space 詳細");
         }
     }
     if (segment_count > 1) {
-        return L"文節 " + std::to_wstring(active_segment_index + 1) + L" / " +
+        return (english_ui ? L"Clause " : L"文節 ") +
+               std::to_wstring(active_segment_index + 1) + L" / " +
                std::to_wstring(segment_count);
     }
     if (preview_mode) {
-        return L"Space 変換  ・  Tab 予測";
+        return english_ui ? L"Space Convert  ·  Tab Predict" : L"Space 変換  ・  Tab 予測";
     }
     return {};
 }
@@ -671,7 +676,7 @@ bool CandidateWindow::PaintDirect2D(HDC target_dc, const RECT& client) {
                 rt->FillRoundedRectangle(
                     D2D1::RoundedRect(pill, ScaleF(5.0f, dpi_), ScaleF(5.0f, dpi_)), brush);
             }
-            const std::wstring label = FilterLabel(box.filter);
+            const std::wstring label = FilterLabel(box.filter, english_ui_);
             brush->SetColor(ToD2DColor(active ? palette.accent : palette.muted_text));
             IDWriteTextFormat* tab_fmt =
                 active ? render_->active_tab_format.Get() : render_->tab_format.Get();
@@ -807,7 +812,7 @@ bool CandidateWindow::PaintDirect2D(HDC target_dc, const RECT& client) {
             text_left += num_w + ScaleF(6.0f, dpi_);
         }
 
-        const BadgeInfo badge = CandidateBadgeInfo(candidates_[index]);
+        const BadgeInfo badge = CandidateBadgeInfo(candidates_[index], english_ui_);
         if (badge.label[0] != L'\0') {
             const std::wstring badge_text = badge.label;
             const float badge_text_w = MeasureDirectWriteWidth(
@@ -929,7 +934,7 @@ bool CandidateWindow::PaintDirect2D(HDC target_dc, const RECT& client) {
 
         const std::wstring left_label = FooterLeftLabel(
             preview_mode_, show_number_shortcuts_, candidates_.size(),
-            active_segment_index_, segment_count_);
+            active_segment_index_, segment_count_, english_ui_);
         if (!left_label.empty() && left_max > pad_x) {
             const D2D1_RECT_F left_rect = D2D1::RectF(
                 pad_x, footer_top, left_max, static_cast<float>(client.bottom));
@@ -973,7 +978,7 @@ void CandidateWindow::PaintGdiFallback(HDC device_context, const RECT& client) {
         for (std::size_t i = 0; i < tab_hit_boxes_.size(); ++i) {
             const TabHitBox& box = tab_hit_boxes_[i];
             const bool active = box.filter == active_filter_;
-            const std::wstring label = FilterLabel(box.filter);
+            const std::wstring label = FilterLabel(box.filter, english_ui_);
             SetTextColor(device_context, active ? palette.accent : palette.muted_text);
             RECT tab = box.rect;
             DrawTextW(
@@ -1039,7 +1044,7 @@ void CandidateWindow::PaintGdiFallback(HDC device_context, const RECT& client) {
             text_rectangle.left = number_rectangle.right + Scale(6, dpi_);
         }
 
-        const BadgeInfo badge = CandidateBadgeInfo(candidates_[index]);
+        const BadgeInfo badge = CandidateBadgeInfo(candidates_[index], english_ui_);
         if (badge.label[0] != L'\0') {
             const HGDIOBJ old_small_font = SelectObject(
                 device_context, small_font_ != nullptr ? small_font_ : old_font);
@@ -1082,7 +1087,7 @@ void CandidateWindow::PaintGdiFallback(HDC device_context, const RECT& client) {
         FillSolid(device_context, footer, palette.chrome_background);
         const std::wstring left_label = FooterLeftLabel(
             preview_mode_, show_number_shortcuts_, candidates_.size(),
-            active_segment_index_, segment_count_);
+            active_segment_index_, segment_count_, english_ui_);
         if (!left_label.empty()) {
             RECT left = footer;
             left.left += horizontal_padding_;
@@ -1136,7 +1141,7 @@ void CandidateWindow::UpdateInteractiveLayout(int client_width, int client_heigh
                                      : nullptr;
         int x = horizontal_padding_ - Scale(4, dpi_);
         for (commonime::CandidateFilter filter : available_filters_) {
-            const std::wstring label = FilterLabel(filter);
+            const std::wstring label = FilterLabel(filter, english_ui_);
             int label_width = Scale(36, dpi_);
             if (EnsureDirect2D() && render_->active_tab_format != nullptr) {
                 label_width = static_cast<int>(std::ceil(MeasureDirectWriteWidth(
@@ -1216,7 +1221,7 @@ void CandidateWindow::ResizeAndPosition(RECT text_rectangle) {
                                                   render_->annotation_format.Get(),
                                                   annotation)));
             }
-            const BadgeInfo badge = CandidateBadgeInfo(candidates_[index]);
+            const BadgeInfo badge = CandidateBadgeInfo(candidates_[index], english_ui_);
             if (badge.label[0] != L'\0') {
                 row_width += Scale(20, dpi_) + static_cast<int>(std::ceil(MeasureDirectWriteWidth(
                                                    render_->dwrite_factory.Get(),
@@ -1232,7 +1237,7 @@ void CandidateWindow::ResizeAndPosition(RECT text_rectangle) {
             GetTextExtentPoint32W(
                 device_context, label.c_str(), static_cast<int>(label.size()), &extent);
             row_width += extent.cx;
-            if (CandidateBadgeInfo(candidates_[index]).label[0] != L'\0') {
+            if (CandidateBadgeInfo(candidates_[index], english_ui_).label[0] != L'\0') {
                 row_width += Scale(56, dpi_);
             }
         }
@@ -1244,7 +1249,7 @@ void CandidateWindow::ResizeAndPosition(RECT text_rectangle) {
         int footer_width = 0;
         const std::wstring left_label = FooterLeftLabel(
             preview_mode_, show_number_shortcuts_, candidates_.size(),
-            active_segment_index_, segment_count_);
+            active_segment_index_, segment_count_, english_ui_);
         if (!left_label.empty()) {
             if (has_d2d) {
                 footer_width += static_cast<int>(std::ceil(MeasureDirectWriteWidth(
@@ -1266,7 +1271,7 @@ void CandidateWindow::ResizeAndPosition(RECT text_rectangle) {
     if (header_height_ > 0) {
         int header_width = Scale(46, dpi_);
         for (commonime::CandidateFilter filter : available_filters_) {
-            const std::wstring label = FilterLabel(filter);
+            const std::wstring label = FilterLabel(filter, english_ui_);
             int label_w = Scale(36, dpi_);
             if (has_d2d) {
                 label_w = static_cast<int>(std::ceil(MeasureDirectWriteWidth(
