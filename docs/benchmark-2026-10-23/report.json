@@ -1,0 +1,260 @@
+{
+  "generated_utc": "2026-10-23T05:02:13.436951+00:00",
+  "label": "baseline 2026-10-23 (assets as shipped)",
+  "definitions": {
+    "full": "ConversionSession::Begin DisplayText (multi-segment whole-input analysis)",
+    "space": "TSF first Space: Suggest preview (8) then BeginFromPreview, falling back to Begin",
+    "convert": "Convert() first 24 candidates; punctuation-free readings only",
+    "acc1": "exact match with any reference",
+    "min_cer": "AJIMEE-Bench MinCER of the top output"
+  },
+  "sha256": {
+    "server": "cc27b49cefcd9f4c7e3658417a77f9ee32faff63c63731812be0c644be5568b5",
+    "dictionary": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "language_model": "d273cb6573995f3c4c689294ea9450947d5ce60c2fb768a080a779fb4c796f68",
+    "linear": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "neural": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\third_party\\ajimee-bench\\cases.jsonl": "4e9f989c15801191dbccc7a0687f6d72e198048238739e2ac7910aefcb2a167a",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\third_party\\wikipedia-benchmark\\cases.jsonl": "44b78dbe8f9798d3dfc2ddf69ca432d858f709ef8da3ee58df85644a9a70bfd2"
+  },
+  "split": "all",
+  "measurements": 5754,
+  "elapsed_seconds": 187.3,
+  "groups": {
+    "ajimee/sentence/test": {
+      "cases": 200,
+      "full_acc1": 0.145,
+      "full_min_cer": 0.3208,
+      "space_acc1": 0.15,
+      "space_min_cer": 0.3868,
+      "convert_cases": 92,
+      "convert_top1": 0.2391,
+      "convert_top3": 0.413,
+      "convert_top10": 0.4674,
+      "convert_top24": 0.4891,
+      "convert_mrr": 0.3252
+    },
+    "ajimee/sentence/test#context": {
+      "cases": 100,
+      "full_acc1": 0.11,
+      "full_min_cer": 0.3481,
+      "space_acc1": 0.14,
+      "space_min_cer": 0.3891,
+      "convert_cases": 45,
+      "convert_top1": 0.2,
+      "convert_top3": 0.3556,
+      "convert_top10": 0.4222,
+      "convert_top24": 0.4444,
+      "convert_mrr": 0.2754
+    },
+    "ajimee/sentence/test#no_context": {
+      "cases": 100,
+      "full_acc1": 0.18,
+      "full_min_cer": 0.2935,
+      "space_acc1": 0.16,
+      "space_min_cer": 0.3844,
+      "convert_cases": 47,
+      "convert_top1": 0.2766,
+      "convert_top3": 0.4681,
+      "convert_top10": 0.5106,
+      "convert_top24": 0.5319,
+      "convert_mrr": 0.3728
+    },
+    "wikipedia/clause/dev": {
+      "cases": 1024,
+      "full_acc1": 0.4443,
+      "full_min_cer": 0.2142,
+      "space_acc1": 0.4395,
+      "space_min_cer": 0.2048,
+      "convert_cases": 1024,
+      "convert_top1": 0.4395,
+      "convert_top3": 0.5986,
+      "convert_top10": 0.6729,
+      "convert_top24": 0.6895,
+      "convert_mrr": 0.5257
+    },
+    "wikipedia/clause/dev#proper_noun": {
+      "cases": 286,
+      "full_acc1": 0.3112,
+      "full_min_cer": 0.3081,
+      "space_acc1": 0.3147,
+      "space_min_cer": 0.2948,
+      "convert_cases": 286,
+      "convert_top1": 0.3147,
+      "convert_top3": 0.4336,
+      "convert_top10": 0.4825,
+      "convert_top24": 0.4965,
+      "convert_mrr": 0.3778
+    },
+    "wikipedia/clause/test": {
+      "cases": 976,
+      "full_acc1": 0.4098,
+      "full_min_cer": 0.2235,
+      "space_acc1": 0.4211,
+      "space_min_cer": 0.2101,
+      "convert_cases": 976,
+      "convert_top1": 0.4211,
+      "convert_top3": 0.5912,
+      "convert_top10": 0.6629,
+      "convert_top24": 0.6875,
+      "convert_mrr": 0.5125
+    },
+    "wikipedia/clause/test#proper_noun": {
+      "cases": 343,
+      "full_acc1": 0.3265,
+      "full_min_cer": 0.2958,
+      "space_acc1": 0.3557,
+      "space_min_cer": 0.2705,
+      "convert_cases": 343,
+      "convert_top1": 0.3557,
+      "convert_top3": 0.4519,
+      "convert_top10": 0.5044,
+      "convert_top24": 0.5394,
+      "convert_mrr": 0.4091
+    },
+    "wikipedia/sentence/dev": {
+      "cases": 485,
+      "full_acc1": 0.1237,
+      "full_min_cer": 0.3381,
+      "space_acc1": 0.0845,
+      "space_min_cer": 0.4583
+    },
+    "wikipedia/sentence/dev#proper_noun": {
+      "cases": 271,
+      "full_acc1": 0.0959,
+      "full_min_cer": 0.4033,
+      "space_acc1": 0.0701,
+      "space_min_cer": 0.5096
+    },
+    "wikipedia/sentence/test": {
+      "cases": 515,
+      "full_acc1": 0.1301,
+      "full_min_cer": 0.3137,
+      "space_acc1": 0.0913,
+      "space_min_cer": 0.4536
+    },
+    "wikipedia/sentence/test#proper_noun": {
+      "cases": 283,
+      "full_acc1": 0.0954,
+      "full_min_cer": 0.3751,
+      "space_acc1": 0.0671,
+      "space_min_cer": 0.5062
+    },
+    "ajimee/sentence/test#context_ablation": {
+      "with_context": {
+        "cases": 100,
+        "full_acc1": 0.11,
+        "full_min_cer": 0.3481,
+        "space_acc1": 0.14,
+        "space_min_cer": 0.3891,
+        "convert_cases": 45,
+        "convert_top1": 0.2,
+        "convert_top3": 0.3556,
+        "convert_top10": 0.4222,
+        "convert_top24": 0.4444,
+        "convert_mrr": 0.2754
+      },
+      "without_context": {
+        "cases": 100,
+        "full_acc1": 0.12,
+        "full_min_cer": 0.3457,
+        "space_acc1": 0.15,
+        "space_min_cer": 0.3874,
+        "convert_cases": 45,
+        "convert_top1": 0.2222,
+        "convert_top3": 0.3778,
+        "convert_top10": 0.4,
+        "convert_top24": 0.4222,
+        "convert_mrr": 0.2864
+      }
+    },
+    "wikipedia/clause/dev#context_ablation": {
+      "with_context": {
+        "cases": 899,
+        "full_acc1": 0.4505,
+        "full_min_cer": 0.2105,
+        "space_acc1": 0.4472,
+        "space_min_cer": 0.2007,
+        "convert_cases": 899,
+        "convert_top1": 0.4472,
+        "convert_top3": 0.6029,
+        "convert_top10": 0.6741,
+        "convert_top24": 0.6919,
+        "convert_mrr": 0.5309
+      },
+      "without_context": {
+        "cases": 899,
+        "full_acc1": 0.4638,
+        "full_min_cer": 0.2033,
+        "space_acc1": 0.4638,
+        "space_min_cer": 0.1928,
+        "convert_cases": 899,
+        "convert_top1": 0.4638,
+        "convert_top3": 0.6018,
+        "convert_top10": 0.6741,
+        "convert_top24": 0.6908,
+        "convert_mrr": 0.54
+      }
+    },
+    "wikipedia/clause/test#context_ablation": {
+      "with_context": {
+        "cases": 839,
+        "full_acc1": 0.3933,
+        "full_min_cer": 0.2281,
+        "space_acc1": 0.4041,
+        "space_min_cer": 0.2138,
+        "convert_cases": 839,
+        "convert_top1": 0.4041,
+        "convert_top3": 0.5745,
+        "convert_top10": 0.6484,
+        "convert_top24": 0.6758,
+        "convert_mrr": 0.4967
+      },
+      "without_context": {
+        "cases": 839,
+        "full_acc1": 0.3993,
+        "full_min_cer": 0.2257,
+        "space_acc1": 0.4148,
+        "space_min_cer": 0.2082,
+        "convert_cases": 839,
+        "convert_top1": 0.4148,
+        "convert_top3": 0.5733,
+        "convert_top10": 0.6484,
+        "convert_top24": 0.677,
+        "convert_mrr": 0.5026
+      }
+    },
+    "wikipedia/sentence/dev#context_ablation": {
+      "with_context": {
+        "cases": 347,
+        "full_acc1": 0.1354,
+        "full_min_cer": 0.3175,
+        "space_acc1": 0.0922,
+        "space_min_cer": 0.4524
+      },
+      "without_context": {
+        "cases": 347,
+        "full_acc1": 0.1354,
+        "full_min_cer": 0.3175,
+        "space_acc1": 0.0922,
+        "space_min_cer": 0.4524
+      }
+    },
+    "wikipedia/sentence/test#context_ablation": {
+      "with_context": {
+        "cases": 369,
+        "full_acc1": 0.1192,
+        "full_min_cer": 0.3178,
+        "space_acc1": 0.0786,
+        "space_min_cer": 0.4651
+      },
+      "without_context": {
+        "cases": 369,
+        "full_acc1": 0.1192,
+        "full_min_cer": 0.3178,
+        "space_acc1": 0.0786,
+        "space_min_cer": 0.4651
+      }
+    }
+  }
+}

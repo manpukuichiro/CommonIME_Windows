@@ -1,0 +1,23 @@
+Japanese CommonIME Windows (日本語共通ライブ入力)
+Copyright 2026 Manpuku Ichiro
+
+This software's source code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Bundled third-party data, models, and derived assets are governed by their
+respective licenses:
+
+- assets/commonime-language-model.bin:
+  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+  derived from Wikipedia Japanese articles, Tatoeba (CC BY 2.0 FR), and
+  Japanese government open data (PDL 1.0).
+- assets/commonime-unidic.bin:
+  Derived from UniDic ver.2025.12 (3-clause BSD License), Web NDL Authorities /
+  NDLSH, and Wikidata (CC0 1.0 Universal).
+- assets/commonime-transformer-reranker.bin:
+  Distilled using llm-jp/llm-jp-3-1.8b (Apache License 2.0) as teacher model
+  (teacher weights are not bundled).
+- src/ConversionCore/KanjiCommonness.h:
+  Derived from Unicode Unihan (Unicode License V3).
+- TSF implementation reference:
+  Microsoft Windows-classic-samples (MIT License).

@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-10-23T04:49:36.070918+00:00",
+  "source_url": "https://raw.githubusercontent.com/azooKey/AJIMEE-Bench/401666cd56d1a570c2021798b64b6da4396bfd45/JWTD_v2/v1/evaluation_items.json",
+  "commit": "401666cd56d1a570c2021798b64b6da4396bfd45",
+  "items_sha256": "e9eb668fd6aa14b1e26436f429b5550108af0a1dfd443b8cea0bcb3ab3028fca",
+  "cases_sha256": "4e9f989c15801191dbccc7a0687f6d72e198048238739e2ac7910aefcb2a167a",
+  "license": "CC BY-SA 3.0 (data); evaluation code in the upstream repository is CC0 1.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "AJIMEE-Bench by azooKey, built from the Japanese Wikipedia Typo Dataset v2 (Kyoto University). Modified: katakana input converted to hiragana.",
+  "counts": {
+    "context": 100,
+    "no_context": 100
+  },
+  "use": "Evaluation only. Do not train, tune thresholds, or mine errors from these cases."
+}

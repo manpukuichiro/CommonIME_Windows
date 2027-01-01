@@ -1,0 +1,13 @@
+出典：AJIMEE-Bench（azooKey）JWTD_v2/v1/evaluation_items.json
+https://github.com/azooKey/AJIMEE-Bench
+固定コミット：401666cd56d1a570c2021798b64b6da4396bfd45
+
+元データ：京都大学 日本語Wikipedia入力誤りデータセット（v2）
+https://nlp.ist.i.kyoto-u.ac.jp/?日本語Wikipedia入力誤りデータセット
+
+ライセンス：Creative Commons Attribution-ShareAlike 3.0（CC BY-SA 3.0）
+https://creativecommons.org/licenses/by-sa/3.0/
+
+evaluation_items.json は取得したままのファイルです。cases.jsonl は、カタカナの入力をひらがなへ変換し、
+重複した許容解を除いて CommonIME の評価形式へ加工したものです。
+評価専用です。学習・閾値調整・誤り例の採掘には使いません。IME本体には同梱しません。

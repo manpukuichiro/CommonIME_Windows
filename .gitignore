@@ -1,0 +1,10 @@
+artifacts/
+build/
+dist/
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+__pycache__/
+*.pyc

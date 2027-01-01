@@ -1,0 +1,134 @@
+{
+  "description": "Manually authored semantic groups, not corpus counts or sentence replacements. Exact surface tokens only; existing stronger associations are preserved.",
+  "frames": [
+    {
+      "name": "process-precision",
+      "slots": [
+        [
+          "変換",
+          "認識",
+          "検索",
+          "測定",
+          "予測",
+          "検出",
+          "判定",
+          "翻訳",
+          "解析",
+          "推定"
+        ],
+        [
+          "精度"
+        ]
+      ],
+      "adjustment": -3500
+    },
+    {
+      "name": "quality-improvement",
+      "slots": [
+        [
+          "精度",
+          "品質",
+          "性能",
+          "効率",
+          "生産性",
+          "正確性",
+          "安全性",
+          "信頼性"
+        ],
+        [
+          "を"
+        ],
+        [
+          "上げる",
+          "上げ",
+          "高める",
+          "高め"
+        ]
+      ],
+      "adjustment": -3500
+    },
+    {
+      "name": "publication-content",
+      "slots": [
+        [
+          "新聞",
+          "雑誌",
+          "広報誌",
+          "機関誌"
+        ],
+        [
+          "の"
+        ],
+        [
+          "記事",
+          "社説",
+          "論説"
+        ]
+      ],
+      "adjustment": -3500
+    },
+    {
+      "name": "written-content-writing",
+      "slots": [
+        [
+          "記事",
+          "文章",
+          "論文",
+          "報告書",
+          "手紙",
+          "作文",
+          "原稿",
+          "日記",
+          "小説",
+          "説明書"
+        ],
+        [
+          "を"
+        ],
+        [
+          "書く",
+          "書き",
+          "書い"
+        ]
+      ],
+      "adjustment": -3500
+    },
+    {
+      "name": "infrastructure-fault",
+      "slots": [
+        [
+          "通信",
+          "回線",
+          "ネットワーク",
+          "システム",
+          "接続"
+        ],
+        [
+          "障害",
+          "不具合"
+        ]
+      ],
+      "adjustment": -3500
+    },
+    {
+      "name": "fault-repair",
+      "slots": [
+        [
+          "障害",
+          "不具合",
+          "故障"
+        ],
+        [
+          "を"
+        ],
+        [
+          "直す",
+          "直し",
+          "直さ",
+          "直せ"
+        ]
+      ],
+      "adjustment": -3500
+    }
+  ]
+}

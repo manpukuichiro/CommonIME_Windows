@@ -1,0 +1,586 @@
+{
+  "generated_utc": "2026-10-18T10:59:15.538384+00:00",
+  "sha256": {
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\runtime\\CoreTests-eval.exe": "9282ebf72f2d354d3f2e94669bb5459f81bba2c5e71a126125a69fd585ddc57a",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\runtime\\commonime-unidic.bin": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\runtime\\commonime-reranker.bin": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\runtime\\commonime-neural-reranker.bin": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\baseline.bin": "72f4b854666b6f9c7b2fd2c02a851026a3f1580786850312fd8cf77293a4ab9b",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\candidate.bin": "d273cb6573995f3c4c689294ea9450947d5ce60c2fb768a080a779fb4c796f68",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\general.tsv": "497792b97b938dad5cc0a145c041f8fa952cba6584368b1cf9e29acb2249a30d",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\targeted.tsv": "2a9633c9fc9563c0038b84e8aebc85484a20383574a75fc6bba95eda5121d930",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\heldout-phrases.tsv": "1950d1c2535b281f7f27cf05c534d7ae23fdf7831f3366578c1bd989ed921461",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\heldout-sentences.tsv": "527d3712369156410beb2e6ca68e7d51415b3d610374f4b72197c60beb0e55f1",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\maff-food\\heldout-phrases.tsv": "316275ddc9c2a744aba9bdd99011309184b7ded2afc4acad0b4b807ae38f6d5e",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\maff-food\\heldout-sentences.tsv": "0b0d3649742d70d14933b18a872094a6ca117d5eb35c6ae2d89e7b7d340902e1",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\mhlw-work\\heldout-phrases.tsv": "cb33622a6dfdf8f304d59fbb698b476cc4353ac288f5df7a72a98227c57cf2c1",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\mhlw-work\\heldout-sentences.tsv": "0a8463981cc7a105331cbb9adf1af320db7680a4085a1bc4ac9c0cfe02ae99e3",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\jma-weather\\heldout-phrases.tsv": "f45d79cfb3011d93ed7cef52316f258959db40f6982bd453f5018df918484d7d",
+    "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\jma-weather\\heldout-sentences.tsv": "fd362a54eac066bb036e49476c191f67ae68fda8ffa4385b9db8c95a3ff00ea3"
+  },
+  "notes": [
+    "Exact surface match; acceptable spelling variants still count as misses.",
+    "First24 means first 24 returned positions, not an internal path-family count; all_returned includes appended spelling variants.",
+    "Initial mode is a core Suggest/preview/BeginFromPreview audit, not a Windows TSF keystroke test; its returned list has a different construction from Convert.",
+    "Initial mode excludes user learning, romaji typo correction, and the configured literal-katakana promotion. Top3 is not a claim about the default Windows UI order.",
+    "Timing is wall time around each server request, including IPC and process warmup. It is a diagnostic, not an isolated performance benchmark."
+  ],
+  "case_sets": {
+    "previous-general": {
+      "cases": 2000,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\general.tsv"
+    },
+    "previous-targeted": {
+      "cases": 154,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\targeted.tsv"
+    },
+    "previous-heldout-phrases": {
+      "cases": 1706,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\heldout-phrases.tsv"
+    },
+    "previous-heldout-sentences": {
+      "cases": 663,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\previous\\heldout-sentences.tsv"
+    },
+    "maff-food-phrases": {
+      "cases": 254,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\maff-food\\heldout-phrases.tsv"
+    },
+    "maff-food-sentences": {
+      "cases": 139,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\maff-food\\heldout-sentences.tsv"
+    },
+    "mhlw-work-phrases": {
+      "cases": 182,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\mhlw-work\\heldout-phrases.tsv"
+    },
+    "mhlw-work-sentences": {
+      "cases": 86,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\mhlw-work\\heldout-sentences.tsv"
+    },
+    "jma-weather-phrases": {
+      "cases": 458,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\jma-weather\\heldout-phrases.tsv"
+    },
+    "jma-weather-sentences": {
+      "cases": 209,
+      "path": "<USERPROFILE>\\OneDrive\\CommonIME_Win\\build\\daily-corpus-evaluation-final\\cases\\jma-weather\\heldout-sentences.tsv"
+    }
+  },
+  "sets": {
+    "previous-general": {
+      "before": {
+        "samples": 2000,
+        "top1": 1573,
+        "top3": 1840,
+        "reached_first24": 1922,
+        "reached_all_returned": 1934,
+        "returned_count_max": 40,
+        "milliseconds_mean": 23.13551960073528,
+        "milliseconds_p50": 21.78989996900782,
+        "milliseconds_p95": 42.22389997448772
+      },
+      "after": {
+        "samples": 2000,
+        "top1": 1575,
+        "top3": 1841,
+        "reached_first24": 1923,
+        "reached_all_returned": 1935,
+        "returned_count_max": 40,
+        "milliseconds_mean": 23.25983370040194,
+        "milliseconds_p50": 21.751000022049993,
+        "milliseconds_p95": 42.77359996922314,
+        "versus_baseline": {
+          "rank_improved": 2,
+          "rank_worsened": 0,
+          "top1_gained": 2,
+          "top1_lost": 0,
+          "first24_gained": 1,
+          "first24_lost": 0
+        }
+      }
+    },
+    "previous-targeted": {
+      "before": {
+        "samples": 154,
+        "top1": 130,
+        "top3": 145,
+        "reached_first24": 150,
+        "reached_all_returned": 152,
+        "returned_count_max": 38,
+        "milliseconds_mean": 24.64254935122361,
+        "milliseconds_p50": 21.421600016765296,
+        "milliseconds_p95": 53.71409998042509
+      },
+      "after": {
+        "samples": 154,
+        "top1": 130,
+        "top3": 145,
+        "reached_first24": 150,
+        "reached_all_returned": 152,
+        "returned_count_max": 38,
+        "milliseconds_mean": 24.460174672852887,
+        "milliseconds_p50": 20.99119999911636,
+        "milliseconds_p95": 53.48549998598173,
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      }
+    },
+    "previous-heldout-phrases": {
+      "before": {
+        "samples": 1706,
+        "top1": 1411,
+        "top3": 1568,
+        "reached_first24": 1634,
+        "reached_all_returned": 1634,
+        "returned_count_max": 42,
+        "milliseconds_mean": 23.368517292661,
+        "milliseconds_p50": 21.388799999840558,
+        "milliseconds_p95": 46.79310001665726
+      },
+      "after": {
+        "samples": 1706,
+        "top1": 1414,
+        "top3": 1570,
+        "reached_first24": 1634,
+        "reached_all_returned": 1634,
+        "returned_count_max": 42,
+        "milliseconds_mean": 22.72369290790346,
+        "milliseconds_p50": 20.61070001218468,
+        "milliseconds_p95": 45.65610003191978,
+        "versus_baseline": {
+          "rank_improved": 6,
+          "rank_worsened": 1,
+          "top1_gained": 3,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      }
+    },
+    "previous-heldout-sentences": {
+      "before": {
+        "samples": 663,
+        "top1": 313,
+        "top3": 387,
+        "reached_first24": 420,
+        "reached_all_returned": 423,
+        "returned_count_max": 40,
+        "milliseconds_mean": 55.58910965304934,
+        "milliseconds_p50": 57.51439998857677,
+        "milliseconds_p95": 103.52780000539497
+      },
+      "after": {
+        "samples": 663,
+        "top1": 317,
+        "top3": 386,
+        "reached_first24": 420,
+        "reached_all_returned": 423,
+        "returned_count_max": 40,
+        "milliseconds_mean": 55.05744841690407,
+        "milliseconds_p50": 57.85320000723004,
+        "milliseconds_p95": 101.75739997066557,
+        "versus_baseline": {
+          "rank_improved": 5,
+          "rank_worsened": 5,
+          "top1_gained": 5,
+          "top1_lost": 1,
+          "first24_gained": 1,
+          "first24_lost": 1
+        }
+      }
+    },
+    "maff-food-phrases": {
+      "before": {
+        "samples": 254,
+        "top1": 199,
+        "top3": 239,
+        "reached_first24": 247,
+        "reached_all_returned": 247,
+        "returned_count_max": 40,
+        "milliseconds_mean": 20.723070471509043,
+        "milliseconds_p50": 18.135200021788478,
+        "milliseconds_p95": 41.98899999028072
+      },
+      "after": {
+        "samples": 254,
+        "top1": 206,
+        "top3": 241,
+        "reached_first24": 248,
+        "reached_all_returned": 248,
+        "returned_count_max": 40,
+        "milliseconds_mean": 20.319553542887704,
+        "milliseconds_p50": 17.938399978447706,
+        "milliseconds_p95": 42.50019998289645,
+        "versus_baseline": {
+          "rank_improved": 8,
+          "rank_worsened": 0,
+          "top1_gained": 7,
+          "top1_lost": 0,
+          "first24_gained": 1,
+          "first24_lost": 0
+        }
+      }
+    },
+    "maff-food-sentences": {
+      "before": {
+        "samples": 139,
+        "top1": 61,
+        "top3": 100,
+        "reached_first24": 111,
+        "reached_all_returned": 111,
+        "returned_count_max": 36,
+        "milliseconds_mean": 50.34564028740291,
+        "milliseconds_p50": 45.82749999826774,
+        "milliseconds_p95": 95.03600001335144
+      },
+      "after": {
+        "samples": 139,
+        "top1": 72,
+        "top3": 107,
+        "reached_first24": 115,
+        "reached_all_returned": 115,
+        "returned_count_max": 36,
+        "milliseconds_mean": 48.91939496365208,
+        "milliseconds_p50": 45.220800035167485,
+        "milliseconds_p95": 92.43769996101037,
+        "versus_baseline": {
+          "rank_improved": 15,
+          "rank_worsened": 1,
+          "top1_gained": 11,
+          "top1_lost": 0,
+          "first24_gained": 4,
+          "first24_lost": 0
+        }
+      }
+    },
+    "mhlw-work-phrases": {
+      "before": {
+        "samples": 182,
+        "top1": 136,
+        "top3": 153,
+        "reached_first24": 168,
+        "reached_all_returned": 168,
+        "returned_count_max": 40,
+        "milliseconds_mean": 22.44472967116623,
+        "milliseconds_p50": 19.59280000301078,
+        "milliseconds_p95": 45.64239998580888
+      },
+      "after": {
+        "samples": 182,
+        "top1": 150,
+        "top3": 164,
+        "reached_first24": 169,
+        "reached_all_returned": 169,
+        "returned_count_max": 40,
+        "milliseconds_mean": 22.357313184689342,
+        "milliseconds_p50": 19.64029995724559,
+        "milliseconds_p95": 45.410399965476245,
+        "versus_baseline": {
+          "rank_improved": 16,
+          "rank_worsened": 0,
+          "top1_gained": 14,
+          "top1_lost": 0,
+          "first24_gained": 1,
+          "first24_lost": 0
+        }
+      }
+    },
+    "mhlw-work-sentences": {
+      "before": {
+        "samples": 86,
+        "top1": 40,
+        "top3": 41,
+        "reached_first24": 48,
+        "reached_all_returned": 50,
+        "returned_count_max": 40,
+        "milliseconds_mean": 55.83403023233269,
+        "milliseconds_p50": 61.95020000450313,
+        "milliseconds_p95": 100.81570001784712
+      },
+      "after": {
+        "samples": 86,
+        "top1": 45,
+        "top3": 47,
+        "reached_first24": 52,
+        "reached_all_returned": 54,
+        "returned_count_max": 40,
+        "milliseconds_mean": 55.77052558019627,
+        "milliseconds_p50": 61.27280002692714,
+        "milliseconds_p95": 103.9588000276126,
+        "versus_baseline": {
+          "rank_improved": 7,
+          "rank_worsened": 0,
+          "top1_gained": 5,
+          "top1_lost": 0,
+          "first24_gained": 4,
+          "first24_lost": 0
+        }
+      }
+    },
+    "jma-weather-phrases": {
+      "before": {
+        "samples": 458,
+        "top1": 374,
+        "top3": 426,
+        "reached_first24": 443,
+        "reached_all_returned": 447,
+        "returned_count_max": 43,
+        "milliseconds_mean": 21.367123581044066,
+        "milliseconds_p50": 19.389200024306774,
+        "milliseconds_p95": 45.331900008022785
+      },
+      "after": {
+        "samples": 458,
+        "top1": 380,
+        "top3": 431,
+        "reached_first24": 444,
+        "reached_all_returned": 448,
+        "returned_count_max": 43,
+        "milliseconds_mean": 20.979594323615338,
+        "milliseconds_p50": 19.045599969103932,
+        "milliseconds_p95": 44.466599996667355,
+        "versus_baseline": {
+          "rank_improved": 6,
+          "rank_worsened": 0,
+          "top1_gained": 6,
+          "top1_lost": 0,
+          "first24_gained": 1,
+          "first24_lost": 0
+        }
+      }
+    },
+    "jma-weather-sentences": {
+      "before": {
+        "samples": 209,
+        "top1": 76,
+        "top3": 94,
+        "reached_first24": 122,
+        "reached_all_returned": 125,
+        "returned_count_max": 40,
+        "milliseconds_mean": 54.33911626766387,
+        "milliseconds_p50": 53.31540002953261,
+        "milliseconds_p95": 107.01470001367852
+      },
+      "after": {
+        "samples": 209,
+        "top1": 80,
+        "top3": 98,
+        "reached_first24": 124,
+        "reached_all_returned": 127,
+        "returned_count_max": 40,
+        "milliseconds_mean": 53.743759809344844,
+        "milliseconds_p50": 53.24400000972673,
+        "milliseconds_p95": 103.7726000067778,
+        "versus_baseline": {
+          "rank_improved": 12,
+          "rank_worsened": 3,
+          "top1_gained": 5,
+          "top1_lost": 1,
+          "first24_gained": 2,
+          "first24_lost": 0
+        }
+      }
+    }
+  },
+  "overall": {
+    "before": {
+      "samples": 5851,
+      "top1": 4313,
+      "top3": 4993,
+      "reached_first24": 5265,
+      "reached_all_returned": 5291,
+      "returned_count_max": 43,
+      "milliseconds_mean": 28.897564724442912,
+      "milliseconds_p50": 23.142000020015985,
+      "milliseconds_p95": 74.841599969659
+    },
+    "after": {
+      "samples": 5851,
+      "top1": 4369,
+      "top3": 5030,
+      "reached_first24": 5279,
+      "reached_all_returned": 5305,
+      "returned_count_max": 43,
+      "milliseconds_mean": 28.580345479650365,
+      "milliseconds_p50": 22.92049996322021,
+      "milliseconds_p95": 74.56740003544837
+    },
+    "changes": {
+      "rank_improved": 77,
+      "rank_worsened": 10,
+      "top1_gained": 58,
+      "top1_lost": 2,
+      "first24_gained": 15,
+      "first24_lost": 1
+    }
+  },
+  "length_buckets": {
+    "1-8": {
+      "before": {
+        "samples": 2893,
+        "top1": 2353,
+        "top3": 2660,
+        "reached_first24": 2775,
+        "reached_all_returned": 2793,
+        "returned_count_max": 43,
+        "milliseconds_mean": 15.519047356795744,
+        "milliseconds_p50": 14.984100009314716,
+        "milliseconds_p95": 24.764399975538254
+      },
+      "after": {
+        "samples": 2893,
+        "top1": 2363,
+        "top3": 2668,
+        "reached_first24": 2776,
+        "reached_all_returned": 2794,
+        "returned_count_max": 43,
+        "milliseconds_mean": 15.289814829399164,
+        "milliseconds_p50": 14.921699999831617,
+        "milliseconds_p95": 24.380599963478744,
+        "versus_baseline": {
+          "rank_improved": 13,
+          "rank_worsened": 0,
+          "top1_gained": 10,
+          "top1_lost": 0,
+          "first24_gained": 1,
+          "first24_lost": 0
+        }
+      }
+    },
+    "9-16": {
+      "before": {
+        "samples": 2216,
+        "top1": 1677,
+        "top3": 1973,
+        "reached_first24": 2082,
+        "reached_all_returned": 2087,
+        "returned_count_max": 34,
+        "milliseconds_mean": 31.770435153351826,
+        "milliseconds_p50": 30.221100023481995,
+        "milliseconds_p95": 47.06940002506599
+      },
+      "after": {
+        "samples": 2216,
+        "top1": 1708,
+        "top3": 1990,
+        "reached_first24": 2087,
+        "reached_all_returned": 2092,
+        "returned_count_max": 34,
+        "milliseconds_mean": 31.499066561305415,
+        "milliseconds_p50": 30.02030000789091,
+        "milliseconds_p95": 46.686100016813725,
+        "versus_baseline": {
+          "rank_improved": 39,
+          "rank_worsened": 1,
+          "top1_gained": 31,
+          "top1_lost": 0,
+          "first24_gained": 5,
+          "first24_lost": 0
+        }
+      }
+    },
+    "17-24": {
+      "before": {
+        "samples": 339,
+        "top1": 177,
+        "top3": 220,
+        "reached_first24": 242,
+        "reached_all_returned": 242,
+        "returned_count_max": 33,
+        "milliseconds_mean": 59.49086224187061,
+        "milliseconds_p50": 60.484300018288195,
+        "milliseconds_p95": 77.42630003485829
+      },
+      "after": {
+        "samples": 339,
+        "top1": 187,
+        "top3": 229,
+        "reached_first24": 247,
+        "reached_all_returned": 247,
+        "returned_count_max": 33,
+        "milliseconds_mean": 58.83776548591231,
+        "milliseconds_p50": 58.43839998124167,
+        "milliseconds_p95": 77.25360000040382,
+        "versus_baseline": {
+          "rank_improved": 13,
+          "rank_worsened": 3,
+          "top1_gained": 10,
+          "top1_lost": 0,
+          "first24_gained": 5,
+          "first24_lost": 0
+        }
+      }
+    },
+    "25-40": {
+      "before": {
+        "samples": 292,
+        "top1": 91,
+        "top3": 120,
+        "reached_first24": 142,
+        "reached_all_returned": 145,
+        "returned_count_max": 33,
+        "milliseconds_mean": 87.54388082191214,
+        "milliseconds_p50": 85.75189998373389,
+        "milliseconds_p95": 118.22289996780455
+      },
+      "after": {
+        "samples": 292,
+        "top1": 96,
+        "top3": 124,
+        "reached_first24": 145,
+        "reached_all_returned": 148,
+        "returned_count_max": 33,
+        "milliseconds_mean": 86.50696232926087,
+        "milliseconds_p50": 85.23590001277626,
+        "milliseconds_p95": 114.39629999222234,
+        "versus_baseline": {
+          "rank_improved": 12,
+          "rank_worsened": 4,
+          "top1_gained": 7,
+          "top1_lost": 2,
+          "first24_gained": 4,
+          "first24_lost": 1
+        }
+      }
+    },
+    "41+": {
+      "before": {
+        "samples": 111,
+        "top1": 15,
+        "top3": 20,
+        "reached_first24": 24,
+        "reached_all_returned": 24,
+        "returned_count_max": 26,
+        "milliseconds_mean": 72.51844504220948,
+        "milliseconds_p50": 68.51149996509776,
+        "milliseconds_p95": 102.14890004135668
+      },
+      "after": {
+        "samples": 111,
+        "top1": 15,
+        "top3": 19,
+        "reached_first24": 24,
+        "reached_all_returned": 24,
+        "returned_count_max": 26,
+        "milliseconds_mean": 71.91171261496623,
+        "milliseconds_p50": 68.3813999639824,
+        "milliseconds_p95": 101.05679999105632,
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 2,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      }
+    }
+  }
+}

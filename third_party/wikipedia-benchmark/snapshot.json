@@ -1,0 +1,12 @@
+{
+  "source": "Japanese Wikipedia, MediaWiki API random namespace-0 pages (revision wikitext)",
+  "api": "https://ja.wikipedia.org/w/api.php",
+  "fetched_utc": "2026-10-23T04:57:24.503343+00:00",
+  "articles": 600,
+  "minimum_page_bytes": 3000,
+  "excluded": "disambiguation pages, titles containing 一覧, sections from 脚注/出典/参考文献/関連項目/外部リンク on, lists, tables, and sentences that contained templates, files, external links or HTML tags",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Text from the Japanese Wikipedia revisions listed in articles.jsonl.gz (title, revid, url). Stored as revision wikitext; cases.jsonl removes markup, applies NFC and splits sentences. Evaluation use only.",
+  "snapshot_sha256": "dcaf2f298d6b4dbb8cceeb2e41a5b3147a79d643c3ce8aacab4f03459800c26c"
+}

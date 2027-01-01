@@ -1,0 +1,59 @@
+MSBuild のバージョン 18.10.1-1.26427.6+3cd27c13e (.NET Framework)
+
+  ConversionCore.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\ConversionCore.lib
+  RegistrationTool.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\RegistrationTool.exe
+  SettingsApp.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonImeSettings.exe
+  CoreTests.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CoreTests.exe
+     ライブラリ <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonIme.lib とオブジェクト <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonIme.exp を作成中
+  コード生成しています。
+  0 of 5565 functions ( 0.0%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  コード生成が終了しました。
+  ImeTsf.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonIme.dll
+MSBuild のバージョン 18.10.1-1.26427.6+3cd27c13e (.NET Framework)
+
+  RegistrationTool.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\RegistrationTool.exe
+  ConversionCore.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\ConversionCore.lib
+  CoreTests.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CoreTests.exe
+  SettingsApp.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonImeSettings.exe
+     ライブラリ <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonIme.lib とオブジェクト <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonIme.exp を作成中
+  コード生成しています。
+  Previous IPDB and IOBJ mismatch, fall back to full compilation.
+  All 5545 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  コード生成が終了しました。
+  ImeTsf.vcxproj -> <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonIme.dll
+Romaji correction (5 uncached queries): max 2.1352 ms
+Corrected prefix suggestions (3 uncached queries, excluding ordinary conversion): max 9.2781 ms
+Mixed ranking: 162 valid inputs, 5 expected winners, and 2 top-ranked typo repairs checked
+Input suggestions (3 queries, excluding ordinary conversion): max 1.6428 ms
+Correction lookup (5 queries): total 4.0928 ms, max 1.5362 ms
+Long conversion benchmark (3 warm runs): 69 ms
+All RomajiComposer tests passed.
+Romaji correction (5 uncached queries): max 3.1781 ms
+Corrected prefix suggestions (3 uncached queries, excluding ordinary conversion): max 11.9998 ms
+Mixed ranking: 162 valid inputs, 5 expected winners, and 2 top-ranked typo repairs checked
+Input suggestions (3 queries, excluding ordinary conversion): max 1.9251 ms
+Correction lookup (5 queries): total 5.0856 ms, max 1.8519 ms
+Long conversion benchmark (3 warm runs): 64 ms
+All RomajiComposer tests passed.
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonImeSettings.exe
+
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonImeSettings.exe
+
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\CommonIme.dll
+
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\CommonIme.dll
+
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\x64\Release\RegistrationTool.exe
+
+Done Adding Additional Store
+Successfully signed: <USERPROFILE>\OneDrive\CommonIME_Win\artifacts\Win32\Release\RegistrationTool.exe
+
+CommonIME Release の開発用署名が完了しました。
+CommonIME Release のx64/Win32ビルドとテストが完了しました。

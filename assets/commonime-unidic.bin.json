@@ -1,0 +1,156 @@
+{
+  "format": 6,
+  "source_package": "unidic-cwj-202512_full",
+  "source_file": "lex.csv",
+  "source_size": 275464163,
+  "rows_read": 1027505,
+  "unique_entries_before_limit": 800527,
+  "reading_groups": 590455,
+  "entries": 1056096,
+  "max_candidates_per_reading": 16,
+  "max_overflow_candidates_per_reading": 8,
+  "max_additional_single_kanji_per_reading": 128,
+  "inflecting_candidates_per_reading": 8,
+  "suffix_candidates_per_reading": 4,
+  "connection_classes": 207,
+  "connection_matrix_entries": 42849,
+  "connection_matrix_size": 85698,
+  "connection_representatives_per_class": 3,
+  "output_size": 40907718,
+  "corpus_frequency_priority": {
+    "bonus_scale": 900.0,
+    "sources": [
+      {
+        "path": "build\\lm-counts\\tatoeba\\1gram.tsv.gz",
+        "weight": 100.0,
+        "rows": 40795,
+        "sha256": "5b9749c17d123a4ea05030f95285e60cfc2a4e72587b48eb0eb74683af1cbc8e"
+      },
+      {
+        "path": "build\\lm-counts\\wikipedia\\1gram.tsv.gz",
+        "weight": 1.0,
+        "rows": 1042473,
+        "sha256": "82b5258affbb21d4f3dd69fd78611eb3cf56139595eb761a859f310ce4528ab0"
+      }
+    ]
+  },
+  "ndlsh": {
+    "source_file": "ndlsh_readings.tsv.gz",
+    "source_size": 950703,
+    "source_sha256": "214c1017e8eec36ef245e390d584c88367f58d21a52ee87dad8e10d069a035b6",
+    "source_rows": 35930,
+    "accepted_rows": 31588,
+    "skipped_invalid_or_unsupported": 4342,
+    "new_reading_groups": 23222,
+    "added_entries": 24311,
+    "duplicates_already_in_unidic": 7257,
+    "reserved_existing_candidate_slots": 757,
+    "max_candidates_per_reading": 2
+  },
+  "wikidata": {
+    "source_file": "wikidata_proper_names.tsv.gz",
+    "source_size": 4339710,
+    "source_sha256": "e42c70364c2b0679b7d9aacc8528e923dfa2d0e08bfe37c7b8f93b3161712348",
+    "source_rows": 307854,
+    "normalized_surfaces": 280202,
+    "eligible_surfaces_before_dictionary_collision": 253414,
+    "new_reading_groups": 221130,
+    "added_entries": 238540,
+    "reserved_existing_candidate_slots": 2509,
+    "max_candidates_per_reading": 2,
+    "sample_additions": [
+      {
+        "surface": "谷岡大后",
+        "reading": "たにおかだいご"
+      },
+      {
+        "surface": "金本圭一朗",
+        "reading": "かねもとけいいちろう"
+      },
+      {
+        "surface": "〆野久人",
+        "reading": "しめのひさと"
+      },
+      {
+        "surface": "〆野潤子",
+        "reading": "しめのじゅんこ"
+      },
+      {
+        "surface": "お台場海浜公園駅",
+        "reading": "おだいばかいひんこうえんえき"
+      },
+      {
+        "surface": "お吉泉",
+        "reading": "おきちいずみ"
+      },
+      {
+        "surface": "お好み村",
+        "reading": "おこのみむら"
+      },
+      {
+        "surface": "お宮の松",
+        "reading": "おみやのまつ"
+      },
+      {
+        "surface": "お市の方",
+        "reading": "おいちのかた"
+      },
+      {
+        "surface": "お歯黒べったり",
+        "reading": "おはぐろべったり"
+      },
+      {
+        "surface": "お犬の方",
+        "reading": "おいぬのかた"
+      },
+      {
+        "surface": "お田鶴の方",
+        "reading": "おたづのかた"
+      },
+      {
+        "surface": "お花茶屋駅",
+        "reading": "おはなぢゃやえき"
+      },
+      {
+        "surface": "お茶の水女子大学",
+        "reading": "おちゃのみずじょしだいがく"
+      },
+      {
+        "surface": "お茶の水女子大学附属高等学校",
+        "reading": "おちゃのみずじょしだいがくふぞくこうとうがっこう"
+      },
+      {
+        "surface": "お見送り芸人しんいち",
+        "reading": "おみおくりげいにんしんいち"
+      },
+      {
+        "surface": "㛹子内親王",
+        "reading": "じゅせいもんいん"
+      },
+      {
+        "surface": "㯮椒大神",
+        "reading": "はじかみのおおかみ"
+      },
+      {
+        "surface": "㯮椒神社",
+        "reading": "はじかみじんじゃ"
+      },
+      {
+        "surface": "波自加弥神社",
+        "reading": "はじかみじんじゃ"
+      }
+    ],
+    "selection_policy": "explicit P1814, one reading per normalized surface, two-or-more kanji, non-numeric, no UniDic/NDLSH collision",
+    "skipped": {
+      "empty_surface_or_reading": 0,
+      "multiple_readings": 6468,
+      "unsupported_surface": 15057,
+      "invalid_or_unsupported_reading": 1663,
+      "uncertain_numeric": 2622,
+      "reading_shorter_than_surface": 978,
+      "already_in_dictionary": 6821,
+      "conflicts_with_dictionary": 1064,
+      "candidate_limit": 6989
+    }
+  }
+}

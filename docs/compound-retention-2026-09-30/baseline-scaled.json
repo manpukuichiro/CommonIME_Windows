@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "source": "Tatoeba Japanese sentences detailed export",
+  "source_url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_detailed.tsv.bz2",
+  "source_license": "CC BY 2.0 FR; individual sentences may specify another license",
+  "generated_utc": "2026-09-30T05:52:48.743192+00:00",
+  "sentences": 223528,
+  "contributors": 1381,
+  "tokens": 2311542,
+  "unigrams": 24430,
+  "bigrams": 108021,
+  "trigrams": 120076,
+  "minimum_count": 2,
+  "compound_limit": 0,
+  "compounds_retained": 0,
+  "compound_minimum_distinct_sentences": 2,
+  "scoring": "smoothed unigram prior plus normalized conditional association",
+  "collocations_sha256": "917D97CF6CC08B0F5D4AF91F8B9F73C03A6D00867ED600340E7030B6DB3DD844",
+  "collocations_source": "manually authored semantic frames; not corpus observations",
+  "bytes": 5482321,
+  "sha256": "BBA27137E9E2FE485E3DAC40F6C21D7CBD46E451E91F7FB7DC0C5F8E01BB1E99"
+}

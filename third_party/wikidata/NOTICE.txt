@@ -1,0 +1,19 @@
+Wikidata Japanese proper-name reading snapshot
+
+Source: Wikidata / Japanese name reading (P1814) and Japanese item labels
+Wikimedia Foundation
+https://www.wikidata.org/wiki/Property:P1814
+https://query.wikidata.org/
+
+The structured data used for this processed offline dictionary is available
+under the Creative Commons CC0 1.0 Universal Public Domain Dedication.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Only explicit Japanese name readings were retained. CommonIME applies an
+additional precision filter: surfaces with multiple readings, unsupported or
+numeric expressions, and entries conflicting with higher-priority UniDic or
+NDLSH readings are omitted. At most two Wikidata candidates are made reachable
+for one reading, while displaced UniDic candidates remain in the dictionary.
+
+Snapshot file: wikidata_proper_names.tsv.gz
+SHA-256: e42c70364c2b0679b7d9aacc8528e923dfa2d0e08bfe37c7b8f93b3161712348

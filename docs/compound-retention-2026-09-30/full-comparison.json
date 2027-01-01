@@ -1,0 +1,26 @@
+{
+  "samples": 2000,
+  "metrics": {
+    "before": {
+      "top1": 1577,
+      "top3": 1842,
+      "reached": 1934
+    },
+    "after": {
+      "top1": 1577,
+      "top3": 1842,
+      "reached": 1934
+    }
+  },
+  "changes": [],
+  "rank_improved": 0,
+  "rank_worsened": 0,
+  "sha256": {
+    "build\\lm-before-compound-retention.bin": "561b4e38dd5de7a95d7f2c86487d5df42d62ac6950cf7a512bae850b6793ab8c",
+    "build\\lm-compound-full.bin": "49b856562df152d934d5bccb613d2ca970992b373803f3c00a48a845213caa02",
+    "assets\\commonime-unidic.bin": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "assets\\commonime-reranker.bin": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "assets\\commonime-neural-reranker.bin": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "build\\jpn_sentences_detailed.tsv.bz2": "3400852139e911b68d8c84f90f1f1966b9e352187027406e57c70e61e5ecba82"
+  }
+}

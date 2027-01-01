@@ -1,0 +1,6 @@
+# Curated high-confidence n-grams absent or too rare in the source corpus.
+# They are token connections, not whole-sentence replacements.
+紀伊國屋	-3000
+紀伊国屋	-1500
+紀伊國屋	書店	-7000
+紀伊国屋	書店	-5000

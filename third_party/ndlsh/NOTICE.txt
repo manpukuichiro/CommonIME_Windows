@@ -1,0 +1,14 @@
+NDLSH Reading Dictionary - data source
+
+Source: Web NDL Authorities / National Diet Library Subject Headings (NDLSH)
+National Diet Library, Japan
+https://id.ndl.go.jp/information/download/
+
+This dictionary was edited and processed from authority data created by the
+National Diet Library. It is not an unmodified NDL dataset.
+https://www.ndl.go.jp/data/data_service/quickguide
+
+Local source file: ndlsh-tsv.tsv
+SHA-256: 7d5c65528aa985f1f31b27fbd58b0f9dff6469a0482e9432219629faa45ef2e9
+
+Only the local TSV above was used. No API or other data source was used.

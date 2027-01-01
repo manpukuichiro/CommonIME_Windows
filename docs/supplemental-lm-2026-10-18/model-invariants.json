@@ -1,0 +1,52 @@
+{
+  "audited_utc": "2026-10-18T10:14:11.503441+00:00",
+  "baseline": {
+    "path": "build/phrase-evaluation/baseline.bin",
+    "sha256": "49B856562DF152D934D5BCCB613D2CA970992B373803F3C00A48A845213CAA02",
+    "bytes": 5752712,
+    "format": 2
+  },
+  "candidate": {
+    "path": "build/phrase-evaluation/supplemental-relations-safe.bin",
+    "sha256": "72F4B854666B6F9C7B2FD2C02A851026A3F1580786850312FD8CF77293A4AB9B",
+    "bytes": 5839536,
+    "format": 2
+  },
+  "tables": {
+    "unigrams": {
+      "before": 25775,
+      "after": 26128,
+      "removed": 0,
+      "weakened": 0,
+      "strengthened": 0,
+      "added": 353
+    },
+    "bigrams": {
+      "before": 120095,
+      "after": 121685,
+      "removed": 0,
+      "weakened": 0,
+      "strengthened": 458,
+      "added": 1590
+    },
+    "trigrams": {
+      "before": 120075,
+      "after": 121715,
+      "removed": 0,
+      "weakened": 0,
+      "strengthened": 408,
+      "added": 1640
+    }
+  },
+  "new_trigram_weakened_backoff_count": 0,
+  "new_trigram_not_stronger_than_backoff_count": 0,
+  "checks": {
+    "all_primary_unigram_scores_identical": true,
+    "no_primary_bigram_removed_or_weakened": true,
+    "no_primary_trigram_removed_or_weakened": true,
+    "all_new_trigrams_stronger_than_adopted_bigram_backoff": true,
+    "both_relation_update_counts_at_most_2048": true
+  },
+  "passed": true,
+  "scope": "Binary record and runtime backoff invariants; does not establish end-to-end ranking improvement."
+}

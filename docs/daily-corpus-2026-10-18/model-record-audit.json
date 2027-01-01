@@ -1,0 +1,958 @@
+{
+  "baseline_sha256": "72f4b854666b6f9c7b2fd2c02a851026a3f1580786850312fd8cf77293a4ab9b",
+  "candidate_sha256": "d273cb6573995f3c4c689294ea9450947d5ce60c2fb768a080a779fb4c796f68",
+  "score_direction": "Smaller scores are stronger.",
+  "scope": "Record comparison against the currently shipped model; not a ranking guarantee.",
+  "preservation_note": "The unchanged generator protects primary Tatoeba statistics only. Previous supplemental records may be removed or weakened when the shared 2048 budget is recomputed.",
+  "tables": {
+    "unigrams": {
+      "before": 26128,
+      "after": 26216,
+      "removed": 0,
+      "added": 88,
+      "weakened": 335,
+      "strengthened": 18,
+      "unchanged": 25775,
+      "examples": {
+        "removed": [],
+        "added": [
+          {
+            "tokens": [
+              "およぼし"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "ちり"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "ものさし"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "アメダス"
+            ],
+            "before": null,
+            "after": 929
+          },
+          {
+            "tokens": [
+              "イノシシ"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "カサ"
+            ],
+            "before": null,
+            "after": 1103
+          },
+          {
+            "tokens": [
+              "カンピロバクター"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "サルモネラ"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "チルド"
+            ],
+            "before": null,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "トング"
+            ],
+            "before": null,
+            "after": 1103
+          }
+        ],
+        "weakened": [
+          {
+            "tokens": [
+              "000000"
+            ],
+            "before": 1238,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "2007"
+            ],
+            "before": 1238,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "2024"
+            ],
+            "before": 399,
+            "after": 400
+          },
+          {
+            "tokens": [
+              "ARIA"
+            ],
+            "before": 1238,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "Active"
+            ],
+            "before": 1238,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "CSSpx"
+            ],
+            "before": 504,
+            "after": 506
+          },
+          {
+            "tokens": [
+              "Consolidated"
+            ],
+            "before": 1102,
+            "after": 1103
+          },
+          {
+            "tokens": [
+              "Default"
+            ],
+            "before": 1238,
+            "after": 1240
+          },
+          {
+            "tokens": [
+              "Dense"
+            ],
+            "before": 1102,
+            "after": 1103
+          },
+          {
+            "tokens": [
+              "Display"
+            ],
+            "before": 1102,
+            "after": 1103
+          }
+        ],
+        "strengthened": [
+          {
+            "tokens": [
+              "ガイドライン"
+            ],
+            "before": 688,
+            "after": 657
+          },
+          {
+            "tokens": [
+              "シミュレーション"
+            ],
+            "before": 1102,
+            "after": 929
+          },
+          {
+            "tokens": [
+              "付与"
+            ],
+            "before": 448,
+            "after": 285
+          },
+          {
+            "tokens": [
+              "別途"
+            ],
+            "before": 1238,
+            "after": 1103
+          },
+          {
+            "tokens": [
+              "取扱い"
+            ],
+            "before": 1238,
+            "after": 1005
+          },
+          {
+            "tokens": [
+              "取組"
+            ],
+            "before": 306,
+            "after": 264
+          },
+          {
+            "tokens": [
+              "問合せ"
+            ],
+            "before": 1102,
+            "after": 1005
+          },
+          {
+            "tokens": [
+              "当該"
+            ],
+            "before": 688,
+            "after": 627
+          },
+          {
+            "tokens": [
+              "明示"
+            ],
+            "before": 597,
+            "after": 449
+          },
+          {
+            "tokens": [
+              "明記"
+            ],
+            "before": 1102,
+            "after": 1005
+          }
+        ]
+      }
+    },
+    "bigrams": {
+      "before": 121685,
+      "after": 121725,
+      "removed": 194,
+      "added": 234,
+      "weakened": 1050,
+      "strengthened": 535,
+      "unchanged": 119906,
+      "examples": {
+        "removed": [
+          {
+            "tokens": [
+              "1",
+              "色"
+            ],
+            "before": -472,
+            "after": null
+          },
+          {
+            "tokens": [
+              "2",
+              "e"
+            ],
+            "before": -825,
+            "after": null
+          },
+          {
+            "tokens": [
+              "White",
+              "な"
+            ],
+            "before": -674,
+            "after": null
+          },
+          {
+            "tokens": [
+              "x",
+              "で"
+            ],
+            "before": -491,
+            "after": null
+          },
+          {
+            "tokens": [
+              "ある",
+              "コンポーネント"
+            ],
+            "before": -493,
+            "after": null
+          },
+          {
+            "tokens": [
+              "いう",
+              "文章"
+            ],
+            "before": -705,
+            "after": null
+          },
+          {
+            "tokens": [
+              "いう",
+              "視覚"
+            ],
+            "before": -749,
+            "after": null
+          },
+          {
+            "tokens": [
+              "いる",
+              "ユーザー"
+            ],
+            "before": -383,
+            "after": null
+          },
+          {
+            "tokens": [
+              "が",
+              "もたらす"
+            ],
+            "before": -404,
+            "after": null
+          },
+          {
+            "tokens": [
+              "が",
+              "指定"
+            ],
+            "before": -445,
+            "after": null
+          }
+        ],
+        "added": [
+          {
+            "tokens": [
+              "0",
+              "ミリ"
+            ],
+            "before": null,
+            "after": -2989
+          },
+          {
+            "tokens": [
+              "1",
+              "ミリ"
+            ],
+            "before": null,
+            "after": -2695
+          },
+          {
+            "tokens": [
+              "1",
+              "週"
+            ],
+            "before": null,
+            "after": -970
+          },
+          {
+            "tokens": [
+              "1",
+              "項"
+            ],
+            "before": null,
+            "after": -1825
+          },
+          {
+            "tokens": [
+              "3",
+              "階級"
+            ],
+            "before": null,
+            "after": -1848
+          },
+          {
+            "tokens": [
+              "4",
+              "条"
+            ],
+            "before": null,
+            "after": -2694
+          },
+          {
+            "tokens": [
+              "5",
+              "ミリ"
+            ],
+            "before": null,
+            "after": -1364
+          },
+          {
+            "tokens": [
+              "5",
+              "割"
+            ],
+            "before": null,
+            "after": -1290
+          },
+          {
+            "tokens": [
+              "5",
+              "条"
+            ],
+            "before": null,
+            "after": -2192
+          },
+          {
+            "tokens": [
+              "500",
+              "m"
+            ],
+            "before": null,
+            "after": -2361
+          }
+        ],
+        "weakened": [
+          {
+            "tokens": [
+              "0",
+              "2"
+            ],
+            "before": -1349,
+            "after": -1329
+          },
+          {
+            "tokens": [
+              "0",
+              "p"
+            ],
+            "before": -1094,
+            "after": -1090
+          },
+          {
+            "tokens": [
+              "0",
+              "図"
+            ],
+            "before": -1447,
+            "after": -1391
+          },
+          {
+            "tokens": [
+              "0",
+              "文字"
+            ],
+            "before": -1910,
+            "after": -1901
+          },
+          {
+            "tokens": [
+              "1",
+              "以上"
+            ],
+            "before": -2173,
+            "after": -2139
+          },
+          {
+            "tokens": [
+              "1",
+              "四半"
+            ],
+            "before": -1720,
+            "after": -1712
+          },
+          {
+            "tokens": [
+              "1",
+              "図"
+            ],
+            "before": -1619,
+            "after": -1551
+          },
+          {
+            "tokens": [
+              "1",
+              "型"
+            ],
+            "before": -896,
+            "after": -872
+          },
+          {
+            "tokens": [
+              "1",
+              "見出し"
+            ],
+            "before": -903,
+            "after": -896
+          },
+          {
+            "tokens": [
+              "2",
+              "3"
+            ],
+            "before": -1729,
+            "after": -1587
+          }
+        ],
+        "strengthened": [
+          {
+            "tokens": [
+              "2",
+              "4"
+            ],
+            "before": -2500,
+            "after": -2516
+          },
+          {
+            "tokens": [
+              "2",
+              "割"
+            ],
+            "before": -754,
+            "after": -1878
+          },
+          {
+            "tokens": [
+              "2020",
+              "年"
+            ],
+            "before": -3841,
+            "after": -3875
+          },
+          {
+            "tokens": [
+              "2024",
+              "年度"
+            ],
+            "before": -2425,
+            "after": -2427
+          },
+          {
+            "tokens": [
+              "4",
+              "4"
+            ],
+            "before": -2119,
+            "after": -2149
+          },
+          {
+            "tokens": [
+              "5",
+              "段階"
+            ],
+            "before": -1079,
+            "after": -1478
+          },
+          {
+            "tokens": [
+              "6",
+              "割"
+            ],
+            "before": -1527,
+            "after": -1813
+          },
+          {
+            "tokens": [
+              "8",
+              "割"
+            ],
+            "before": -1611,
+            "after": -2184
+          },
+          {
+            "tokens": [
+              "A",
+              "ボタン"
+            ],
+            "before": -1133,
+            "after": -1135
+          },
+          {
+            "tokens": [
+              "ARIA",
+              "ステート"
+            ],
+            "before": -2819,
+            "after": -2821
+          }
+        ]
+      }
+    },
+    "trigrams": {
+      "before": 121715,
+      "after": 121762,
+      "removed": 278,
+      "added": 325,
+      "weakened": 942,
+      "strengthened": 625,
+      "unchanged": 119870,
+      "examples": {
+        "removed": [
+          {
+            "tokens": [
+              "0",
+              "2",
+              "4"
+            ],
+            "before": -2707,
+            "after": null
+          },
+          {
+            "tokens": [
+              "1",
+              "を",
+              "確保"
+            ],
+            "before": -2204,
+            "after": null
+          },
+          {
+            "tokens": [
+              "2020",
+              "年",
+              "第"
+            ],
+            "before": -1706,
+            "after": null
+          },
+          {
+            "tokens": [
+              "2024",
+              "年",
+              "第"
+            ],
+            "before": -1697,
+            "after": null
+          },
+          {
+            "tokens": [
+              "4",
+              "CSSpx",
+              "に"
+            ],
+            "before": -312,
+            "after": null
+          },
+          {
+            "tokens": [
+              "5",
+              "倍",
+              "以上"
+            ],
+            "before": -2522,
+            "after": null
+          },
+          {
+            "tokens": [
+              "5",
+              "段階",
+              "の"
+            ],
+            "before": -433,
+            "after": null
+          },
+          {
+            "tokens": [
+              "D",
+              "X",
+              "の"
+            ],
+            "before": -286,
+            "after": null
+          },
+          {
+            "tokens": [
+              "U",
+              "I",
+              "を"
+            ],
+            "before": -213,
+            "after": null
+          },
+          {
+            "tokens": [
+              "p",
+              "x",
+              "ずつ"
+            ],
+            "before": -2039,
+            "after": null
+          }
+        ],
+        "added": [
+          {
+            "tokens": [
+              "0",
+              "分間",
+              "の"
+            ],
+            "before": null,
+            "after": -514
+          },
+          {
+            "tokens": [
+              "1",
+              "5",
+              "条"
+            ],
+            "before": null,
+            "after": -2581
+          },
+          {
+            "tokens": [
+              "1",
+              "年",
+              "単位"
+            ],
+            "before": null,
+            "after": -1644
+          },
+          {
+            "tokens": [
+              "1",
+              "時",
+              "0"
+            ],
+            "before": null,
+            "after": -715
+          },
+          {
+            "tokens": [
+              "2",
+              "割",
+              "5"
+            ],
+            "before": null,
+            "after": -2714
+          },
+          {
+            "tokens": [
+              "2",
+              "時",
+              "0"
+            ],
+            "before": null,
+            "after": -876
+          },
+          {
+            "tokens": [
+              "3",
+              "6",
+              "協定"
+            ],
+            "before": null,
+            "after": -3165
+          },
+          {
+            "tokens": [
+              "3",
+              "7",
+              "条"
+            ],
+            "before": null,
+            "after": -2545
+          },
+          {
+            "tokens": [
+              "3",
+              "時間",
+              "ごと"
+            ],
+            "before": null,
+            "after": -2541
+          },
+          {
+            "tokens": [
+              "8",
+              "時間",
+              "と"
+            ],
+            "before": null,
+            "after": -417
+          }
+        ],
+        "weakened": [
+          {
+            "tokens": [
+              "0",
+              "2",
+              "1"
+            ],
+            "before": -1479,
+            "after": -1056
+          },
+          {
+            "tokens": [
+              "0",
+              "2",
+              "3"
+            ],
+            "before": -3083,
+            "after": -3077
+          },
+          {
+            "tokens": [
+              "0",
+              "文字",
+              "以内"
+            ],
+            "before": -2251,
+            "after": -2249
+          },
+          {
+            "tokens": [
+              "1",
+              "0",
+              "2"
+            ],
+            "before": -832,
+            "after": -820
+          },
+          {
+            "tokens": [
+              "1",
+              "8",
+              "CSSpx"
+            ],
+            "before": -2783,
+            "after": -2778
+          },
+          {
+            "tokens": [
+              "1",
+              "つ",
+              "まで"
+            ],
+            "before": -1181,
+            "after": -1178
+          },
+          {
+            "tokens": [
+              "1",
+              "以上",
+              "が"
+            ],
+            "before": -831,
+            "after": -830
+          },
+          {
+            "tokens": [
+              "1",
+              "以上",
+              "で"
+            ],
+            "before": -380,
+            "after": -379
+          },
+          {
+            "tokens": [
+              "2",
+              "0",
+              "2"
+            ],
+            "before": -2199,
+            "after": -2186
+          },
+          {
+            "tokens": [
+              "2",
+              "0",
+              "p"
+            ],
+            "before": -1647,
+            "after": -1645
+          }
+        ],
+        "strengthened": [
+          {
+            "tokens": [
+              "0",
+              "1",
+              "6"
+            ],
+            "before": -2805,
+            "after": -3058
+          },
+          {
+            "tokens": [
+              "0",
+              "2",
+              "e"
+            ],
+            "before": -2037,
+            "after": -2039
+          },
+          {
+            "tokens": [
+              "0",
+              "に",
+              "リセット"
+            ],
+            "before": -2733,
+            "after": -2734
+          },
+          {
+            "tokens": [
+              "0",
+              "の",
+              "コンポーネント"
+            ],
+            "before": -1945,
+            "after": -1947
+          },
+          {
+            "tokens": [
+              "1",
+              "0",
+              "分間"
+            ],
+            "before": -3217,
+            "after": -3577
+          },
+          {
+            "tokens": [
+              "1",
+              "の",
+              "オブジェクト"
+            ],
+            "before": -3393,
+            "after": -3395
+          },
+          {
+            "tokens": [
+              "1",
+              "の",
+              "太"
+            ],
+            "before": -2623,
+            "after": -2624
+          },
+          {
+            "tokens": [
+              "1",
+              "を",
+              "下回ら"
+            ],
+            "before": -4035,
+            "after": -4036
+          },
+          {
+            "tokens": [
+              "1",
+              "年",
+              "から"
+            ],
+            "before": -337,
+            "after": -885
+          },
+          {
+            "tokens": [
+              "1",
+              "日",
+              "8"
+            ],
+            "before": -850,
+            "after": -1469
+          }
+        ]
+      }
+    }
+  },
+  "new_trigrams_not_stronger_than_candidate_bigram_backoff": 0,
+  "backoff_examples": [],
+  "all_shipped_records_retained_without_weakening": false
+}

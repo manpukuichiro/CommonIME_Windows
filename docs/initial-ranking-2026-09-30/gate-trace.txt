@@ -1,0 +1,32 @@
+GATE へんかんせいどをあげる use_neural=1 flags=7
+変換制度を上げる linear=3.193355 neural=8.117232
+変換精度を上げる linear=3.659250 neural=8.855871
+GATE へんかんせいどをあげる use_neural=1 flags=7
+GATE へんかんせいどをあげる use_neural=1 flags=7
+変換制度を上げる linear=3.193355 neural=8.117232
+変換精度を上げる linear=3.659250 neural=8.855871
+GATE へんかんせいどをあげる use_neural=1 flags=7
+GATE へんかんせいどをあげる use_neural=1 flags=7
+変換制度を上げる linear=3.193355 neural=8.117232
+変換精度を上げる linear=3.659250 neural=8.855871
+GATE へんかんせいどをあげる use_neural=1 flags=7
+GATE へんかんせいどをあげる use_neural=1 flags=7
+変換制度を上げる linear=3.193355 neural=8.117232
+変換精度を上げる linear=3.659250 neural=8.855871
+GATE へんかんせいどをあげる use_neural=1 flags=7
+GATE しんぶんのきじをかく use_neural=0 flags=7
+新聞の生地を書く linear=2.432458 neural=9.520136
+新聞の記事を書く linear=2.456392 neural=9.162664
+GATE しんぶんのきじをかく use_neural=1 flags=7
+GATE しんぶんのきじをかく use_neural=0 flags=7
+新聞の生地を書く linear=2.432458 neural=9.520136
+新聞の記事を書く linear=2.456392 neural=9.162664
+GATE しんぶんのきじをかく use_neural=1 flags=7
+GATE しんぶんのきじをかく use_neural=0 flags=7
+新聞の生地を書く linear=2.432458 neural=9.520136
+新聞の記事を書く linear=2.456392 neural=9.162664
+GATE しんぶんのきじをかく use_neural=1 flags=7
+GATE しんぶんのきじをかく use_neural=0 flags=7
+新聞の生地を書く linear=2.432458 neural=9.520136
+新聞の記事を書く linear=2.456392 neural=9.162664
+GATE しんぶんのきじをかく use_neural=1 flags=7

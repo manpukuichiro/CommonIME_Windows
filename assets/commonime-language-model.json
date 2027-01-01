@@ -1,0 +1,58 @@
+{
+  "format": 4,
+  "generated_utc": "2026-12-03T00:14:24.344268+00:00",
+  "scoring": "kn",
+  "mix_first": 0.5,
+  "budget": 3000000,
+  "backoff": true,
+  "bow_scale_percent": 85,
+  "unigram_mix_first": 0.2,
+  "unigram_second": "build\\lm-counts\\tatoeba",
+  "bigram_share": 0.4,
+  "unigram_limit": 350000,
+  "minimum_count": 2,
+  "legacy_limit": 120000,
+  "first": "build\\lm-counts\\wikipedia",
+  "second": "build\\lm-counts\\tatoeba-supplemental",
+  "first_manifest_sha256": "6c05ad4b6c7e5799a22fa2ec3818ad10cef7cb43036f3f1b13f97a6c083c9658",
+  "second_manifest_sha256": "87684ac7738232c6bbf4237860a7c709b888c35812dead1a32b28f44e1109e17",
+  "unigrams": 350000,
+  "bigrams": 1200016,
+  "trigrams": 1800045,
+  "bytes": 82041729,
+  "sha256": "E6CD27A3A74E29029A19499A21EA9C8735591A33612751128E3B9EAB833A2668",
+  "script_sha256": "8f61ca86906e7aae3ef6e770940d018ad5d065b0e60d737a18af0ff514ff7a63",
+  "boosts_sha256": "f72807fde264decbcf9f68782d041c7aa059838c668f60c9b800c73da5d569ca",
+  "collocations_sha256": "917d97cf6cc08b0f5d4af91f8b9f73c03a6d00867ed600340e7030b6db3dd844",
+  "seconds": 393,
+  "sources": [
+    {
+      "role": "first: word pairs and prior",
+      "source": "wikipedia",
+      "counts": "build\\lm-counts\\wikipedia",
+      "sentences": 25000255,
+      "tokens": 674474598,
+      "license": "CC BY-SA 4.0 (Japanese Wikipedia contributors); the derived model is offered under the same terms",
+      "manifest_sha256": "6c05ad4b6c7e5799a22fa2ec3818ad10cef7cb43036f3f1b13f97a6c083c9658"
+    },
+    {
+      "role": "second: word pairs",
+      "source": "tatoeba-supplemental",
+      "counts": "build\\lm-counts\\tatoeba-supplemental",
+      "sentences": 250872,
+      "tokens": 2603100,
+      "license": "Tatoeba: CC BY 2.0 FR (individual sentences may differ); government prose training documents: PDL-1.0",
+      "manifest_sha256": "87684ac7738232c6bbf4237860a7c709b888c35812dead1a32b28f44e1109e17"
+    },
+    {
+      "role": "second corpus of the word prior",
+      "source": "tatoeba",
+      "counts": "build\\lm-counts\\tatoeba",
+      "sentences": 248822,
+      "tokens": 2549989,
+      "license": "CC BY 2.0 FR; individual sentences may specify another license",
+      "manifest_sha256": "9a94e07fa214c52a7bdf184fdd061a391f52b5fc82abe6d2448d6764414d8938"
+    }
+  ],
+  "record_note": "docs/WIKIPEDIA_LANGUAGE_MODEL.md"
+}

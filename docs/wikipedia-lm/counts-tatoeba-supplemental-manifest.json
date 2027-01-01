@@ -1,0 +1,58 @@
+{
+  "source": "tatoeba-supplemental",
+  "input": "build\\jpn_sentences_detailed.tsv.bz2",
+  "input_sha256": "3400852139e911b68d8c84f90f1f1966b9e352187027406e57c70e61e5ecba82",
+  "unidic": "<USERPROFILE>\\Downloads\\unidic-cwj-202512_full",
+  "workers": 12,
+  "shards": 32,
+  "started_utc": "2026-10-23T11:34:28.535065+00:00",
+  "finished_utc": "2026-10-23T11:34:37.772479+00:00",
+  "script_sha256": "1393ba6b5aad80ef7d9331d8da8cdbef90b902aea91698cb5ae2532d25a126f0",
+  "token_rules": "NFKC sentence split at whitespace/U+E000; NFKC UniDic surface; boundary at punctuation/symbol/separator/other categories, ASCII letters or digits, >24 chars",
+  "map_totals": {
+    "sentences": 250872,
+    "chunks": 339057,
+    "duplicate_sentences": 8,
+    "tokens": 2603100,
+    "seconds": 60
+  },
+  "orders": {
+    "2": {
+      "distinct": 290893,
+      "total": 2264043,
+      "counts_of_counts": {
+        "n1": 168440,
+        "n2": 41726,
+        "n3": 19518,
+        "n4": 11363,
+        "n5_or_more": 49846
+      }
+    },
+    "3": {
+      "distinct": 757857,
+      "total": 1938891,
+      "counts_of_counts": {
+        "n1": 559481,
+        "n2": 90930,
+        "n3": 35098,
+        "n4": 18127,
+        "n5_or_more": 54221
+      }
+    },
+    "1": {
+      "distinct": 41238,
+      "total": 2603100,
+      "counts_of_counts": {
+        "n1": 15200,
+        "n2": 5815,
+        "n3": 3421,
+        "n4": 2185,
+        "n5_or_more": 14617
+      }
+    }
+  },
+  "continuation": {
+    "unigram_distinct": 35956,
+    "bigram_distinct": 253438
+  }
+}

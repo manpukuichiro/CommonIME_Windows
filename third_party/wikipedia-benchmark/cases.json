@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-10-23T04:58:58.460049+00:00",
+  "snapshot_sha256": "dcaf2f298d6b4dbb8cceeb2e41a5b3147a79d643c3ce8aacab4f03459800c26c",
+  "cases_sha256": "44b78dbe8f9798d3dfc2ddf69ca432d858f709ef8da3ee58df85644a9a70bfd2",
+  "unidic": "<USERPROFILE>\\Downloads\\unidic-cwj-202512_full",
+  "split_salt": "commonime-wikipedia-benchmark-split-v1:",
+  "sample_salt": "commonime-wikipedia-benchmark-sample-v1:",
+  "counts": {
+    "clause/dev": 1024,
+    "clause/test": 976,
+    "sentence/dev": 485,
+    "sentence/test": 515
+  },
+  "available": {
+    "sentence": 1376,
+    "clause": 2463
+  },
+  "rejected_sentences": {
+    "characters_or_length": 9642,
+    "unknown_or_unreadable_token": 655
+  },
+  "reference_policy": "Single reference: the article surface. Readings are UniDic kana forms (e.g. particle は as は), not human-checked; proper nouns are tagged."
+}

@@ -1,0 +1,20 @@
+{
+  "cases": 154,
+  "source_rows": 1027505,
+  "retained_entries_mapped": 8640,
+  "retained_entries_unmapped": 194,
+  "note": "Fixed-surface lexical+connection diagnostic only; grammar, LM, neural and candidate pruning excluded. Original35 versus compact35 share mapped entries and IME word costs. full_original also changes vocabulary and word costs. Negative margin favors target.",
+  "sha256": {
+    "assets\\commonime-unidic.bin": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "assets\\commonime-language-model.bin": "49b856562df152d934d5bccb613d2ca970992b373803f3c00a48a845213caa02",
+    "assets\\commonime-reranker.bin": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "assets\\commonime-neural-reranker.bin": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "UniDic/lex.csv": "bd00a695ba897a3250965257341e1929ae062dfa2e63b223a05bcc02f22e74a2",
+    "UniDic/matrix.bin": "89d66ff216f5f9a00764cff2ec3e31818ac06c2f80c72050feb15d8fcf84a623",
+    "UniDic/left-id.def": "81ff479dfc98b4cdd17521aa45150965422a2ccdf8c58d7953c3f2bf8f412c5a",
+    "UniDic/right-id.def": "5fcbef0ea4d4c94b6a4d2880712fac1501ff6360bfb2cc1b55348d1dc9faf33e",
+    "artifacts/x64/Release/CoreTests.exe": "c1b43392525596de3e4f33047e632a86ea5c9f36a696013239917cef91687633",
+    "build/jpn_sentences_detailed.tsv.bz2": "3400852139e911b68d8c84f90f1f1966b9e352187027406e57c70e61e5ecba82"
+  },
+  "source_revision": "696c6da107bd1ebcfdd604e7c6fb468c11d72ae0"
+}

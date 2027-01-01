@@ -1,0 +1,2409 @@
+{
+  "generated_utc": "2026-10-18T10:19:21.817064+00:00",
+  "notes": [
+    "Exact surface match; acceptable spelling variants still count as misses.",
+    "First24 means first 24 returned positions, not an internal path-family count; all_returned includes appended spelling variants.",
+    "Initial mode is a core Suggest/preview/BeginFromPreview audit, not a Windows TSF keystroke test; its returned list has a different construction from Convert.",
+    "Timing is wall time around each server request, including IPC and process warmup. It is a diagnostic, not an isolated performance benchmark.",
+    "This is development evaluation: the choice to preserve primary statistics was made after inspecting general regressions. The heldout documents were never used for language-model counts.",
+    "Initial mode excludes user learning, romaji typo correction, and the configured literal-katakana promotion. Top3 is not a claim about the default Windows UI order."
+  ],
+  "sha256": {
+    "build\\phrase-evaluation\\CoreTests-eval.exe": "9282ebf72f2d354d3f2e94669bb5459f81bba2c5e71a126125a69fd585ddc57a",
+    "assets\\commonime-unidic.bin": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "assets\\commonime-reranker.bin": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "assets\\commonime-neural-reranker.bin": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "build\\phrase-evaluation\\baseline.bin": "49b856562df152d934d5bccb613d2ca970992b373803f3c00a48a845213caa02",
+    "build\\phrase-evaluation\\phrases-only.bin": "57dfb32364ee41855ed39c1b1c3491f7bf67886f2440fd66f0bb6ab221882813",
+    "build\\phrase-evaluation\\data-only.bin": "e15d92ab9281254b75e58d940c0343e1589f22970adc8365d5c77b989ac0726c",
+    "build\\phrase-evaluation\\data-phrases.bin": "800859646cdab296978652d6c91b86a43b668f68e9d1ece19fe373aa02e29a7d",
+    "build\\phrase-evaluation\\general.tsv": "497792b97b938dad5cc0a145c041f8fa952cba6584368b1cf9e29acb2249a30d",
+    "build\\phrase-evaluation\\targeted.tsv": "2a9633c9fc9563c0038b84e8aebc85484a20383574a75fc6bba95eda5121d930",
+    "build\\phrase-evaluation\\heldout-phrases.tsv": "1950d1c2535b281f7f27cf05c534d7ae23fdf7831f3366578c1bd989ed921461",
+    "build\\phrase-evaluation\\heldout-sentences.tsv": "527d3712369156410beb2e6ca68e7d51415b3d610374f4b72197c60beb0e55f1",
+    "build\\phrase-evaluation\\associations-only.bin": "838bda8f1380c8db137e1aafb9981c8267cec7953fc09da9ddfd58069370c8dc",
+    "build\\phrase-evaluation\\supplemental-relations-safe.bin": "72f4b854666b6f9c7b2fd2c02a851026a3f1580786850312fd8cf77293a4ab9b"
+  },
+  "source_results_sha256": {
+    "comparison.json": "d453808a3e5bb77e50ea62b1a67644f5a4d5aa7196b74a1942156e8de00d7706",
+    "associations-comparison.json": "93cb80ec881bcb4ad7e3ae1fbb58f0fb0544cd9f00ad92497424ec15fc1cc589",
+    "relations-safe-comparison.json": "68fd3d817f17524065cdb02dbd73d37d4a004c0dd06cebb2ba81e7f1154d6d60"
+  },
+  "case_sets": {
+    "general": {
+      "cases": 2000,
+      "path": "build\\phrase-evaluation\\general.tsv"
+    },
+    "targeted": {
+      "cases": 154,
+      "path": "build\\phrase-evaluation\\targeted.tsv"
+    },
+    "heldout-phrases": {
+      "cases": 1706,
+      "path": "build\\phrase-evaluation\\heldout-phrases.tsv"
+    },
+    "heldout-sentences": {
+      "cases": 663,
+      "path": "build\\phrase-evaluation\\heldout-sentences.tsv"
+    }
+  },
+  "selected_model": "supplemental-relations-safe",
+  "modes": {
+    "convert": {
+      "baseline": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3284,
+          "top3": 3836,
+          "reached_first24": 4066,
+          "reached_all_returned": 4082,
+          "returned_count_max": 34,
+          "milliseconds_mean": 13.50676995282447,
+          "milliseconds_p50": 10.962800006382167,
+          "milliseconds_p95": 36.15080000599846
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1577,
+            "top3": 1842,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 34,
+            "milliseconds_mean": 11.225094499241095,
+            "milliseconds_p50": 10.574500018265098,
+            "milliseconds_p95": 20.407100033480674,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 11.264803242573345,
+            "milliseconds_p50": 9.860599995590746,
+            "milliseconds_p95": 23.623000015504658,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1320,
+            "top3": 1515,
+            "reached_first24": 1621,
+            "reached_all_returned": 1621,
+            "returned_count_max": 34,
+            "milliseconds_mean": 10.637009670919163,
+            "milliseconds_p50": 9.617600007914007,
+            "milliseconds_p95": 20.489500020630658,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 256,
+            "top3": 334,
+            "reached_first24": 373,
+            "reached_all_returned": 375,
+            "returned_count_max": 34,
+            "milliseconds_mean": 28.294741025940425,
+            "milliseconds_p50": 28.49120000610128,
+            "milliseconds_p95": 53.2973000081256,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1783,
+            "top3": 2042,
+            "reached_first24": 2143,
+            "reached_all_returned": 2155,
+            "returned_count_max": 34,
+            "milliseconds_mean": 7.54375073680018,
+            "milliseconds_p50": 7.306099985726178,
+            "milliseconds_p95": 11.980500014033169,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1330,
+            "top3": 1569,
+            "reached_first24": 1669,
+            "reached_all_returned": 1672,
+            "returned_count_max": 34,
+            "milliseconds_mean": 14.759904817033673,
+            "milliseconds_p50": 14.23219998832792,
+            "milliseconds_p95": 21.873599966056645,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 115,
+            "top3": 144,
+            "reached_first24": 162,
+            "reached_all_returned": 162,
+            "returned_count_max": 33,
+            "milliseconds_mean": 26.816052154854646,
+            "milliseconds_p50": 26.09569998458028,
+            "milliseconds_p95": 37.75830002268776,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 48,
+            "top3": 68,
+            "reached_first24": 76,
+            "reached_all_returned": 77,
+            "returned_count_max": 33,
+            "milliseconds_mean": 45.33344759440229,
+            "milliseconds_p50": 44.801800046116114,
+            "milliseconds_p95": 59.786300000268966,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 8,
+            "top3": 13,
+            "reached_first24": 16,
+            "reached_all_returned": 16,
+            "returned_count_max": 24,
+            "milliseconds_mean": 38.66635609656663,
+            "milliseconds_p50": 37.29180002119392,
+            "milliseconds_p95": 51.32119997870177,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      },
+      "phrases-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3284,
+          "top3": 3836,
+          "reached_first24": 4066,
+          "reached_all_returned": 4082,
+          "returned_count_max": 34,
+          "milliseconds_mean": 16.03089655093837,
+          "milliseconds_p50": 12.75520003400743,
+          "milliseconds_p95": 43.50790003081784
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1577,
+            "top3": 1842,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 34,
+            "milliseconds_mean": 12.7864865497977,
+            "milliseconds_p50": 11.92389999050647,
+            "milliseconds_p95": 24.11449997453019,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 14.00067142850429,
+            "milliseconds_p50": 11.237200000323355,
+            "milliseconds_p95": 33.01029995782301,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1320,
+            "top3": 1515,
+            "reached_first24": 1621,
+            "reached_all_returned": 1621,
+            "returned_count_max": 34,
+            "milliseconds_mean": 13.00221184025118,
+            "milliseconds_p50": 11.688700004015118,
+            "milliseconds_p95": 26.698899979237467,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 256,
+            "top3": 334,
+            "reached_first24": 373,
+            "reached_all_returned": 375,
+            "returned_count_max": 34,
+            "milliseconds_mean": 34.082798191313216,
+            "milliseconds_p50": 34.205000032670796,
+            "milliseconds_p95": 65.3409999795258,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1783,
+            "top3": 2042,
+            "reached_first24": 2143,
+            "reached_all_returned": 2155,
+            "returned_count_max": 34,
+            "milliseconds_mean": 8.393958784851328,
+            "milliseconds_p50": 8.030799974221736,
+            "milliseconds_p95": 14.05749999685213,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1330,
+            "top3": 1569,
+            "reached_first24": 1669,
+            "reached_all_returned": 1672,
+            "returned_count_max": 34,
+            "milliseconds_mean": 17.89076330429804,
+            "milliseconds_p50": 17.054099997039884,
+            "milliseconds_p95": 27.148300025146455,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 115,
+            "top3": 144,
+            "reached_first24": 162,
+            "reached_all_returned": 162,
+            "returned_count_max": 33,
+            "milliseconds_mean": 33.69512456767301,
+            "milliseconds_p50": 33.13940000953153,
+            "milliseconds_p95": 47.60960000567138,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 48,
+            "top3": 68,
+            "reached_first24": 76,
+            "reached_all_returned": 77,
+            "returned_count_max": 33,
+            "milliseconds_mean": 54.98811818552228,
+            "milliseconds_p50": 53.93189995083958,
+            "milliseconds_p95": 74.27969999844208,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 8,
+            "top3": 13,
+            "reached_first24": 16,
+            "reached_all_returned": 16,
+            "returned_count_max": 24,
+            "milliseconds_mean": 45.06585121484155,
+            "milliseconds_p50": 43.04219997720793,
+            "milliseconds_p95": 64.07870003022254,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      },
+      "data-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3468,
+          "top3": 3952,
+          "reached_first24": 4129,
+          "reached_all_returned": 4145,
+          "returned_count_max": 34,
+          "milliseconds_mean": 13.845724120819824,
+          "milliseconds_p50": 11.27199997426942,
+          "milliseconds_p95": 36.61470004590228
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1574,
+            "top3": 1842,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 34,
+            "milliseconds_mean": 11.358705049555283,
+            "milliseconds_p50": 10.717299999669194,
+            "milliseconds_p95": 20.491399976890534,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 13,
+              "top1_gained": 3,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 11.755833766262906,
+            "milliseconds_p50": 10.250799998175353,
+            "milliseconds_p95": 25.324599992018193,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1438,
+            "top3": 1577,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 34,
+            "milliseconds_mean": 11.148224326235745,
+            "milliseconds_p50": 10.16380003420636,
+            "milliseconds_p95": 21.875099977478385,
+            "versus_baseline": {
+              "rank_improved": 157,
+              "rank_worsened": 9,
+              "top1_gained": 120,
+              "top1_lost": 2,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 325,
+            "top3": 388,
+            "reached_first24": 423,
+            "reached_all_returned": 425,
+            "returned_count_max": 34,
+            "milliseconds_mean": 28.774556559268216,
+            "milliseconds_p50": 29.51490000123158,
+            "milliseconds_p95": 55.10519997915253,
+            "versus_baseline": {
+              "rank_improved": 110,
+              "rank_worsened": 7,
+              "top1_gained": 73,
+              "top1_lost": 4,
+              "first24_gained": 50,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1828,
+            "top3": 2065,
+            "reached_first24": 2150,
+            "reached_all_returned": 2162,
+            "returned_count_max": 34,
+            "milliseconds_mean": 7.761855521063442,
+            "milliseconds_p50": 7.500799954868853,
+            "milliseconds_p95": 12.463799968827516,
+            "versus_baseline": {
+              "rank_improved": 69,
+              "rank_worsened": 12,
+              "top1_gained": 48,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1413,
+            "top3": 1619,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 15.129972772225372,
+            "milliseconds_p50": 14.592999999877065,
+            "milliseconds_p95": 22.186599962878972,
+            "versus_baseline": {
+              "rank_improved": 117,
+              "rank_worsened": 11,
+              "top1_gained": 88,
+              "top1_lost": 5,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 139,
+            "top3": 160,
+            "reached_first24": 174,
+            "reached_all_returned": 174,
+            "returned_count_max": 33,
+            "milliseconds_mean": 27.670150861326718,
+            "milliseconds_p50": 27.231099957134575,
+            "milliseconds_p95": 37.642099952790886,
+            "versus_baseline": {
+              "rank_improved": 38,
+              "rank_worsened": 2,
+              "top1_gained": 26,
+              "top1_lost": 2,
+              "first24_gained": 12,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 75,
+            "top3": 91,
+            "reached_first24": 100,
+            "reached_all_returned": 101,
+            "returned_count_max": 33,
+            "milliseconds_mean": 46.02740000046909,
+            "milliseconds_p50": 45.673999993596226,
+            "milliseconds_p95": 59.47290000040084,
+            "versus_baseline": {
+              "rank_improved": 39,
+              "rank_worsened": 4,
+              "top1_gained": 29,
+              "top1_lost": 2,
+              "first24_gained": 24,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 13,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 39.357795115991884,
+            "milliseconds_p50": 37.83589997328818,
+            "milliseconds_p95": 53.778600005898625,
+            "versus_baseline": {
+              "rank_improved": 10,
+              "rank_worsened": 0,
+              "top1_gained": 5,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 273,
+          "rank_worsened": 29,
+          "top1_gained": 196,
+          "top1_lost": 12,
+          "first24_gained": 63,
+          "first24_lost": 0
+        }
+      },
+      "data-phrases": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3468,
+          "top3": 3952,
+          "reached_first24": 4129,
+          "reached_all_returned": 4145,
+          "returned_count_max": 34,
+          "milliseconds_mean": 15.882710832803898,
+          "milliseconds_p50": 12.4795000301674,
+          "milliseconds_p95": 43.38240000652149
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1574,
+            "top3": 1842,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 34,
+            "milliseconds_mean": 12.639589649654226,
+            "milliseconds_p50": 11.72539999242872,
+            "milliseconds_p95": 23.95020000403747,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 13,
+              "top1_gained": 3,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 12.86013116916436,
+            "milliseconds_p50": 10.468199965544045,
+            "milliseconds_p95": 28.776299965102226,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1438,
+            "top3": 1577,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 34,
+            "milliseconds_mean": 12.846329482954655,
+            "milliseconds_p50": 11.607499967794865,
+            "milliseconds_p95": 26.35790000203997,
+            "versus_baseline": {
+              "rank_improved": 157,
+              "rank_worsened": 9,
+              "top1_gained": 120,
+              "top1_lost": 2,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 325,
+            "top3": 388,
+            "reached_first24": 423,
+            "reached_all_returned": 425,
+            "returned_count_max": 34,
+            "milliseconds_mean": 34.181030919293555,
+            "milliseconds_p50": 34.37010000925511,
+            "milliseconds_p95": 66.85770000331104,
+            "versus_baseline": {
+              "rank_improved": 110,
+              "rank_worsened": 7,
+              "top1_gained": 73,
+              "top1_lost": 4,
+              "first24_gained": 50,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1828,
+            "top3": 2065,
+            "reached_first24": 2150,
+            "reached_all_returned": 2162,
+            "returned_count_max": 34,
+            "milliseconds_mean": 8.267994456076025,
+            "milliseconds_p50": 7.895799994003028,
+            "milliseconds_p95": 13.622300000861287,
+            "versus_baseline": {
+              "rank_improved": 69,
+              "rank_worsened": 12,
+              "top1_gained": 48,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1413,
+            "top3": 1619,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 17.662454005206886,
+            "milliseconds_p50": 16.830299980938435,
+            "milliseconds_p95": 26.691700040828437,
+            "versus_baseline": {
+              "rank_improved": 117,
+              "rank_worsened": 11,
+              "top1_gained": 88,
+              "top1_lost": 5,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 139,
+            "top3": 160,
+            "reached_first24": 174,
+            "reached_all_returned": 174,
+            "returned_count_max": 33,
+            "milliseconds_mean": 33.08958318967629,
+            "milliseconds_p50": 32.38799999235198,
+            "milliseconds_p95": 45.71779997786507,
+            "versus_baseline": {
+              "rank_improved": 38,
+              "rank_worsened": 2,
+              "top1_gained": 26,
+              "top1_lost": 2,
+              "first24_gained": 12,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 75,
+            "top3": 91,
+            "reached_first24": 100,
+            "reached_all_returned": 101,
+            "returned_count_max": 33,
+            "milliseconds_mean": 55.67128662820557,
+            "milliseconds_p50": 54.19170000823215,
+            "milliseconds_p95": 76.34369999868795,
+            "versus_baseline": {
+              "rank_improved": 39,
+              "rank_worsened": 4,
+              "top1_gained": 29,
+              "top1_lost": 2,
+              "first24_gained": 24,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 13,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 45.453697558004045,
+            "milliseconds_p50": 44.40030001569539,
+            "milliseconds_p95": 63.041299988981336,
+            "versus_baseline": {
+              "rank_improved": 10,
+              "rank_worsened": 0,
+              "top1_gained": 5,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 273,
+          "rank_worsened": 29,
+          "top1_gained": 196,
+          "top1_lost": 12,
+          "first24_gained": 63,
+          "first24_lost": 0
+        }
+      },
+      "associations-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3439,
+          "top3": 3941,
+          "reached_first24": 4123,
+          "reached_all_returned": 4139,
+          "returned_count_max": 34,
+          "milliseconds_mean": 13.509814879834765,
+          "milliseconds_p50": 10.931500000879169,
+          "milliseconds_p95": 35.59749998385087
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1573,
+            "top3": 1841,
+            "reached_first24": 1921,
+            "reached_all_returned": 1933,
+            "returned_count_max": 34,
+            "milliseconds_mean": 10.962505350384163,
+            "milliseconds_p50": 10.35940001020208,
+            "milliseconds_p95": 19.74249997874722,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 12,
+              "top1_gained": 2,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 1
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 11.648812338818686,
+            "milliseconds_p50": 10.104699991643429,
+            "milliseconds_p95": 24.917999980971217,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1420,
+            "top3": 1572,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 34,
+            "milliseconds_mean": 11.16632960151536,
+            "milliseconds_p50": 10.311799996998161,
+            "milliseconds_p95": 21.59290004055947,
+            "versus_baseline": {
+              "rank_improved": 137,
+              "rank_worsened": 12,
+              "top1_gained": 107,
+              "top1_lost": 7,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 315,
+            "top3": 383,
+            "reached_first24": 418,
+            "reached_all_returned": 420,
+            "returned_count_max": 34,
+            "milliseconds_mean": 27.65642021170594,
+            "milliseconds_p50": 28.34740001708269,
+            "milliseconds_p95": 52.14349995367229,
+            "versus_baseline": {
+              "rank_improved": 92,
+              "rank_worsened": 7,
+              "top1_gained": 63,
+              "top1_lost": 4,
+              "first24_gained": 45,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1824,
+            "top3": 2064,
+            "reached_first24": 2150,
+            "reached_all_returned": 2162,
+            "returned_count_max": 34,
+            "milliseconds_mean": 7.604355609973258,
+            "milliseconds_p50": 7.367700047325343,
+            "milliseconds_p95": 11.994500004220754,
+            "versus_baseline": {
+              "rank_improved": 59,
+              "rank_worsened": 8,
+              "top1_gained": 44,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1398,
+            "top3": 1614,
+            "reached_first24": 1684,
+            "reached_all_returned": 1687,
+            "returned_count_max": 34,
+            "milliseconds_mean": 14.83866313856528,
+            "milliseconds_p50": 14.237099967431277,
+            "milliseconds_p95": 21.959499979857355,
+            "versus_baseline": {
+              "rank_improved": 104,
+              "rank_worsened": 17,
+              "top1_gained": 78,
+              "top1_lost": 10,
+              "first24_gained": 16,
+              "first24_lost": 1
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 133,
+            "top3": 160,
+            "reached_first24": 173,
+            "reached_all_returned": 173,
+            "returned_count_max": 33,
+            "milliseconds_mean": 26.829892672108613,
+            "milliseconds_p50": 26.825100008863956,
+            "milliseconds_p95": 37.201100029051304,
+            "versus_baseline": {
+              "rank_improved": 32,
+              "rank_worsened": 3,
+              "top1_gained": 21,
+              "top1_lost": 3,
+              "first24_gained": 11,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 72,
+            "top3": 88,
+            "reached_first24": 96,
+            "reached_all_returned": 97,
+            "returned_count_max": 33,
+            "milliseconds_mean": 44.28570588022212,
+            "milliseconds_p50": 44.16650003986433,
+            "milliseconds_p95": 57.84790002508089,
+            "versus_baseline": {
+              "rank_improved": 32,
+              "rank_worsened": 3,
+              "top1_gained": 25,
+              "top1_lost": 1,
+              "first24_gained": 20,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 12,
+            "top3": 15,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 37.81674878186228,
+            "milliseconds_p50": 36.77950002020225,
+            "milliseconds_p95": 50.86950003169477,
+            "versus_baseline": {
+              "rank_improved": 8,
+              "rank_worsened": 0,
+              "top1_gained": 4,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 235,
+          "rank_worsened": 31,
+          "top1_gained": 172,
+          "top1_lost": 17,
+          "first24_gained": 58,
+          "first24_lost": 1
+        }
+      },
+      "supplemental-relations-safe": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3434,
+          "top3": 3945,
+          "reached_first24": 4127,
+          "reached_all_returned": 4143,
+          "returned_count_max": 34,
+          "milliseconds_mean": 13.454611143260978,
+          "milliseconds_p50": 10.989600035827607,
+          "milliseconds_p95": 35.289399966131896
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1577,
+            "top3": 1843,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 34,
+            "milliseconds_mean": 11.280353649955941,
+            "milliseconds_p50": 10.651000018697232,
+            "milliseconds_p95": 20.650199963711202,
+            "versus_baseline": {
+              "rank_improved": 2,
+              "rank_worsened": 4,
+              "top1_gained": 1,
+              "top1_lost": 1,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 131,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 33,
+            "milliseconds_mean": 12.452841560619387,
+            "milliseconds_p50": 10.358200001064688,
+            "milliseconds_p95": 26.094899978488684,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1413,
+            "top3": 1570,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 34,
+            "milliseconds_mean": 10.78598640114915,
+            "milliseconds_p50": 9.758499974850565,
+            "milliseconds_p95": 21.471799991559237,
+            "versus_baseline": {
+              "rank_improved": 123,
+              "rank_worsened": 6,
+              "top1_gained": 97,
+              "top1_lost": 4,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 313,
+            "top3": 387,
+            "reached_first24": 421,
+            "reached_all_returned": 423,
+            "returned_count_max": 34,
+            "milliseconds_mean": 27.112923831616417,
+            "milliseconds_p50": 27.794299996457994,
+            "milliseconds_p95": 51.70980002731085,
+            "versus_baseline": {
+              "rank_improved": 90,
+              "rank_worsened": 8,
+              "top1_gained": 61,
+              "top1_lost": 4,
+              "first24_gained": 48,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1821,
+            "top3": 2065,
+            "reached_first24": 2150,
+            "reached_all_returned": 2162,
+            "returned_count_max": 34,
+            "milliseconds_mean": 7.592612114699768,
+            "milliseconds_p50": 7.272999966517091,
+            "milliseconds_p95": 12.319899979047477,
+            "versus_baseline": {
+              "rank_improved": 52,
+              "rank_worsened": 5,
+              "top1_gained": 40,
+              "top1_lost": 2,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1399,
+            "top3": 1614,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 14.87202521016383,
+            "milliseconds_p50": 14.360100030899048,
+            "milliseconds_p95": 22.277900017797947,
+            "versus_baseline": {
+              "rank_improved": 93,
+              "rank_worsened": 6,
+              "top1_gained": 72,
+              "top1_lost": 3,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 131,
+            "top3": 160,
+            "reached_first24": 173,
+            "reached_all_returned": 173,
+            "returned_count_max": 33,
+            "milliseconds_mean": 26.598672413895436,
+            "milliseconds_p50": 25.90020000934601,
+            "milliseconds_p95": 36.57799999928102,
+            "versus_baseline": {
+              "rank_improved": 29,
+              "rank_worsened": 2,
+              "top1_gained": 18,
+              "top1_lost": 2,
+              "first24_gained": 11,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 71,
+            "top3": 89,
+            "reached_first24": 99,
+            "reached_all_returned": 100,
+            "returned_count_max": 33,
+            "milliseconds_mean": 43.47814973331689,
+            "milliseconds_p50": 42.74450003867969,
+            "milliseconds_p95": 58.602599950972944,
+            "versus_baseline": {
+              "rank_improved": 33,
+              "rank_worsened": 4,
+              "top1_gained": 25,
+              "top1_lost": 2,
+              "first24_gained": 23,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 12,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 36.861730488897415,
+            "milliseconds_p50": 35.21889995317906,
+            "milliseconds_p95": 51.78819998400286,
+            "versus_baseline": {
+              "rank_improved": 8,
+              "rank_worsened": 1,
+              "top1_gained": 4,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 215,
+          "rank_worsened": 18,
+          "top1_gained": 159,
+          "top1_lost": 9,
+          "first24_gained": 61,
+          "first24_lost": 0
+        }
+      }
+    },
+    "initial": {
+      "baseline": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3275,
+          "top3": 3830,
+          "reached_first24": 4065,
+          "reached_all_returned": 4082,
+          "returned_count_max": 42,
+          "milliseconds_mean": 27.41280966106326,
+          "milliseconds_p50": 22.414299950469285,
+          "milliseconds_p95": 70.70119999116287
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1573,
+            "top3": 1839,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 40,
+            "milliseconds_mean": 22.865112249040976,
+            "milliseconds_p50": 21.505100012291223,
+            "milliseconds_p95": 42.05200000433251,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 23.254684416362533,
+            "milliseconds_p50": 19.78370000142604,
+            "milliseconds_p95": 51.871700037736446,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1317,
+            "top3": 1512,
+            "reached_first24": 1621,
+            "reached_all_returned": 1621,
+            "returned_count_max": 42,
+            "milliseconds_mean": 22.290924325475366,
+            "milliseconds_p50": 20.309399988036603,
+            "milliseconds_p95": 44.79040001751855,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 255,
+            "top3": 334,
+            "reached_first24": 372,
+            "reached_all_returned": 375,
+            "returned_count_max": 40,
+            "milliseconds_mean": 55.276584162181564,
+            "milliseconds_p50": 57.458599971141666,
+            "milliseconds_p95": 104.21869996935129,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1774,
+            "top3": 2036,
+            "reached_first24": 2142,
+            "reached_all_returned": 2155,
+            "returned_count_max": 42,
+            "milliseconds_mean": 15.20900290483229,
+            "milliseconds_p50": 14.833200024440885,
+            "milliseconds_p95": 24.23290000297129,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1330,
+            "top3": 1569,
+            "reached_first24": 1669,
+            "reached_all_returned": 1672,
+            "returned_count_max": 34,
+            "milliseconds_mean": 30.683561175747275,
+            "milliseconds_p50": 29.35500000603497,
+            "milliseconds_p95": 46.202900004573166,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 115,
+            "top3": 144,
+            "reached_first24": 162,
+            "reached_all_returned": 162,
+            "returned_count_max": 33,
+            "milliseconds_mean": 57.149525001195485,
+            "milliseconds_p50": 55.91410002671182,
+            "milliseconds_p95": 78.24350002920255,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 48,
+            "top3": 68,
+            "reached_first24": 76,
+            "reached_all_returned": 77,
+            "returned_count_max": 33,
+            "milliseconds_mean": 85.73335347595042,
+            "milliseconds_p50": 84.27180000580847,
+            "milliseconds_p95": 113.37530001765117,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 8,
+            "top3": 13,
+            "reached_first24": 16,
+            "reached_all_returned": 16,
+            "returned_count_max": 24,
+            "milliseconds_mean": 72.00749999866252,
+            "milliseconds_p50": 68.61990003380924,
+            "milliseconds_p95": 105.46689998591319,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      },
+      "phrases-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3275,
+          "top3": 3830,
+          "reached_first24": 4065,
+          "reached_all_returned": 4082,
+          "returned_count_max": 42,
+          "milliseconds_mean": 32.66111636068621,
+          "milliseconds_p50": 25.223599979653955,
+          "milliseconds_p95": 89.51810002326965
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1573,
+            "top3": 1839,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 40,
+            "milliseconds_mean": 26.261083849472925,
+            "milliseconds_p50": 23.761299962643534,
+            "milliseconds_p95": 53.7946000113152,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 26.750805195082318,
+            "milliseconds_p50": 20.78249998157844,
+            "milliseconds_p95": 65.09200000436977,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1317,
+            "top3": 1512,
+            "reached_first24": 1621,
+            "reached_all_returned": 1621,
+            "returned_count_max": 42,
+            "milliseconds_mean": 26.589653692669525,
+            "milliseconds_p50": 23.331800010055304,
+            "milliseconds_p95": 58.41870000585914,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 255,
+            "top3": 334,
+            "reached_first24": 372,
+            "reached_all_returned": 375,
+            "returned_count_max": 40,
+            "milliseconds_mean": 68.9630292619924,
+            "milliseconds_p50": 73.53960000909865,
+            "milliseconds_p95": 128.2214999664575,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1774,
+            "top3": 2036,
+            "reached_first24": 2142,
+            "reached_all_returned": 2155,
+            "returned_count_max": 42,
+            "milliseconds_mean": 16.611334063172272,
+            "milliseconds_p50": 16.03229995816946,
+            "milliseconds_p95": 27.05829998012632,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1330,
+            "top3": 1569,
+            "reached_first24": 1669,
+            "reached_all_returned": 1672,
+            "returned_count_max": 34,
+            "milliseconds_mean": 37.040869915513554,
+            "milliseconds_p50": 34.228700038511306,
+            "milliseconds_p95": 59.50169998686761,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 115,
+            "top3": 144,
+            "reached_first24": 162,
+            "reached_all_returned": 162,
+            "returned_count_max": 33,
+            "milliseconds_mean": 72.32669569202699,
+            "milliseconds_p50": 72.03989999834448,
+            "milliseconds_p95": 97.2743000020273,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 48,
+            "top3": 68,
+            "reached_first24": 76,
+            "reached_all_returned": 77,
+            "returned_count_max": 33,
+            "milliseconds_mean": 109.15799893159917,
+            "milliseconds_p50": 107.44510003132746,
+            "milliseconds_p95": 142.82320003258064,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 8,
+            "top3": 13,
+            "reached_first24": 16,
+            "reached_all_returned": 16,
+            "returned_count_max": 24,
+            "milliseconds_mean": 88.49247561117475,
+            "milliseconds_p50": 88.10489997267723,
+            "milliseconds_p95": 121.0844999877736,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 0,
+          "rank_worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "first24_gained": 0,
+          "first24_lost": 0
+        }
+      },
+      "data-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3461,
+          "top3": 3947,
+          "reached_first24": 4128,
+          "reached_all_returned": 4145,
+          "returned_count_max": 42,
+          "milliseconds_mean": 28.45249135552599,
+          "milliseconds_p50": 23.346800007857382,
+          "milliseconds_p95": 69.7537999949418
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1570,
+            "top3": 1838,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 40,
+            "milliseconds_mean": 23.469554650539067,
+            "milliseconds_p50": 21.958500030450523,
+            "milliseconds_p95": 43.86609996436164,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 13,
+              "top1_gained": 3,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 26.042789612388745,
+            "milliseconds_p50": 21.709399996325374,
+            "milliseconds_p95": 58.56840003980324,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1436,
+            "top3": 1576,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 42,
+            "milliseconds_mean": 24.57740046879591,
+            "milliseconds_p50": 21.96179999737069,
+            "milliseconds_p95": 50.33299996284768,
+            "versus_baseline": {
+              "rank_improved": 159,
+              "rank_worsened": 9,
+              "top1_gained": 121,
+              "top1_lost": 2,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 325,
+            "top3": 388,
+            "reached_first24": 422,
+            "reached_all_returned": 425,
+            "returned_count_max": 40,
+            "milliseconds_mean": 54.01489336333669,
+            "milliseconds_p50": 55.7989000226371,
+            "milliseconds_p95": 100.9541000239551,
+            "versus_baseline": {
+              "rank_improved": 111,
+              "rank_worsened": 7,
+              "top1_gained": 74,
+              "top1_lost": 4,
+              "first24_gained": 50,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1821,
+            "top3": 2060,
+            "reached_first24": 2149,
+            "reached_all_returned": 2162,
+            "returned_count_max": 42,
+            "milliseconds_mean": 16.05219499330433,
+            "milliseconds_p50": 15.729899983853102,
+            "milliseconds_p95": 26.03599999565631,
+            "versus_baseline": {
+              "rank_improved": 72,
+              "rank_worsened": 12,
+              "top1_gained": 50,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1413,
+            "top3": 1619,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 32.31055551849003,
+            "milliseconds_p50": 30.748100019991398,
+            "milliseconds_p95": 49.12400001194328,
+            "versus_baseline": {
+              "rank_improved": 117,
+              "rank_worsened": 11,
+              "top1_gained": 88,
+              "top1_lost": 5,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 139,
+            "top3": 160,
+            "reached_first24": 174,
+            "reached_all_returned": 174,
+            "returned_count_max": 33,
+            "milliseconds_mean": 58.433454742169424,
+            "milliseconds_p50": 57.793800020590425,
+            "milliseconds_p95": 77.26559997536242,
+            "versus_baseline": {
+              "rank_improved": 38,
+              "rank_worsened": 2,
+              "top1_gained": 26,
+              "top1_lost": 2,
+              "first24_gained": 12,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 75,
+            "top3": 91,
+            "reached_first24": 100,
+            "reached_all_returned": 101,
+            "returned_count_max": 33,
+            "milliseconds_mean": 84.78659786374861,
+            "milliseconds_p50": 84.19500000309199,
+            "milliseconds_p95": 110.83020002115518,
+            "versus_baseline": {
+              "rank_improved": 39,
+              "rank_worsened": 4,
+              "top1_gained": 29,
+              "top1_lost": 2,
+              "first24_gained": 24,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 13,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 69.46172316845438,
+            "milliseconds_p50": 67.9781999788247,
+            "milliseconds_p95": 99.10019999369979,
+            "versus_baseline": {
+              "rank_improved": 10,
+              "rank_worsened": 0,
+              "top1_gained": 5,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 276,
+          "rank_worsened": 29,
+          "top1_gained": 198,
+          "top1_lost": 12,
+          "first24_gained": 63,
+          "first24_lost": 0
+        }
+      },
+      "data-phrases": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3461,
+          "top3": 3947,
+          "reached_first24": 4128,
+          "reached_all_returned": 4145,
+          "returned_count_max": 42,
+          "milliseconds_mean": 32.02165995974472,
+          "milliseconds_p50": 24.40080000087619,
+          "milliseconds_p95": 90.23319999687374
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1570,
+            "top3": 1838,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 40,
+            "milliseconds_mean": 25.38491564951255,
+            "milliseconds_p50": 23.178500006906688,
+            "milliseconds_p95": 51.42640002304688,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 13,
+              "top1_gained": 3,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 26.275883765147345,
+            "milliseconds_p50": 20.752399985212833,
+            "milliseconds_p95": 62.86720000207424,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1436,
+            "top3": 1576,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 42,
+            "milliseconds_mean": 25.688469226039174,
+            "milliseconds_p50": 22.259200050029904,
+            "milliseconds_p95": 55.76349998591468,
+            "versus_baseline": {
+              "rank_improved": 159,
+              "rank_worsened": 9,
+              "top1_gained": 121,
+              "top1_lost": 2,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 325,
+            "top3": 388,
+            "reached_first24": 422,
+            "reached_all_returned": 425,
+            "returned_count_max": 40,
+            "milliseconds_mean": 69.67288401122886,
+            "milliseconds_p50": 72.82089994987473,
+            "milliseconds_p95": 131.8428999511525,
+            "versus_baseline": {
+              "rank_improved": 111,
+              "rank_worsened": 7,
+              "top1_gained": 74,
+              "top1_lost": 4,
+              "first24_gained": 50,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1821,
+            "top3": 2060,
+            "reached_first24": 2149,
+            "reached_all_returned": 2162,
+            "returned_count_max": 42,
+            "milliseconds_mean": 16.143328699341172,
+            "milliseconds_p50": 15.600600047037005,
+            "milliseconds_p95": 26.131799968425184,
+            "versus_baseline": {
+              "rank_improved": 72,
+              "rank_worsened": 12,
+              "top1_gained": 50,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1413,
+            "top3": 1619,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 35.97875831831972,
+            "milliseconds_p50": 33.2178000244312,
+            "milliseconds_p95": 57.46739997994155,
+            "versus_baseline": {
+              "rank_improved": 117,
+              "rank_worsened": 11,
+              "top1_gained": 88,
+              "top1_lost": 5,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 139,
+            "top3": 160,
+            "reached_first24": 174,
+            "reached_all_returned": 174,
+            "returned_count_max": 33,
+            "milliseconds_mean": 70.94872327634847,
+            "milliseconds_p50": 69.36649995623156,
+            "milliseconds_p95": 99.93890003534034,
+            "versus_baseline": {
+              "rank_improved": 38,
+              "rank_worsened": 2,
+              "top1_gained": 26,
+              "top1_lost": 2,
+              "first24_gained": 12,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 75,
+            "top3": 91,
+            "reached_first24": 100,
+            "reached_all_returned": 101,
+            "returned_count_max": 33,
+            "milliseconds_mean": 110.96521069321851,
+            "milliseconds_p50": 108.64290001336485,
+            "milliseconds_p95": 144.38990002963692,
+            "versus_baseline": {
+              "rank_improved": 39,
+              "rank_worsened": 4,
+              "top1_gained": 29,
+              "top1_lost": 2,
+              "first24_gained": 24,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 13,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 88.88609633602134,
+            "milliseconds_p50": 84.20899999327958,
+            "milliseconds_p95": 131.8428999511525,
+            "versus_baseline": {
+              "rank_improved": 10,
+              "rank_worsened": 0,
+              "top1_gained": 5,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 276,
+          "rank_worsened": 29,
+          "top1_gained": 198,
+          "top1_lost": 12,
+          "first24_gained": 63,
+          "first24_lost": 0
+        }
+      },
+      "associations-only": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3432,
+          "top3": 3936,
+          "reached_first24": 4122,
+          "reached_all_returned": 4139,
+          "returned_count_max": 42,
+          "milliseconds_mean": 29.238775171796217,
+          "milliseconds_p50": 23.37369997985661,
+          "milliseconds_p95": 78.36879999376833
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1569,
+            "top3": 1838,
+            "reached_first24": 1921,
+            "reached_all_returned": 1933,
+            "returned_count_max": 40,
+            "milliseconds_mean": 23.97641910004313,
+            "milliseconds_p50": 22.42699998896569,
+            "milliseconds_p95": 43.965200020466,
+            "versus_baseline": {
+              "rank_improved": 5,
+              "rank_worsened": 13,
+              "top1_gained": 2,
+              "top1_lost": 6,
+              "first24_gained": 0,
+              "first24_lost": 1
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 24.07077142995988,
+            "milliseconds_p50": 20.552399975713342,
+            "milliseconds_p95": 54.051199986133724,
+            "versus_baseline": {
+              "rank_improved": 1,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1418,
+            "top3": 1570,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 42,
+            "milliseconds_mean": 23.008946484018384,
+            "milliseconds_p50": 21.025100024417043,
+            "milliseconds_p95": 46.512700035236776,
+            "versus_baseline": {
+              "rank_improved": 139,
+              "rank_worsened": 12,
+              "top1_gained": 108,
+              "top1_lost": 7,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 315,
+            "top3": 383,
+            "reached_first24": 417,
+            "reached_all_returned": 420,
+            "returned_count_max": 40,
+            "milliseconds_mean": 62.34386184011891,
+            "milliseconds_p50": 64.89480001619086,
+            "milliseconds_p95": 115.18490000162274,
+            "versus_baseline": {
+              "rank_improved": 93,
+              "rank_worsened": 7,
+              "top1_gained": 64,
+              "top1_lost": 4,
+              "first24_gained": 45,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1817,
+            "top3": 2059,
+            "reached_first24": 2149,
+            "reached_all_returned": 2162,
+            "returned_count_max": 42,
+            "milliseconds_mean": 15.881304738849108,
+            "milliseconds_p50": 15.44280000962317,
+            "milliseconds_p95": 25.245599972549826,
+            "versus_baseline": {
+              "rank_improved": 62,
+              "rank_worsened": 9,
+              "top1_gained": 46,
+              "top1_lost": 3,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1398,
+            "top3": 1614,
+            "reached_first24": 1684,
+            "reached_all_returned": 1687,
+            "returned_count_max": 34,
+            "milliseconds_mean": 32.2130896927168,
+            "milliseconds_p50": 30.780899978708476,
+            "milliseconds_p95": 48.91519999364391,
+            "versus_baseline": {
+              "rank_improved": 104,
+              "rank_worsened": 17,
+              "top1_gained": 78,
+              "top1_lost": 10,
+              "first24_gained": 16,
+              "first24_lost": 1
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 133,
+            "top3": 160,
+            "reached_first24": 173,
+            "reached_all_returned": 173,
+            "returned_count_max": 33,
+            "milliseconds_mean": 61.95933060120422,
+            "milliseconds_p50": 60.27909996919334,
+            "milliseconds_p95": 88.42649997677654,
+            "versus_baseline": {
+              "rank_improved": 32,
+              "rank_worsened": 3,
+              "top1_gained": 21,
+              "top1_lost": 3,
+              "first24_gained": 11,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 72,
+            "top3": 88,
+            "reached_first24": 96,
+            "reached_all_returned": 97,
+            "returned_count_max": 33,
+            "milliseconds_mean": 97.03254010771117,
+            "milliseconds_p50": 95.10770003544167,
+            "milliseconds_p95": 127.33280000975356,
+            "versus_baseline": {
+              "rank_improved": 32,
+              "rank_worsened": 3,
+              "top1_gained": 25,
+              "top1_lost": 1,
+              "first24_gained": 20,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 12,
+            "top3": 15,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 81.71325122082901,
+            "milliseconds_p50": 77.56880001397803,
+            "milliseconds_p95": 118.2297000195831,
+            "versus_baseline": {
+              "rank_improved": 8,
+              "rank_worsened": 0,
+              "top1_gained": 4,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 238,
+          "rank_worsened": 32,
+          "top1_gained": 174,
+          "top1_lost": 17,
+          "first24_gained": 58,
+          "first24_lost": 1
+        }
+      },
+      "supplemental-relations-safe": {
+        "metrics": {
+          "samples": 4523,
+          "top1": 3427,
+          "top3": 3940,
+          "reached_first24": 4126,
+          "reached_all_returned": 4143,
+          "returned_count_max": 42,
+          "milliseconds_mean": 28.15023163732379,
+          "milliseconds_p50": 23.173299967311323,
+          "milliseconds_p95": 71.15329999942333
+        },
+        "sets": {
+          "general": {
+            "samples": 2000,
+            "top1": 1573,
+            "top3": 1840,
+            "reached_first24": 1922,
+            "reached_all_returned": 1934,
+            "returned_count_max": 40,
+            "milliseconds_mean": 23.705958098900737,
+            "milliseconds_p50": 22.27439999114722,
+            "milliseconds_p95": 43.7409000005573,
+            "versus_baseline": {
+              "rank_improved": 2,
+              "rank_worsened": 4,
+              "top1_gained": 1,
+              "top1_lost": 1,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "targeted": {
+            "samples": 154,
+            "top1": 130,
+            "top3": 145,
+            "reached_first24": 150,
+            "reached_all_returned": 152,
+            "returned_count_max": 38,
+            "milliseconds_mean": 24.041740906004517,
+            "milliseconds_p50": 20.41370002552867,
+            "milliseconds_p95": 51.8265999853611,
+            "versus_baseline": {
+              "rank_improved": 0,
+              "rank_worsened": 0,
+              "top1_gained": 0,
+              "top1_lost": 0,
+              "first24_gained": 0,
+              "first24_lost": 0
+            }
+          },
+          "heldout-phrases": {
+            "samples": 1706,
+            "top1": 1411,
+            "top3": 1568,
+            "reached_first24": 1634,
+            "reached_all_returned": 1634,
+            "returned_count_max": 42,
+            "milliseconds_mean": 22.95867227367808,
+            "milliseconds_p50": 20.957899978384376,
+            "milliseconds_p95": 46.58900003414601,
+            "versus_baseline": {
+              "rank_improved": 125,
+              "rank_worsened": 6,
+              "top1_gained": 98,
+              "top1_lost": 4,
+              "first24_gained": 13,
+              "first24_lost": 0
+            }
+          },
+          "heldout-sentences": {
+            "samples": 663,
+            "top1": 313,
+            "top3": 387,
+            "reached_first24": 420,
+            "reached_all_returned": 423,
+            "returned_count_max": 40,
+            "milliseconds_mean": 55.86977149229946,
+            "milliseconds_p50": 58.285800041630864,
+            "milliseconds_p95": 105.22459994535893,
+            "versus_baseline": {
+              "rank_improved": 91,
+              "rank_worsened": 8,
+              "top1_gained": 62,
+              "top1_lost": 4,
+              "first24_gained": 48,
+              "first24_lost": 0
+            }
+          }
+        },
+        "length_buckets": {
+          "1-8": {
+            "samples": 2237,
+            "top1": 1814,
+            "top3": 2060,
+            "reached_first24": 2149,
+            "reached_all_returned": 2162,
+            "returned_count_max": 42,
+            "milliseconds_mean": 15.727624720364025,
+            "milliseconds_p50": 15.222499961964786,
+            "milliseconds_p95": 25.170600041747093,
+            "versus_baseline": {
+              "rank_improved": 55,
+              "rank_worsened": 5,
+              "top1_gained": 42,
+              "top1_lost": 2,
+              "first24_gained": 7,
+              "first24_lost": 0
+            }
+          },
+          "9-16": {
+            "samples": 1785,
+            "top1": 1399,
+            "top3": 1614,
+            "reached_first24": 1685,
+            "reached_all_returned": 1688,
+            "returned_count_max": 34,
+            "milliseconds_mean": 31.633987281594102,
+            "milliseconds_p50": 30.277199984993786,
+            "milliseconds_p95": 47.60689998511225,
+            "versus_baseline": {
+              "rank_improved": 93,
+              "rank_worsened": 6,
+              "top1_gained": 72,
+              "top1_lost": 3,
+              "first24_gained": 16,
+              "first24_lost": 0
+            }
+          },
+          "17-24": {
+            "samples": 232,
+            "top1": 131,
+            "top3": 160,
+            "reached_first24": 173,
+            "reached_all_returned": 173,
+            "returned_count_max": 33,
+            "milliseconds_mean": 57.91219999784893,
+            "milliseconds_p50": 56.76300002960488,
+            "milliseconds_p95": 78.12610000837594,
+            "versus_baseline": {
+              "rank_improved": 29,
+              "rank_worsened": 2,
+              "top1_gained": 18,
+              "top1_lost": 2,
+              "first24_gained": 11,
+              "first24_lost": 0
+            }
+          },
+          "25-40": {
+            "samples": 187,
+            "top1": 71,
+            "top3": 89,
+            "reached_first24": 99,
+            "reached_all_returned": 100,
+            "returned_count_max": 33,
+            "milliseconds_mean": 87.6139294070361,
+            "milliseconds_p50": 86.70919999713078,
+            "milliseconds_p95": 113.71569999027997,
+            "versus_baseline": {
+              "rank_improved": 33,
+              "rank_worsened": 4,
+              "top1_gained": 25,
+              "top1_lost": 2,
+              "first24_gained": 23,
+              "first24_lost": 0
+            }
+          },
+          "41+": {
+            "samples": 82,
+            "top1": 12,
+            "top3": 17,
+            "reached_first24": 20,
+            "reached_all_returned": 20,
+            "returned_count_max": 24,
+            "milliseconds_mean": 71.39876463291485,
+            "milliseconds_p50": 68.16880003316328,
+            "milliseconds_p95": 99.83070002635941,
+            "versus_baseline": {
+              "rank_improved": 8,
+              "rank_worsened": 1,
+              "top1_gained": 4,
+              "top1_lost": 0,
+              "first24_gained": 4,
+              "first24_lost": 0
+            }
+          }
+        },
+        "versus_baseline": {
+          "rank_improved": 218,
+          "rank_worsened": 18,
+          "top1_gained": 161,
+          "top1_lost": 9,
+          "first24_gained": 61,
+          "first24_lost": 0
+        }
+      }
+    }
+  }
+}

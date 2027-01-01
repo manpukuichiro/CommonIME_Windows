@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "feature_names": [
+    "word_cost",
+    "connection_cost",
+    "grammar_cost",
+    "language_model_cost",
+    "semantic_cost",
+    "structure_cost"
+  ],
+  "weight_scale": 256,
+  "weights": [
+    218,
+    218,
+    218,
+    294,
+    256,
+    292
+  ],
+  "weights_normalized": [
+    0.8515625,
+    0.8515625,
+    0.8515625,
+    1.1484375,
+    1.0,
+    1.140625
+  ],
+  "generated_utc": "2026-08-17T14:26:26.670264+00:00",
+  "source": "Tatoeba Japanese sentences detailed export",
+  "source_url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_detailed.tsv.bz2",
+  "source_license": "CC BY 2.0 FR; individual sentences may specify another license",
+  "sentences_scanned": 248830,
+  "phrases_seen": 878800,
+  "samples_queried": 4000,
+  "oracle_examples": 3364,
+  "validation_examples": 571,
+  "baseline_validation_accuracy": 0.681260945709282,
+  "reranked_validation_accuracy": 0.7338003502626971,
+  "bytes": 28,
+  "sha256": "2296597D625826A688B56B4231180A84B394FD8D413AF056B91A69888CC70AD2"
+}

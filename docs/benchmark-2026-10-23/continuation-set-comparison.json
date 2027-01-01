@@ -1,0 +1,2756 @@
+{
+  "before": "build\\benchmark\\cont-head\\results.jsonl",
+  "after": "build\\benchmark\\cont-final\\results.jsonl",
+  "groups": {
+    "wikipedia": {
+      "full_gained": 0,
+      "full_lost": 1,
+      "space_gained": 0,
+      "space_lost": 0,
+      "convert_rank_improved": 1,
+      "convert_rank_worsened": 0,
+      "convert_top1_gained": 0,
+      "convert_top1_lost": 0
+    },
+    "wikipedia/context": {
+      "full_gained": 166,
+      "full_lost": 3,
+      "space_gained": 166,
+      "space_lost": 5,
+      "convert_rank_improved": 259,
+      "convert_rank_worsened": 16,
+      "convert_top1_gained": 166,
+      "convert_top1_lost": 5
+    }
+  },
+  "changes": [
+    {
+      "id": "wikipedia:1070992:36:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二まで漂着した軽石もあった",
+      "after": "にまで漂着した軽石もあった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1070992:36:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二まで漂着した軽石もあった",
+      "after": "にまで漂着した軽石もあった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1115329:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二胡のような名前のクラブ",
+      "after": "にこのような名前のクラブ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1115329:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二胡のような名前のクラブ",
+      "after": "にこのような名前のクラブ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1129471:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "乗せ移御に重要である",
+      "after": "の制御に重要である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1136800:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "残んスタンス",
+      "after": "のコンスタンス",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1136800:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "残んスタンス",
+      "after": "のコンスタンス",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1188893:9:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二会場である熊本城ホールでは",
+      "after": "に会場である熊本城ホールでは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1188893:9:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二会場である熊本城ホールでは",
+      "after": "に会場である熊本城ホールでは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1191407:0:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "模試られている",
+      "after": "も知られている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1236733:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二数えられるまでになった",
+      "after": "に数えられるまでになった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1236733:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二数えられるまでになった",
+      "after": "に数えられるまでになった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1276776:5:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "迺キャッチコピーが記載されている",
+      "after": "のキャッチコピーが記載されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1276776:5:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野キャッチコピーが記載されている",
+      "after": "のキャッチコピーが記載されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1307726:1:1:cont:content",
+      "with_context": false,
+      "path": "full",
+      "before": "任意の場所に置くことができ",
+      "after": "任意の場所におくことができ",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:1307726:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲは一できる",
+      "after": "を配置できる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1307726:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野背景にある概念を理解していない為",
+      "after": "の背景にある概念を理解していないため",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:131451:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "やりぞっとの代わりに",
+      "after": "やリゾットの代わりに",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:131451:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "やりぞっとの代わりに",
+      "after": "やリゾットの代わりに",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1361054:3:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二選ばれたものだった",
+      "after": "に選ばれたものだった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1361054:3:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二選ばれたものだった",
+      "after": "に選ばれたものだった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "はあかレーベルを採用",
+      "after": "は赤レーベルを採用",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "はあかレーベルを採用",
+      "after": "は赤レーベルを採用",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:145664:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "飲まち",
+      "after": "の町",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:145664:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "飲まち",
+      "after": "の町",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1495637:6:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二教室があった為",
+      "after": "に教室があった為",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1495637:6:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二教室が有った為",
+      "after": "に教室があった為",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1495637:6:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ広める為に貢献したいと思っている",
+      "after": "を広める為に貢献したいと思っている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1495637:6:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ広めるために貢献したいと思っている",
+      "after": "を広める為に貢献したいと思っている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1503550:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "伸すくな差が重要な長所となっている",
+      "after": "の少なさが重要な長所となっている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1503550:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "伸すくな差が重要な長所となっている",
+      "after": "の少なさが重要な長所となっている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:10:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:10:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:6:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:6:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:9:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1507717:9:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ受賞した",
+      "after": "を受賞した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:156033:6:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二従った",
+      "after": "に従った",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:156033:6:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二従った",
+      "after": "に従った",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1621249:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二位置する",
+      "after": "に位置する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1621249:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二位置する",
+      "after": "に位置する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1621249:1:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二覆われている",
+      "after": "に覆われている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1621249:1:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二覆われている",
+      "after": "に覆われている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1663620:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "飲みを用いて略される",
+      "after": "のみを用いて略される",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1703168:0:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "て山形健管内で活動する",
+      "after": "て山形県管内で活動する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1718232:6:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "が伸び無かったため中止となった",
+      "after": "が伸びなかったため中止となった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1768710:4:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ逃れている",
+      "after": "を逃れている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1768710:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ逃れている",
+      "after": "を逃れている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:177001:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "のよ日教育を目的とした",
+      "after": "の予備教育を目的とした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:177001:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野よ日教育を目的とした",
+      "after": "の予備教育を目的とした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1805587:0:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ研究",
+      "after": "を研究",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1805587:0:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ研究",
+      "after": "を研究",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1807770:15:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "歯だー熊たーの主要な一部にはなりえない",
+      "after": "はダークマターの主要な一部にはなりえない",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1858875:4:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野競争手段であった",
+      "after": "の競争手段であった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1858875:4:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野競争手段であった",
+      "after": "の競争手段であった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1858875:5:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "打撲であると主張した",
+      "after": "だ僕であると主張した",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:1980815:1:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ重視するよう指導した",
+      "after": "を重視するよう指導した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1980815:1:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ重視するよう指導した",
+      "after": "を重視するよう指導した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1980815:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "飲めだ縷は逃した",
+      "after": "のメダルは逃した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1980815:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "飲めだるは逃した",
+      "after": "のメダルは逃した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2008678:0:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二指名され",
+      "after": "に指名され",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2008678:0:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二指名され",
+      "after": "に指名され",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:201422:1:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二つ変えた",
+      "after": "に仕えた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:201422:1:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二つ変えた",
+      "after": "に仕えた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:201422:6:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "語ろうとしなかったため",
+      "after": "か太郎としなかったため",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:205977:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二到着するか立ちとなっていた",
+      "after": "に到着する形となっていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:205977:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二到着する形となっていた",
+      "after": "に到着する形となっていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:209604:40:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二紹介されている",
+      "after": "に紹介されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:209604:40:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二紹介されている",
+      "after": "に紹介されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2097690:17:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "モスクなく",
+      "after": "も少なく",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2097690:17:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "モスクなく",
+      "after": "も少なく",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2097690:18:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二しめされている",
+      "after": "に示されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2097690:18:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "煮しめされている",
+      "after": "に示されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2134774:2:0:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "納言と梅壺女御",
+      "after": "な金と梅壺女御",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:2134774:2:0:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "納言と梅壺女御",
+      "after": "な金と梅壺女御",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:2140327:0:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "似寄ッてアコーディオンで演奏される",
+      "after": "によってアコーディオンで演奏される",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2140327:0:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "似寄ッてアコーディオンで演奏される",
+      "after": "によってアコーディオンで演奏される",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:215652:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二なることが多い",
+      "after": "になることが多い",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:215652:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "似なることが多い",
+      "after": "になることが多い",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2217383:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二も通用する曲を探していた",
+      "after": "にも通用する曲を探していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2217383:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二も通用する曲を探していた",
+      "after": "にも通用する曲を探していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2241939:1:6:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二山階宮武彦王",
+      "after": "に山階宮武彦王",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2241939:1:6:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二山階宮武彦王",
+      "after": "に山階宮武彦王",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2241939:1:8:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都筑波藤麿の母",
+      "after": "と筑波藤麿の母",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2241939:1:8:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "都筑波藤麿の母",
+      "after": "と筑波藤麿の母",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2296039:6:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "は欠場となっている",
+      "after": "は桀溺となっている",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:2311878:5:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ目的とした",
+      "after": "を目的とした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2311878:5:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ目的とした",
+      "after": "を目的とした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2365893:3:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "頭れている",
+      "after": "が知られている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2365893:3:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "頭れている",
+      "after": "が知られている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2365893:5:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "上の変換を触媒する",
+      "after": "への変換を触媒する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2397803:7:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "顔枯れていた",
+      "after": "が置かれていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2397803:9:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野拠点と市が形成された",
+      "after": "の拠点と市が形成された",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2397803:9:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野拠点と市が形成された",
+      "after": "の拠点と市が形成された",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二行き来で切る",
+      "after": "に行き来できる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二行き来で切る",
+      "after": "に行き来できる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野割引も実施される",
+      "after": "の割引も実施される",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野割引も実施される",
+      "after": "の割引も実施される",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ノア今に立ち寄れる施設が充実している",
+      "after": "の合間に立ち寄れる施設が充実している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2400025:4:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ノア今に立ち寄れる施設が充実している",
+      "after": "の合間に立ち寄れる施設が充実している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2447617:7:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "最多",
+      "after": "割いた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2447617:7:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二も努力した",
+      "after": "にも努力した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2447617:7:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二も努力した",
+      "after": "にも努力した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:4:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二より化学構造が確かめられた",
+      "after": "により化学構造が確かめられた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二より化学構造が確かめられた",
+      "after": "により化学構造が確かめられた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "画見出されたことによる",
+      "after": "が見出されたことによる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:6:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "画しめされている",
+      "after": "が示されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2477643:16:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ齎す一方で",
+      "after": "をもたらす一方で",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2477643:16:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲもたらす一方で",
+      "after": "をもたらす一方で",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2477643:24:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二異なる環境で其々発展した",
+      "after": "に異なる環境でそれぞれ発展した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2477643:24:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二異なる環境でそれぞれ発展した",
+      "after": "に異なる環境でそれぞれ発展した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2488531:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ展開していた",
+      "after": "を展開していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2488531:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ展開していた",
+      "after": "を展開していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2488531:3:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二依存しない企業も増えてきている",
+      "after": "に依存しない企業も増えてきている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2488531:3:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二依存しない企業も増えてきている",
+      "after": "に依存しない企業も増えてきている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2493112:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "もや式の一角に庵を設け",
+      "after": "も屋敷の一角に庵を設け",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2493112:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "燃やし木の一角にいおりを設け",
+      "after": "も屋敷の一角に庵を設け",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2493112:5:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ建立",
+      "after": "を建立",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2493112:5:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ建立",
+      "after": "を建立",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2496285:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ持つ店舗は消滅した",
+      "after": "を持つ店舗は消滅した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2496285:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ持つ店舗は消滅した",
+      "after": "を持つ店舗は消滅した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:25132:15:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ条件に芸能活動を許された",
+      "after": "を条件に芸能活動を許された",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:25132:15:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ条件に芸能活動を許された",
+      "after": "を条件に芸能活動を許された",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:25132:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "画言うと",
+      "after": "が言うと",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:25132:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "画言うと",
+      "after": "が言うと",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2518612:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二列車が運行されている",
+      "after": "に列車が運行されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2518612:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二列車が運行されている",
+      "after": "に列車が運行されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野番組欄には",
+      "after": "の番組欄には",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野番組欄には",
+      "after": "の番組欄には",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ経て",
+      "after": "を経て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ経て",
+      "after": "を経て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2660633:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "画基本となっている",
+      "after": "が基本となっている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2660633:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "画基本となっている",
+      "after": "が基本となっている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2666464:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "軒本姿勢を伝えた",
+      "after": "の基本姿勢を伝えた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2666464:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "軒本姿勢を伝えた",
+      "after": "の基本姿勢を伝えた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2694999:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ得ている",
+      "after": "を得ている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2694999:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ得ている",
+      "after": "を得ている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:273940:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二配備されている",
+      "after": "に配備されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:273940:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二配備されている",
+      "after": "に配備されている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:274253:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "課の重要な発展に貢献し",
+      "after": "かの重要な発展に貢献し",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:274253:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ果たした",
+      "after": "を果たした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:274253:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ果たした",
+      "after": "を果たした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2786193:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二任じられた",
+      "after": "に任じられた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2786193:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二任じられた",
+      "after": "に任じられた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:293181:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲモチーフにしたオートバイである",
+      "after": "をモチーフにしたオートバイである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:293181:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲモチーフにしたオートバイである",
+      "after": "をモチーフにしたオートバイである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:293181:5:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ高めるスタビライザーを装備",
+      "after": "を高めるスタビライザーを装備",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:293181:5:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ高めるスタビライザーを装備",
+      "after": "を高めるスタビライザーを装備",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2946078:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都市てポーランド",
+      "after": "としてポーランド",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2960221:1:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ身に訪れる観光客が多い",
+      "after": "を見に訪れる観光客が多い",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2960221:1:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ見に訪れる観光客が多い",
+      "after": "を見に訪れる観光客が多い",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2967013:0:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野イスラム教について記述する",
+      "after": "のイスラム教について記述する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2967013:0:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野イスラム教に着いて記述する",
+      "after": "のイスラム教について記述する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2967013:6:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二礼拝用のホールがある",
+      "after": "に礼拝用のホールがある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3050773:7:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ用いると",
+      "after": "を用いると",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3050773:7:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ用いると",
+      "after": "を用いると",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:305617:2:0:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "レタゲームである",
+      "after": "れたゲームである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:305617:2:0:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "レタゲームである",
+      "after": "れたゲームである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:308397:3:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲさらに深めた",
+      "after": "をさらに深めた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:308397:3:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲさらに深めた",
+      "after": "をさらに深めた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3215364:1:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "等が並ぶ",
+      "after": "などが並ぶ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3215364:1:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "等が並ぶ",
+      "after": "などが並ぶ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:323111:1:7:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ欠席していた",
+      "after": "を欠席していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:323111:1:7:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ欠席していた",
+      "after": "を欠席していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3237408:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都見られる",
+      "after": "と見られる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3253236:0:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二ある発電所",
+      "after": "にある発電所",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3253236:0:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二ある発電所",
+      "after": "にある発電所",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3274523:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "乗れいがある",
+      "after": "の例がある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3274523:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "乗れいがある",
+      "after": "の例がある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3274523:9:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野関係",
+      "after": "の関係",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3274523:9:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野関係",
+      "after": "の関係",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3300603:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "はあか",
+      "after": "は赤",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3300603:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "はあか",
+      "after": "は赤",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3330314:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都市ての入団を希望",
+      "after": "としての入団を希望",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3330314:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "都市ての入団を希望",
+      "after": "としての入団を希望",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3330314:5:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ果たした",
+      "after": "を果たした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3330314:5:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ果たした",
+      "after": "を果たした",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3376772:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二所縁",
+      "after": "に初演",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3376772:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二所縁",
+      "after": "に初演",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3380647:4:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "他車両は存在しない",
+      "after": "た車両は存在しない",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3380647:4:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "他車両は存在しない",
+      "after": "た車両は存在しない",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3413600:14:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野各駅停車は必要に応じてシティ",
+      "after": "の各駅停車は必要に応じてシティ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3426682:0:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "退くに百観音",
+      "after": "の国百観音",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3454761:5:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "拝火の通りとなる",
+      "after": "は以下の通りとなる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3454761:5:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "拝火の通りとなる",
+      "after": "は以下の通りとなる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3469209:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "のユース部門でバレーボール競技を始めた",
+      "after": "のユース部門でバレーボール協議を始めた",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:3494489:7:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二注目した西洋人だった",
+      "after": "に注目した西洋人だった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3538140:5:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二大使館を構えている",
+      "after": "に大使館を構えている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3538140:5:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二大使館を構えている",
+      "after": "に大使館を構えている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3538140:5:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ構えている",
+      "after": "を構えている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3538140:5:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ構えている",
+      "after": "を構えている",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3551370:2:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野非常勤講師を経て",
+      "after": "の非常勤講師を経て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3551370:2:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野非常勤講師を経て",
+      "after": "の非常勤講師を経て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3579359:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ果たす",
+      "after": "を果たす",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3579359:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ果たす",
+      "after": "を果たす",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3579359:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二推薦入学する",
+      "after": "に推薦入学する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3579359:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二推薦入学する",
+      "after": "に推薦入学する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3589094:4:4:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "敵である",
+      "after": "的である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3589094:4:4:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "敵である",
+      "after": "的である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3589094:4:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野雇い入れに積極的である",
+      "after": "の雇い入れに積極的である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3589094:4:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野雇い入れに積極的である",
+      "after": "の雇い入れに積極的である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3633301:6:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ中国では",
+      "after": "を中国では",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3633301:6:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ中国では",
+      "after": "を中国では",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3656675:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ始め",
+      "after": "を始め",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3656675:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ始め",
+      "after": "を始め",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:17:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "レていればアトミックである",
+      "after": "れていればアトミックである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:17:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "レていればアトミックである",
+      "after": "れていればアトミックである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:17:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都ストアの操作は",
+      "after": "とストアの操作は",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:17:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "都ストアの操作は",
+      "after": "とストアの操作は",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:23:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "似寄ッて要求されるエンディアン",
+      "after": "によって要求されるエンディアン",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3677132:23:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "似寄ッて要求されるエンディアン",
+      "after": "によって要求されるエンディアン",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3706459:4:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ歴任した",
+      "after": "を歴任した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3706459:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ歴任した",
+      "after": "を歴任した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:382947:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都ラジオ番組の双方に出演する",
+      "after": "とラジオ番組の双方に出演する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:382947:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "都ラジオ番組の双方に出演する",
+      "after": "とラジオ番組の双方に出演する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3835763:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ始める",
+      "after": "を始める",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3835763:1:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ始める",
+      "after": "を始める",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3835763:6:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野日本語翻訳権独占作品である",
+      "after": "の日本語翻訳権独占作品である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3835763:6:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野日本語翻訳権独占作品である",
+      "after": "の日本語翻訳権独占作品である",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3905911:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二上流町と接する",
+      "after": "に上流町と接する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3905911:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二上流町と接する",
+      "after": "に上流町と接する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908618:11:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二適している",
+      "after": "に適している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908618:11:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二適している",
+      "after": "に適している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908618:14:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二する必要がある",
+      "after": "にする必要がある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908618:14:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二する必要がある",
+      "after": "にする必要がある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3943164:2:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "内男だった",
+      "after": "ない男だった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3943164:2:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "内男だった",
+      "after": "ない男だった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3953740:1:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二住んでいたゲイリー",
+      "after": "に住んでいたゲイリー",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3953740:1:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二住んでいたゲイリー",
+      "after": "に住んでいたゲイリー",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3953740:2:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "のほん役も行った",
+      "after": "の翻訳も行った",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3953740:2:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "のほん役も行った",
+      "after": "の翻訳も行った",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3978862:4:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "後がいは",
+      "after": "の違いは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3978862:4:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "後がいは",
+      "after": "の違いは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3982883:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "月取っていた",
+      "after": "が集っていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3982883:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "月取っていた",
+      "after": "が集っていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二報告する",
+      "after": "に報告する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二報告する",
+      "after": "に報告する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "鋸ト書になり一人で会いに行く",
+      "after": "のことが気になり一人で会いに行く",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "鋸ト書になり一人で会いに行く",
+      "after": "のことが気になり一人で会いに行く",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:6:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ役ことにする",
+      "after": "を焼くことにする",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4011492:1:6:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ役ことにする",
+      "after": "を焼くことにする",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:2:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二尽力した",
+      "after": "に尽力した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:2:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二尽力した",
+      "after": "に尽力した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:5:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野ショ属する憲法研究会を含め",
+      "after": "の所属する憲法研究会を含め",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:5:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野ショ属する憲法研究会を含め",
+      "after": "の所属する憲法研究会を含め",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:7:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "鋸もんでもあった",
+      "after": "の顧問でもあった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:410524:7:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "鋸もんでもあった",
+      "after": "の顧問でもあった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:22:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二近所迷惑になっており",
+      "after": "に近所迷惑になっており",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:22:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二近所迷惑になっており",
+      "after": "に近所迷惑になっており",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:8:3:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "他作品タイトルからは",
+      "after": "た作品タイトルからは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:8:3:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "他作品タイトルからは",
+      "after": "た作品タイトルからは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:8:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二抗えるかという含意がうかがえる",
+      "after": "に抗えるかという含意がうかがえる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4186996:8:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二抗えるかという含意がうかがえる",
+      "after": "に抗えるかという含意がうかがえる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4279635:4:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二発展させた",
+      "after": "に発展させた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4279635:4:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二発展させた",
+      "after": "に発展させた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4320032:5:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "がプロイ千軍を介入させることになった",
+      "after": "がプロイセン軍を介入させることになった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4330468:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "と言う名称は",
+      "after": "という名称は",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:45695:22:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ示す",
+      "after": "を示す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:45695:22:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ示す",
+      "after": "を示す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4595805:3:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二遅れネットで放送していた",
+      "after": "に遅れネットで放送していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4595805:3:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二遅れネットで放送していた",
+      "after": "に遅れネットで放送していた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4680286:1:9:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ破って優勝した",
+      "after": "を破って優勝した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4680286:1:9:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ破って優勝した",
+      "after": "を破って優勝した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4683031:0:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ継承した",
+      "after": "を継承した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4683031:0:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ継承した",
+      "after": "を継承した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:487317:0:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野山本真央樹",
+      "after": "の山本真央樹",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:487317:0:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野山本真央樹",
+      "after": "の山本真央樹",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4933071:2:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "箱形で",
+      "after": "は小型で",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4933071:2:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "箱形で",
+      "after": "は小型で",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:498177:1:2:cont:content",
+      "with_context": true,
+      "path": "full",
+      "before": "ル議論について説明する",
+      "after": "る議論について説明する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:498177:1:2:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "ル議論について説明する",
+      "after": "る議論について説明する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4996848:4:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ楽しめる",
+      "after": "を楽しめる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:4996848:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ楽しめる",
+      "after": "を楽しめる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5032805:1:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二採用",
+      "after": "に採用",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5032805:1:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二採用",
+      "after": "に採用",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5046057:10:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ拒否した",
+      "after": "を拒否した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5046057:1:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "乗せんと",
+      "after": "のセント",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5046057:1:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "乗せんと",
+      "after": "のセント",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5046057:1:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲしながらボクシングに取り組んでいた",
+      "after": "をしながらボクシングに取り組んでいた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5046057:1:5:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲしながらボクシングに取り組んで居た",
+      "after": "をしながらボクシングに取り組んでいた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5049666:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ示している",
+      "after": "を示している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5049666:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ示している",
+      "after": "を示している",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5162847:1:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ受けた",
+      "after": "を受けた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5162847:1:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ受けた",
+      "after": "を受けた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5162847:23:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二大使",
+      "after": "に対し",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5162847:23:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二大使",
+      "after": "に対し",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5224248:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "乗も段ローズ",
+      "after": "のモダンローズ",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:5279671:4:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ育成し",
+      "after": "を育成し",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:546868:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二合流する",
+      "after": "に合流する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:546868:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二合流する",
+      "after": "に合流する",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:546868:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "退きん某では",
+      "after": "の近傍では",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:581536:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ受けた",
+      "after": "を受けた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:581536:1:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ受けた",
+      "after": "を受けた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:581536:2:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二交通事故で死去",
+      "after": "に交通事故で死去",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:581536:2:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二交通事故で死去",
+      "after": "に交通事故で死去",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:58519:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二使われる",
+      "after": "に使われる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:58519:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二使われる",
+      "after": "に使われる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:6279:46:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二胡のデモは",
+      "after": "にこのデモは",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:640007:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "出会ったが廃嫡され",
+      "after": "であったが廃嫡され",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:657121:9:3:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲだす",
+      "after": "を出す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:657121:9:3:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲだす",
+      "after": "を出す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:661439:3:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野てによる",
+      "after": "の手による",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:661439:3:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野てによる",
+      "after": "の手による",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:708957:8:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ三唱",
+      "after": "を参照",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:708957:8:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ三唱",
+      "after": "を参照",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:723796:0:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ表す",
+      "after": "を表す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:723796:0:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ表す",
+      "after": "を表す",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:735468:0:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二存在した鉄道車両メーカーである",
+      "after": "に存在した鉄道車両メーカーである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:735468:0:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二存在した鉄道車両メーカーである",
+      "after": "に存在した鉄道車両メーカーである",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:735468:21:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二入社した",
+      "after": "に入社した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:735468:21:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二入社した",
+      "after": "に入社した",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:735468:9:0:cont:content",
+      "with_context": true,
+      "path": "space",
+      "before": "な状況の元",
+      "after": "な状況の下",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:759047:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "乗ら違法",
+      "after": "の来訪",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:759047:1:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "乗ら違法",
+      "after": "の来訪",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:759047:2:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二ノミネートされる",
+      "after": "にノミネートされる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:759047:2:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二ノミネートされる",
+      "after": "にノミネートされる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:7645:7:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲ見て",
+      "after": "を見て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:7645:7:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "ヲ見て",
+      "after": "を見て",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:781080:0:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二つ見たてる",
+      "after": "に積み立てる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:781080:0:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二つ見たてる",
+      "after": "に積み立てる",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:786836:1:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野バラードシングルでもある",
+      "after": "のバラードシングルでもある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:786836:1:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野バラードシングルでもある",
+      "after": "のバラードシングルでもある",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:786836:3:5:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "ヲキャンセルした程であった",
+      "after": "をキャンセルしたほどであった",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:799241:1:6:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "をもって引退",
+      "after": "を持って引退",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:799241:1:6:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "をもって引退",
+      "after": "を持って引退",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:814708:6:2:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二改られた",
+      "after": "に改められた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:814708:6:2:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二改られた",
+      "after": "に改められた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:827635:1:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "都市て運行されていた",
+      "after": "として運行されていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:827635:1:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "都市て運行されていた",
+      "after": "として運行されていた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:835209:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野贅沢は敵",
+      "after": "の贅沢は敵",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:835209:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野贅沢は敵",
+      "after": "の贅沢は敵",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:847167:35:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二たいしてもすぐさま各国から注文",
+      "after": "に対してもすぐさま各国から注文",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:847167:35:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二対してもすぐさま各国から注文",
+      "after": "に対してもすぐさま各国から注文",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:847167:9:1:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二満額は少ないものの",
+      "after": "に満額は少ないものの",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:847167:9:1:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "二満額は少ないものの",
+      "after": "に満額は少ないものの",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:848311:0:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "二ある効率中学校",
+      "after": "にある公立中学校",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:9085:2:0:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野単位として定められた",
+      "after": "の単位として定められた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:9085:2:0:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野単位として定められた",
+      "after": "の単位として定められた",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:943325:1:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "煮進み",
+      "after": "に進み",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:948509:0:4:cont:particle",
+      "with_context": true,
+      "path": "full",
+      "before": "野原作",
+      "after": "の原作",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:948509:0:4:cont:particle",
+      "with_context": true,
+      "path": "space",
+      "before": "野原作",
+      "after": "の原作",
+      "now_correct": true
+    }
+  ]
+}

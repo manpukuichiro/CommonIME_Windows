@@ -1,0 +1,7 @@
+Romaji correction (5 uncached queries): max 2.4057 ms
+Corrected prefix suggestions (3 uncached queries, excluding ordinary conversion): max 8.3868 ms
+Mixed ranking: 162 valid inputs, 5 expected winners, and 2 top-ranked typo repairs checked
+Input suggestions (3 queries, excluding ordinary conversion): max 1.7176 ms
+Correction lookup (5 queries): total 5.3288 ms, max 2.5367 ms
+Long conversion benchmark (3 warm runs): 64 ms
+All RomajiComposer tests passed.

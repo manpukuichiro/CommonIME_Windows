@@ -1,0 +1,12 @@
+出典：日本語版ウィキペディア（Wikipedia日本語版）の記事本文。
+各文の記事名・ページID・版ID・版のURLは articles.jsonl.gz と cases.jsonl の source に記録しています。
+
+ライセンス：Creative Commons Attribution-ShareAlike 4.0（CC BY-SA 4.0）
+https://creativecommons.org/licenses/by-sa/4.0/
+著作者：各版の履歴に記載されたウィキペディアの執筆者
+
+MediaWiki API で無作為に選んだ標準名前空間の記事を一度だけ取得し、プレーンテキスト化、
+脚注・出典・関連項目以降の除外、NFC正規化、文分割を行って固定しました。cases.jsonl は
+UniDic で読みを付与した評価用の加工物です。読みは人手で確認していません。
+評価専用です。IME本体には同梱しません。excluded_page_ids.txt に記載したページは、
+今後 Wikipedia 由来の学習データを作る際に必ず除外してください。

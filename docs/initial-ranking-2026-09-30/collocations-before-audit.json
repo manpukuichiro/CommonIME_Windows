@@ -1,0 +1,70 @@
+{
+  "format": 2,
+  "generated_utc": "2026-09-30T05:43:28.863280+00:00",
+  "definition": "reference surface appears in runtime-ordered Convert candidates for each ordinary candidate limit; appended single-kanji candidates are unchanged",
+  "candidate_selection": "installed neural reranker when supplied, otherwise installed linear reranker; runtime diversity and fallback handling are applied independently per limit",
+  "sample_salt": "reachability-audit-v1",
+  "sentences_scanned": 248830,
+  "phrases_seen": 250973,
+  "samples": 2000,
+  "short_reading_beam_width": 32,
+  "candidate_limits": {
+    "24": {
+      "ordinary_candidate_limit": 24,
+      "reached": 1937,
+      "missed": 63,
+      "reachability": 0.9685,
+      "incremental_reached": 0,
+      "top1_all": 0.7915,
+      "average_space_presses_when_reached": 1.6375838926174497,
+      "within_two_spaces_all": 0.904,
+      "within_three_spaces_all": 0.9285,
+      "expected_space_presses_with_miss_penalty": 2.3735,
+      "average_returned_candidate_count": 30.083,
+      "by_reading_length": {
+        "03-05": {
+          "samples": 348,
+          "reached": 337,
+          "top1": 267,
+          "reachability": 0.9683908045977011,
+          "top1_all": 0.7672413793103449
+        },
+        "06-08": {
+          "samples": 758,
+          "reached": 733,
+          "top1": 590,
+          "reachability": 0.9670184696569921,
+          "top1_all": 0.7783641160949868
+        },
+        "09-12": {
+          "samples": 678,
+          "reached": 658,
+          "top1": 554,
+          "reachability": 0.9705014749262537,
+          "top1_all": 0.8171091445427728
+        },
+        "13-18": {
+          "samples": 214,
+          "reached": 207,
+          "top1": 170,
+          "reachability": 0.9672897196261683,
+          "top1_all": 0.794392523364486
+        },
+        "19-24": {
+          "samples": 2,
+          "reached": 2,
+          "top1": 2,
+          "reachability": 1.0,
+          "top1_all": 1.0
+        }
+      }
+    }
+  },
+  "default_limit_reachability": 0.9685,
+  "elapsed_seconds": 20.116712000000916,
+  "average_parallel_query_ms": 10.058356000000458,
+  "dictionary_sha256": "BCF6AFFC5FCA12760683FA56C8E6263137BA6C061E950354ADA9DA3693F11D4A",
+  "language_model_sha256": "D849C19A4B675C20674B7CED6F491C8C4B13472D271B4AC870577555B074C9E5",
+  "reranker_sha256": "2BFEC09163A82D95B205B9D6A4B99736A8991FCE9AB8ADE745661DB1BBF61296",
+  "neural_reranker_sha256": "9C90D2CC35D45BEA1E6D58A2A2C30856B7E7B3E36930A70B00C3600EFED49676"
+}

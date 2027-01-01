@@ -1,0 +1,66 @@
+{
+  "source": "wikipedia",
+  "input": "build\\wikipedia-corpus",
+  "input_sha256": {
+    "jawiki-20261001-pages-articles1.xml-p1p114794.jsonl.gz": "6159ee5606ea4962cd6083fb53f0f4971170a674c7fd2a69cb896dcf4f0ddef2",
+    "jawiki-20261001-pages-articles2.xml-p114795p390428.jsonl.gz": "fdc43a93620216965a9e5d29924c8759b431c581b90bc19e6d16cdda96ce6be1",
+    "jawiki-20261001-pages-articles3.xml-p390429p902407.jsonl.gz": "d2a47af7a90e84cdacbb0127429bb6420f82f6e8a36b795dc3e45741c431175b",
+    "jawiki-20261001-pages-articles4.xml-p902408p1721646.jsonl.gz": "cb43e4d7ba6c7980e336ecd3a0ccbefde83b7bd17f6214fa96450de6c39e3f68",
+    "jawiki-20261001-pages-articles5.xml-p1721647p2807947.jsonl.gz": "dd91220c3df4d4a4b15918b63674a2f70f8e93d088f7518ae3bc2ab38b5a65e7",
+    "jawiki-20261001-pages-articles6.xml-p2807948p4307947.jsonl.gz": "890b893cb084a4ea63b703cffcfa3d34100f2746dff4f89aa0618c0ab5bc2590",
+    "jawiki-20261001-pages-articles6.xml-p4307948p5301321.jsonl.gz": "f774c6f3ff6e0652878ea04b70000e624e51c7b0125bba85e246fb8ecb4f49e7"
+  },
+  "unidic": "<USERPROFILE>\\Downloads\\unidic-cwj-202512_full",
+  "workers": 12,
+  "shards": 32,
+  "started_utc": "2026-10-23T08:45:57.193538+00:00",
+  "finished_utc": "2026-10-23T09:00:04.631905+00:00",
+  "script_sha256": "c38021d9d3f01121d3b041458ca3da72b5a2f0397755ae1042816f22b43cddd5",
+  "token_rules": "NFKC sentence split at whitespace/U+E000; NFKC UniDic surface; boundary at punctuation/symbol/separator/other categories, ASCII letters or digits, >24 chars",
+  "map_totals": {
+    "sentences": 25000255,
+    "chunks": 116099006,
+    "duplicate_sentences": 840154,
+    "tokens": 674474598,
+    "seconds": 8577
+  },
+  "orders": {
+    "2": {
+      "distinct": 18660113,
+      "total": 558375592,
+      "counts_of_counts": {
+        "n1": 9906791,
+        "n2": 2642533,
+        "n3": 1278109,
+        "n4": 778217,
+        "n5_or_more": 4054463
+      }
+    },
+    "3": {
+      "distinct": 89147579,
+      "total": 471518356,
+      "counts_of_counts": {
+        "n1": 61896274,
+        "n2": 11271136,
+        "n3": 4577469,
+        "n4": 2505017,
+        "n5_or_more": 8897683
+      }
+    },
+    "1": {
+      "distinct": 1042473,
+      "total": 674474598,
+      "counts_of_counts": {
+        "n1": 440391,
+        "n2": 123806,
+        "n3": 62557,
+        "n4": 40260,
+        "n5_or_more": 375459
+      }
+    }
+  },
+  "continuation": {
+    "unigram_distinct": 678765,
+    "bigram_distinct": 15096711
+  }
+}

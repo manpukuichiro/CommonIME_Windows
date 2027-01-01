@@ -1,0 +1,516 @@
+{
+  "before": "build/benchmark/dev-before",
+  "after": "build/benchmark/dev-after",
+  "groups": {
+    "wikipedia": {
+      "full_gained": 7,
+      "full_lost": 0,
+      "space_gained": 27,
+      "space_lost": 1,
+      "convert_rank_improved": 0,
+      "convert_rank_worsened": 0,
+      "convert_top1_gained": 0,
+      "convert_top1_lost": 0
+    },
+    "wikipedia/context": {
+      "full_gained": 5,
+      "full_lost": 0,
+      "space_gained": 20,
+      "space_lost": 1,
+      "convert_rank_improved": 0,
+      "convert_rank_worsened": 0,
+      "convert_top1_gained": 0,
+      "convert_top1_lost": 0
+    }
+  },
+  "changes": [
+    {
+      "id": "wikipedia:1115329:1:0",
+      "with_context": false,
+      "path": "full",
+      "before": "。",
+      "after": "実際にこのような名前のクラブ（集団）が存在するわけではない。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1115329:1:0",
+      "with_context": false,
+      "path": "space",
+      "before": "じっさいにこのようななまえのくらぶ（しゅうだん）が存在するわけではない。",
+      "after": "実際にこのような名前のクラブ（集団）が存在するわけではない。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1129471:2:2",
+      "with_context": false,
+      "path": "space",
+      "before": "このつかいかたは、大きな交流の制御に重要である。",
+      "after": "この使い方は、大きな交流の制御に重要である。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1129471:2:2",
+      "with_context": true,
+      "path": "space",
+      "before": "このつかいかたは、大きな交流の制御に重要である。",
+      "after": "この使い方は、大きな交流の制御に重要である。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1188893:2:1",
+      "with_context": false,
+      "path": "space",
+      "before": "かいじょうは、大分県別府市のビーコンプラザ。",
+      "after": "会場は、大分県別府市のビーコンプラザ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1188893:2:1",
+      "with_context": true,
+      "path": "space",
+      "before": "かいじょうは、大分県別府市のビーコンプラザ。",
+      "after": "会場は、大分県別府市のビーコンプラザ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2",
+      "with_context": false,
+      "path": "full",
+      "before": "。",
+      "after": "レコード・レーベルは赤レーベルを採用。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2",
+      "with_context": false,
+      "path": "space",
+      "before": "れこーど・れーべるはあかれーべるをさいよう。",
+      "after": "レコード・レーベルは赤レーベルを採用。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2",
+      "with_context": true,
+      "path": "full",
+      "before": "。",
+      "after": "レコード・レーベルは赤レーベルを採用。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:140854:16:2",
+      "with_context": true,
+      "path": "space",
+      "before": "れこーど・れーべるはあかれーべるをさいよう。",
+      "after": "レコード・レーベルは赤レーベルを採用。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1495637:6:0",
+      "with_context": false,
+      "path": "space",
+      "before": "ふらめんこをはじめたりゆうとしては、近所に教室があった為。",
+      "after": "フラメンコを始めた理由としては、近所に教室があった為。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1980815:1:1",
+      "with_context": false,
+      "path": "space",
+      "before": "ちいさいころはとてもちいさく、非常に活発な少女だった。",
+      "after": "小さい頃はとても小さく、非常に活発な少女だった。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:1980815:1:1",
+      "with_context": true,
+      "path": "space",
+      "before": "ちいさいころはとてもちいさく、非常に活発な少女だった。",
+      "after": "小さい頃はとても小さく、非常に活発な少女だった。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2008678:4:2",
+      "with_context": false,
+      "path": "space",
+      "before": "すると、めそじすときょうかい、日本聖公会の信者や長老役員などが集まってきた。",
+      "after": "すると、メソジスト教会、日本聖公会の信者や長老役員などが集まってきた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2008678:4:2",
+      "with_context": true,
+      "path": "space",
+      "before": "すると、めそじすときょうかい、日本聖公会の信者や長老役員などが集まってきた。",
+      "after": "すると、メソジスト教会、日本聖公会の信者や長老役員などが集まってきた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2140327:0:2",
+      "with_context": false,
+      "path": "space",
+      "before": "こうしんきょくとにており、ヨーロッパの音楽の影響を受けている。",
+      "after": "行進曲と似ており、ヨーロッパの音楽の影響を受けている。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2140327:0:2",
+      "with_context": true,
+      "path": "space",
+      "before": "こうしんきょくとにており、ヨーロッパの音楽の影響を受けている。",
+      "after": "行進曲と似ており、ヨーロッパの音楽の影響を受けている。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:4:1",
+      "with_context": false,
+      "path": "space",
+      "before": "そのご、化学合成により化学構造が確かめられた。",
+      "after": "その後、化学合成により化学構造が確かめられた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2471650:4:1",
+      "with_context": true,
+      "path": "space",
+      "before": "そのご、化学合成により化学構造が確かめられた。",
+      "after": "その後、化学合成により化学構造が確かめられた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2",
+      "with_context": false,
+      "path": "full",
+      "before": "また、。",
+      "after": "また、当時の新聞の番組欄には「恐竜人間」と表記されていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2",
+      "with_context": false,
+      "path": "space",
+      "before": "また、とうじのしんぶんのばんぐみらんには「きょうりゅうにんげん」と表記されていた。",
+      "after": "また、当時の新聞の番組欄には「恐竜人間」と表記されていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2",
+      "with_context": true,
+      "path": "full",
+      "before": "また、。",
+      "after": "また、当時の新聞の番組欄には「恐竜人間」と表記されていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2586542:5:2",
+      "with_context": true,
+      "path": "space",
+      "before": "また、とうじのしんぶんのばんぐみらんには「きょうりゅうにんげん」と表記されていた。",
+      "after": "また、当時の新聞の番組欄には「恐竜人間」と表記されていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:1",
+      "with_context": false,
+      "path": "full",
+      "before": "。",
+      "after": "一橋大学博士（経済学）。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:1",
+      "with_context": false,
+      "path": "space",
+      "before": "ひとつばしだいがくはかせ（経済学）。",
+      "after": "一橋大学博士（経済学）。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:1",
+      "with_context": true,
+      "path": "full",
+      "before": "。",
+      "after": "一橋大学博士（経済学）。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2630556:1:1",
+      "with_context": true,
+      "path": "space",
+      "before": "ひとつばしだいがくはかせ（経済学）。",
+      "after": "一橋大学博士（経済学）。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:2920402:9:0",
+      "with_context": false,
+      "path": "space",
+      "before": "しゅみはえいがかんしょう、とくぎはたっきゅう、水泳。",
+      "after": "趣味は映画鑑賞、特技は卓球、水泳。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:308397:3:2",
+      "with_context": false,
+      "path": "space",
+      "before": "つぎつぎとりょうどをかくだいするせるびあと、オーストリアは対立をさらに深めた。",
+      "after": "次々と領土を拡大するセルビアと、オーストリアは対立をさらに深めた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:308397:3:2",
+      "with_context": true,
+      "path": "space",
+      "before": "つぎつぎとりょうどをかくだいするせるびあと、オーストリアは対立をさらに深めた。",
+      "after": "次々と領土を拡大するセルビアと、オーストリアは対立をさらに深めた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3551370:2:2",
+      "with_context": false,
+      "path": "space",
+      "before": "そのあとは、とうきょうげいじゅつだいがくのひじょうきんこうしをへて、ハノーファー音楽演劇大学で学んでいる。",
+      "after": "その後は、東京芸術大学の非常勤講師を経て、ハノーファー音楽演劇大学で学んでいる。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3551370:2:2",
+      "with_context": true,
+      "path": "space",
+      "before": "そのあとは、とうきょうげいじゅつだいがくのひじょうきんこうしをへて、ハノーファー音楽演劇大学で学んでいる。",
+      "after": "その後は、東京芸術大学の非常勤講師を経て、ハノーファー音楽演劇大学で学んでいる。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3579359:2:0",
+      "with_context": false,
+      "path": "space",
+      "before": "おーでぃしょんですかうとされ、映像デビューを果たす。",
+      "after": "オーディションでスカウトされ、映像デビューを果たす。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3656675:1:0",
+      "with_context": false,
+      "path": "space",
+      "before": "ようちえんからさっかーをはじめ、小学校からクラブチームに所属。",
+      "after": "幼稚園からサッカーを始め、小学校からクラブチームに所属。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3706459:4:1",
+      "with_context": false,
+      "path": "space",
+      "before": "たんきだいがくぶにおいては、食物栄養学科にて教授などを歴任した。",
+      "after": "短期大学部においては、食物栄養学科にて教授などを歴任した。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3706459:4:1",
+      "with_context": true,
+      "path": "space",
+      "before": "たんきだいがくぶにおいては、食物栄養学科にて教授などを歴任した。",
+      "after": "短期大学部においては、食物栄養学科にて教授などを歴任した。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:382947:3:1",
+      "with_context": false,
+      "path": "space",
+      "before": "どうきょくのあなうんさーになり、テレビ番組とラジオ番組の双方に出演する。",
+      "after": "同局のアナウンサーになり、テレビ番組とラジオ番組の双方に出演する。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:382947:3:1",
+      "with_context": true,
+      "path": "space",
+      "before": "どうきょくのあなうんさーになり、テレビ番組とラジオ番組の双方に出演する。",
+      "after": "同局のアナウンサーになり、テレビ番組とラジオ番組の双方に出演する。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3847006:0:1",
+      "with_context": false,
+      "path": "space",
+      "before": "しどうしゃ、ランニングアドバイザー。",
+      "after": "指導者、ランニングアドバイザー。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3847006:0:1",
+      "with_context": true,
+      "path": "space",
+      "before": "しどうしゃ、ランニングアドバイザー。",
+      "after": "指導者、ランニングアドバイザー。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908001:3:0",
+      "with_context": false,
+      "path": "full",
+      "before": "その後、。",
+      "after": "その後、ブラジリアン柔術のグレイシー・バッハ・ネットワークの一員となる。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3908001:3:0",
+      "with_context": false,
+      "path": "space",
+      "before": "そのご、ぶらじりあんじゅうじゅつのぐれいしー・ばっは・ねっとわーくのいちいんとなる。",
+      "after": "その後、ブラジリアン柔術のグレイシー・バッハ・ネットワークの一員となる。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3982883:2:1",
+      "with_context": false,
+      "path": "space",
+      "before": "いっぽう、このばーには、しんのぶらじるのぽぴゅらーおんがくをもとめるじゃーなりすと、知識人および芸術家が集っていた。",
+      "after": "一方、このバーには、真のブラジルのポピュラー音楽を求めるジャーナリスト、知識人および芸術家が集っていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:3982883:2:1",
+      "with_context": true,
+      "path": "space",
+      "before": "いっぽう、このばーには、しんのぶらじるのぽぴゅらーおんがくをもとめるじゃーなりすと、知識人および芸術家が集っていた。",
+      "after": "一方、このバーには、真のブラジルのポピュラー音楽を求めるジャーナリスト、知識人および芸術家が集っていた。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:442054:5:4",
+      "with_context": false,
+      "path": "space",
+      "before": "なかには、復元されたものもある。",
+      "after": "中には、復元されたものもある。",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:442054:5:4",
+      "with_context": true,
+      "path": "space",
+      "before": "なかには、復元されたものもある。",
+      "after": "中には、復元されたものもある。",
+      "now_correct": false
+    },
+    {
+      "id": "wikipedia:487317:0:3",
+      "with_context": false,
+      "path": "full",
+      "before": "、ドラマー、作曲家の山本真央樹。",
+      "after": "息子はスタジオ・ミュージシャン、ドラマー、作曲家の山本真央樹。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:487317:0:3",
+      "with_context": false,
+      "path": "space",
+      "before": "むすこはすたじお・みゅーじしゃん、どらまー、作曲家の山本真央樹。",
+      "after": "息子はスタジオ・ミュージシャン、ドラマー、作曲家の山本真央樹。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:487317:0:3",
+      "with_context": true,
+      "path": "full",
+      "before": "、ドラマー、作曲家の山本真央樹。",
+      "after": "息子はスタジオ・ミュージシャン、ドラマー、作曲家の山本真央樹。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:487317:0:3",
+      "with_context": true,
+      "path": "space",
+      "before": "むすこはすたじお・みゅーじしゃん、どらまー、作曲家の山本真央樹。",
+      "after": "息子はスタジオ・ミュージシャン、ドラマー、作曲家の山本真央樹。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:657121:9:3",
+      "with_context": false,
+      "path": "space",
+      "before": "これにより、でりばりーでしゅっぱつきょかをあたえているあいだにたわーでちゃくりくきょかをだす、というようなプレイも可能になった。",
+      "after": "これにより、デリバリーで出発許可を与えている間にタワーで着陸許可を出す、というようなプレイも可能になった。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:657121:9:3",
+      "with_context": true,
+      "path": "space",
+      "before": "これにより、でりばりーでしゅっぱつきょかをあたえているあいだにたわーでちゃくりくきょかをだす、というようなプレイも可能になった。",
+      "after": "これにより、デリバリーで出発許可を与えている間にタワーで着陸許可を出す、というようなプレイも可能になった。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:687582:4:1",
+      "with_context": false,
+      "path": "space",
+      "before": "しょっぴんぐ、料理。",
+      "after": "ショッピング、料理。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:687582:4:1",
+      "with_context": true,
+      "path": "space",
+      "before": "しょっぴんぐ、料理。",
+      "after": "ショッピング、料理。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:820644:8:0",
+      "with_context": false,
+      "path": "space",
+      "before": "きかく・へんしゅう・ろくおん・さつえいなどすべてひとりでこなしている。",
+      "after": "企画・編集・録音・撮影など全て一人でこなしている。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:0:2",
+      "with_context": false,
+      "path": "full",
+      "before": "。",
+      "after": "レバノン・ベイルート生まれ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:0:2",
+      "with_context": false,
+      "path": "space",
+      "before": "ればのん・べいるーとうまれ。",
+      "after": "レバノン・ベイルート生まれ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:0:2",
+      "with_context": true,
+      "path": "full",
+      "before": "。",
+      "after": "レバノン・ベイルート生まれ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:0:2",
+      "with_context": true,
+      "path": "space",
+      "before": "ればのん・べいるーとうまれ。",
+      "after": "レバノン・ベイルート生まれ。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:1:4",
+      "with_context": false,
+      "path": "space",
+      "before": "ぽっぷすとだんすみゅーじっくのじゃんるでかつやくし、イタリアでは定着した人気がある。",
+      "after": "ポップスとダンスミュージックのジャンルで活躍し、イタリアでは定着した人気がある。",
+      "now_correct": true
+    },
+    {
+      "id": "wikipedia:882094:1:4",
+      "with_context": true,
+      "path": "space",
+      "before": "ぽっぷすとだんすみゅーじっくのじゃんるでかつやくし、イタリアでは定着した人気がある。",
+      "after": "ポップスとダンスミュージックのジャンルで活躍し、イタリアでは定着した人気がある。",
+      "now_correct": true
+    }
+  ]
+}

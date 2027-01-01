@@ -1,0 +1,9 @@
+#include "Resource.h"
+
+IDI_COMMONIME_PROFILE ICON "CommonImeProfile.ico"
+
+IDR_UNIDIC_DICTIONARY RCDATA "..\\..\\assets\\commonime-unidic.bin"
+IDR_LANGUAGE_MODEL RCDATA "..\\..\\assets\\commonime-language-model.bin"
+IDR_RERANKER_MODEL RCDATA "..\\..\\assets\\commonime-reranker.bin"
+IDR_NEURAL_RERANKER_MODEL RCDATA "..\\..\\assets\\commonime-neural-reranker.bin"
+IDR_TRANSFORMER_RERANKER_MODEL RCDATA "..\\..\\assets\\commonime-transformer-reranker.bin"

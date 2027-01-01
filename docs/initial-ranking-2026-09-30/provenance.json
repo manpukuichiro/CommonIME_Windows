@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-30",
+  "note": "Working-tree snapshot, including pre-existing uncommitted changes; HEAD alone does not reproduce this snapshot. No user learning loaded.",
+  "sha256": {
+    "assets/commonime-unidic.bin": "bcf6affc5fca12760683fa56c8e6263137ba6c061e950354ada9da3693f11d4a",
+    "assets/commonime-language-model.bin": "d849c19a4b675c20674b7ced6f491c8c4b13472d271b4ac870577555b074c9e5",
+    "assets/commonime-reranker.bin": "2bfec09163a82d95b205b9d6a4b99736a8991fce9ab8ade745661db1bbf61296",
+    "assets/commonime-neural-reranker.bin": "9c90d2cc35d45bea1e6d58a2a2c30856b7e7b3e36930a70b00c3600efed49676",
+    "src/ConversionCore/KanaKanjiConverter.cpp": "09be2058448e0c610fbd5fa57b32236a1e49e1687003bb51b4883a21d3aa3aad",
+    "src/ConversionCore/ConversionSession.cpp": "8635b407efbbc8c8e63b7f6d07e82d1af985c78a69f1ceb4c69780a987acc0f5",
+    "artifacts/x64/Release/ConversionCore.lib": "58fea9840c135810207e83bebdc9170d78210d0deb3bceefafd5f382bb621836",
+    "tools/investigate_initial_ranking.cpp": "4a17cb9574d9ca76808ce0d2014c8caa7e66850a5b558a91819f125384162aca",
+    "build/ranking-details.tsv": "51ba0b1ea1a275ef8988191fff850ca27495abf30aa8494cc815215493242dc3"
+  }
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "tokens": [
+      "静止",
+      "画"
+    ],
+    "lemma_tokens": [
+      "静止",
+      "画"
+    ],
+    "surface_occurrences": 2,
+    "lemma_occurrences": 2,
+    "runtime_lm": -2426
+  },
+  {
+    "tokens": [
+      "青春",
+      "期"
+    ],
+    "lemma_tokens": [
+      "青春",
+      "期"
+    ],
+    "surface_occurrences": 2,
+    "lemma_occurrences": 2,
+    "runtime_lm": -2044
+  },
+  {
+    "tokens": [
+      "風物",
+      "詩"
+    ],
+    "lemma_tokens": [
+      "風物",
+      "詩"
+    ],
+    "surface_occurrences": 2,
+    "lemma_occurrences": 2,
+    "runtime_lm": -1963
+  },
+  {
+    "tokens": [
+      "意思",
+      "表示"
+    ],
+    "lemma_tokens": [
+      "意思",
+      "表示"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "医師",
+      "表示"
+    ],
+    "lemma_tokens": [
+      "医師",
+      "表示"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "原因",
+      "究明"
+    ],
+    "lemma_tokens": [
+      "原因",
+      "究明"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "原因",
+      "救命"
+    ],
+    "lemma_tokens": [
+      "原因",
+      "救命"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "再発",
+      "防止"
+    ],
+    "lemma_tokens": [
+      "再発",
+      "防止"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "再発",
+      "帽子"
+    ],
+    "lemma_tokens": [
+      "再発",
+      "帽子"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "学習",
+      "効果"
+    ],
+    "lemma_tokens": [
+      "学習",
+      "効果"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "学習",
+      "高価"
+    ],
+    "lemma_tokens": [
+      "学習",
+      "高価"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": null
+  },
+  {
+    "tokens": [
+      "変換",
+      "精度"
+    ],
+    "lemma_tokens": [
+      "変換",
+      "精度"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 0,
+    "runtime_lm": -3500
+  },
+  {
+    "tokens": [
+      "精度",
+      "を",
+      "高める"
+    ],
+    "lemma_tokens": [
+      "精度",
+      "を",
+      "高める"
+    ],
+    "surface_occurrences": 0,
+    "lemma_occurrences": 2,
+    "runtime_lm": -3500
+  }
+]

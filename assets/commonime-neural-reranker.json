@@ -1,0 +1,22 @@
+{
+  "format": 7,
+  "magic": "CINN0007",
+  "generated_utc": "2026-12-19T21:58:14.844167+00:00",
+  "numeric_features": 22,
+  "hash_dimension": 1024,
+  "hidden_size": 96,
+  "gate_flags": 7,
+  "gate_threshold": 0.6,
+  "training_groups": 37620,
+  "gate_groups": 5129,
+  "validation_groups": 4110,
+  "domains": [
+    "wikipedia",
+    "tatoeba",
+    "supplemental",
+    "daily"
+  ],
+  "dictionary_corpus_frequency_priority": true,
+  "bytes": 101296,
+  "sha256": "E6FB74F0EFD6DD568FDF34EE45BFAD2AFEDEB958F06F48D5271C74897E79BF83"
+}

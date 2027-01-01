@@ -1,0 +1,16 @@
+# Preserve recorded SHA-256 values for frozen inputs across checkout platforms.
+third_party/supplemental-corpus/sentences.jsonl text eol=lf
+tools/supplemental_corpus_sources.json text eol=lf
+tools/daily_corpus_sources.json text eol=lf
+third_party/daily-corpus/*.jsonl text eol=lf
+third_party/daily-corpus/*.json text eol=lf
+docs/daily-corpus-2026-10-18/*.tsv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Empty source fields at the end of a ranking row are meaningful TSV columns.
+docs/daily-corpus-2026-10-18/rank-deltas.tsv whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# These frozen TSVs include CRLF bytes in their recorded hashes.
+docs/unidic-comparison-2026-10-10/*.tsv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Pinned benchmark inputs: keep the bytes their recorded SHA-256 values describe.
+third_party/ajimee-bench/evaluation_items.json -text
+third_party/ajimee-bench/*.jsonl text eol=lf
+third_party/wikipedia-benchmark/*.gz binary
+third_party/wikipedia-benchmark/*.jsonl text eol=lf

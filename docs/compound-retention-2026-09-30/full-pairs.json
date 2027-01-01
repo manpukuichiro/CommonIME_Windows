@@ -1,0 +1,668 @@
+[
+  {
+    "tokens": [
+      "電光",
+      "石火"
+    ],
+    "adjustment": -3254,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "風光",
+      "明媚"
+    ],
+    "adjustment": -3242,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "順風",
+      "満帆"
+    ],
+    "adjustment": -3230,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "高温",
+      "多湿"
+    ],
+    "adjustment": -3230,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "面会",
+      "謝絶"
+    ],
+    "adjustment": -3087,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "馬耳",
+      "東風"
+    ],
+    "adjustment": -3067,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "雨天",
+      "決行"
+    ],
+    "adjustment": -2901,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "音信",
+      "不通"
+    ],
+    "adjustment": -2788,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "首位",
+      "打者"
+    ],
+    "adjustment": -2666,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電卓",
+      "持ち込み"
+    ],
+    "adjustment": -2628,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "青空",
+      "文庫"
+    ],
+    "adjustment": -2627,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "魚肉",
+      "ソーセージ"
+    ],
+    "adjustment": -2560,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電信",
+      "柱"
+    ],
+    "adjustment": -2504,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "黒",
+      "ごま"
+    ],
+    "adjustment": -2487,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電子",
+      "商"
+    ],
+    "adjustment": -2483,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "静止",
+      "画"
+    ],
+    "adjustment": -2426,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食物",
+      "繊維"
+    ],
+    "adjustment": -2426,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電子",
+      "書籍"
+    ],
+    "adjustment": -2389,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "魔女",
+      "集会"
+    ],
+    "adjustment": -2378,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "高層",
+      "マンション"
+    ],
+    "adjustment": -2299,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食料",
+      "雑貨"
+    ],
+    "adjustment": -2284,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "馬術",
+      "競技"
+    ],
+    "adjustment": -2249,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "騒音",
+      "公害"
+    ],
+    "adjustment": -2153,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "風景",
+      "画"
+    ],
+    "adjustment": -2139,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "首吊り",
+      "自殺"
+    ],
+    "adjustment": -2123,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電気",
+      "ヒーター"
+    ],
+    "adjustment": -2086,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電化",
+      "製品"
+    ],
+    "adjustment": -2078,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食虫",
+      "植物"
+    ],
+    "adjustment": -2073,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "難民",
+      "キャンプ"
+    ],
+    "adjustment": -2055,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "魔法",
+      "瓶"
+    ],
+    "adjustment": -2055,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "青春",
+      "期"
+    ],
+    "adjustment": -2044,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食器",
+      "洗い"
+    ],
+    "adjustment": -2017,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電気",
+      "器具"
+    ],
+    "adjustment": -2001,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "飲酒",
+      "癖"
+    ],
+    "adjustment": -1965,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "風物",
+      "詩"
+    ],
+    "adjustment": -1963,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "雨",
+      "ニモマケズ"
+    ],
+    "adjustment": -1961,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "飲食",
+      "禁止"
+    ],
+    "adjustment": -1946,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "顧客",
+      "候補"
+    ],
+    "adjustment": -1935,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食糧",
+      "危機"
+    ],
+    "adjustment": -1919,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "黒",
+      "メガネ"
+    ],
+    "adjustment": -1913,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電気",
+      "技師"
+    ],
+    "adjustment": -1903,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "麻痺",
+      "状態"
+    ],
+    "adjustment": -1879,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食糧",
+      "生産"
+    ],
+    "adjustment": -1865,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "馬鹿",
+      "野郎"
+    ],
+    "adjustment": -1855,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "高利",
+      "貸し"
+    ],
+    "adjustment": -1779,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "青空",
+      "以外"
+    ],
+    "adjustment": -1761,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電力",
+      "不足"
+    ],
+    "adjustment": -1757,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食料",
+      "供給"
+    ],
+    "adjustment": -1707,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "首脳",
+      "会議"
+    ],
+    "adjustment": -1692,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "青",
+      "りんご"
+    ],
+    "adjustment": -1645,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "類似",
+      "点"
+    ],
+    "adjustment": -1642,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "駐車",
+      "許可"
+    ],
+    "adjustment": -1636,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "飲み物",
+      "ちょうだい"
+    ],
+    "adjustment": -1625,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電気",
+      "料金"
+    ],
+    "adjustment": -1592,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "高級",
+      "ホテル"
+    ],
+    "adjustment": -1525,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "魔法",
+      "少女"
+    ],
+    "adjustment": -1523,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "黒",
+      "歴史"
+    ],
+    "adjustment": -1509,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "馬",
+      "小屋"
+    ],
+    "adjustment": -1503,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食物",
+      "なし"
+    ],
+    "adjustment": -1445,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電子",
+      "辞書"
+    ],
+    "adjustment": -1435,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "難易",
+      "度"
+    ],
+    "adjustment": -1416,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電力",
+      "会社"
+    ],
+    "adjustment": -1400,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "靴",
+      "クリーム"
+    ],
+    "adjustment": -1321,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "風呂",
+      "掃除"
+    ],
+    "adjustment": -1299,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "音楽",
+      "理論"
+    ],
+    "adjustment": -1101,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "面会",
+      "時間"
+    ],
+    "adjustment": -1061,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "音楽",
+      "クラブ"
+    ],
+    "adjustment": -1053,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食事",
+      "会"
+    ],
+    "adjustment": -867,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "音楽",
+      "研究"
+    ],
+    "adjustment": -852,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "駅",
+      "ビル"
+    ],
+    "adjustment": -786,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "音",
+      "音楽"
+    ],
+    "adjustment": -738,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "駅",
+      "近く"
+    ],
+    "adjustment": -703,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "電話",
+      "会議"
+    ],
+    "adjustment": -569,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  },
+  {
+    "tokens": [
+      "食事",
+      "前"
+    ],
+    "adjustment": -412,
+    "occurrences": 2,
+    "distinct_sentences": 2
+  }
+]
