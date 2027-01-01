@@ -105,3 +105,11 @@ Wikidataの構造化データは、Creative Commons CC0 1.0 Universal Public Dom
 https://creativecommons.org/publicdomain/zero/1.0/
 
 固定スナップショット、選別条件、SHA-256の詳細は [third_party/wikidata/NOTICE.txt](third_party/wikidata/NOTICE.txt) を参照してください。
+
+## LLM-jp-3-1.8B（第2段小型 Transformer リランカーの蒸留元教師モデル）
+
+同梱の第2段小型 Transformer リランカー（`assets/commonime-transformer-reranker.bin`）は、国立情報学研究所 大規模言語モデル研究開発センター（LLM-jp）が公開している `llm-jp/llm-jp-3-1.8b` を教師モデルとしてオフライン蒸留し、独自の4層 int8 バイナリ形式（`CMTR v1`）へ書き出して生成しています。教師モデル本体はIMEに同梱しません。
+
+https://huggingface.co/llm-jp/llm-jp-3-1.8b
+
+Apache License, Version 2.0（https://www.apache.org/licenses/LICENSE-2.0）のもとで公開されています。
