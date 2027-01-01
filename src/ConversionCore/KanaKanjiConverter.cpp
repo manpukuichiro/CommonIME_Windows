@@ -3061,9 +3061,14 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
                             {L"ー", 2500, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
                     }
                 }
+                const bool has_numeral_beam = position > 0 && (end - position) <= 3 &&
+                    std::ranges::any_of(beams[position], [](const Path& p) {
+                        return Detail(p.last_morphology) == kDetailNumeral;
+                    });
+                const std::size_t base_limit = CandidateLimitForSpan(reading.size(), end - position);
                 const std::size_t entry_count = (std::min)(
                     entries.size(),
-                    CandidateLimitForSpan(reading.size(), end - position));
+                    has_numeral_beam ? (std::max)(base_limit, std::size_t{32}) : base_limit);
                 for (const Path& path : beams[position]) {
                     const bool allow_mid_prefix =
                         path.last_pos == kPosParticle && !path.text.empty() &&
@@ -5029,9 +5034,14 @@ std::vector<ReadingSegment> KanaKanjiConverter::SegmentReadingClause(
                         {L"ー", 2500, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
                 }
             }
+            const bool has_numeral_beam = position > 0 && (end - position) <= 3 &&
+                std::ranges::any_of(beams[position], [](const SegmentationPath& p) {
+                    return Detail(p.last_morphology) == kDetailNumeral;
+                });
+            const std::size_t base_limit = CandidateLimitForSpan(reading.size(), end - position);
             const std::size_t entry_count = (std::min)(
                 entries.size(),
-                CandidateLimitForSpan(reading.size(), end - position));
+                has_numeral_beam ? (std::max)(base_limit, std::size_t{32}) : base_limit);
             for (const SegmentationPath& path : beams[position]) {
                 const bool allow_mid_prefix =
                     path.last_pos == kPosParticle && !path.text.empty() &&
