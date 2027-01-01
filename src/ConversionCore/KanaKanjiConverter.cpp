@@ -1834,6 +1834,7 @@ constexpr bool IsPassThroughNumericSymbol(wchar_t ch) noexcept {
     std::uint8_t previous_pos,
     std::uint8_t previous_morphology,
     std::uint8_t previous_forms,
+    std::wstring_view previous_text,
     std::uint8_t current_pos,
     std::uint8_t current_morphology,
     std::wstring_view current_text,
@@ -1877,7 +1878,18 @@ constexpr bool IsPassThroughNumericSymbol(wchar_t ch) noexcept {
         return IsContentPos(previous_pos) ? -600 : 0;
     }
     if (current_detail == kDetailParticleConjunctive) {
-        if (previous_pos == kPosVerb || previous_pos == kPosAdjective) {
+        if (previous_pos == kPosAdjective) {
+            if (current_text == L"て" || current_text == L"で") {
+                // Modern Japanese adjectives only connect to て/で via -く/-っ (e.g. 愛しくて, 美しくて).
+                // Reject classical シク活用 stems such as 愛し(いとし)+て so 意図している never becomes 愛している.
+                const bool modern_adj_te =
+                    HasForm(previous_forms, kFormConnectiveTe) &&
+                    (previous_text.ends_with(L"く") || previous_text.ends_with(L"っ"));
+                return modern_adj_te ? -4500 : (kInvalidInflectionSplitPenalty * 3);
+            }
+            return -2800;
+        }
+        if (previous_pos == kPosVerb) {
             if (current_text == L"て" || current_text == L"で") {
                 return HasForm(previous_forms, kFormConnectiveTe) ? -4500 : 3500;
             }
@@ -3083,8 +3095,14 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
                                     path.conjunctive_source_forms != 0
                                 ? path.conjunctive_source_forms
                                 : path.last_forms;
+                        if (path.last_pos == kPosAdjective &&
+                            entry.text == L"て" &&
+                            path.previous_token.ends_with(L"し")) {
+                            continue;
+                        }
                         const std::int64_t detailed_transition = DetailedTransitionCost(
                             path.last_pos, path.last_morphology, transition_forms,
+                            path.previous_token,
                             entry.pos, entry.morphology, entry.text, end == reading.size(),
                             end < reading.size() ? reading[end] : L'\0');
                         const bool after_number = !path.previous_token.empty() &&
@@ -5059,6 +5077,12 @@ std::vector<ReadingSegment> KanaKanjiConverter::SegmentReadingClause(
                         entry.pos,
                         next.tokens.empty() && !continues_context,
                         next.last_particle_hint));
+                    if (!whole_exact &&
+                        next.last_pos == kPosAdjective &&
+                        entry.text == L"て" &&
+                        path.previous_token.ends_with(L"し")) {
+                        continue;
+                    }
                     if (!whole_exact) {
                         grammar_cost += ContinuationStartCost(next.tokens.empty(), continues_context, entry.pos);
                         const std::uint8_t transition_forms =
@@ -5070,6 +5094,7 @@ std::vector<ReadingSegment> KanaKanjiConverter::SegmentReadingClause(
                             next.last_pos,
                             next.last_morphology,
                             transition_forms,
+                            path.previous_token,
                             entry.pos,
                             entry.morphology,
                             entry.text, end == reading.size(),
@@ -6285,6 +6310,14 @@ std::int64_t KanaKanjiConverter::LanguageModelAdjustment(
     }
     if (association.has_value()) {
         result += *association;
+    }
+    // Offset Tatoeba's emotional/sailing bias so everyday 公開 + する/を/の wins in neutral contexts,
+    // while strong negative/emotional contexts like 後悔しない remain intact.
+    if (previous == L"公開" &&
+        (current == L"し" || current == L"する" || current == L"を" ||
+         current == L"の" || current == L"に" || current == L"が" ||
+         current == L"は")) {
+        result -= 2400;
     }
     {
         const std::scoped_lock lock(cache_mutex_);
