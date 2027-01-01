@@ -1,7 +1,0 @@
-{
-  "salt": "compound-evaluation-v1",
-  "train_sentences": 223528,
-  "heldout_sentences": 25294,
-  "split": "sha256(salt+NUL+NFKC(text)), first 8 bytes big endian modulo 10 == 0 is heldout; normalized duplicates removed",
-  "source_sha256": "3400852139e911b68d8c84f90f1f1966b9e352187027406e57c70e61e5ecba82"
-}
