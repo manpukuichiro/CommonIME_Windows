@@ -79,6 +79,14 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
+## 開発者の他のアプリ
+
+- **最近アプリ**: https://play.google.com/store/apps/details?id=com.manpukuichiro.recentapp
+- **横書き青空文庫**: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader  
+  CommonIME とほぼ共通の変換コアを使って、自動ルビ振り機能を実装しています。
+
+---
+
 ## ライセンス
 
 ソースコードは **Apache License 2.0**（[LICENSE](LICENSE)）のもとで公開しています。  
