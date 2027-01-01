@@ -87,7 +87,9 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
   - Android 版（Google Play）: https://play.google.com/store/apps/details?id=com.manpukuichiro.aozorabunkoreader  
     CommonIME とほぼ共通の変換コアを使って、自動ルビ振り機能を実装しています。
   - ブラウザ版: https://manpukuichiro.github.io/aozora-yokogaki/  
-    ※ 自動ルビ機能は本体には内蔵しておらず、ブラウザ拡張経由での対応となります。
+    ※ 自動ルビ機能は本体には内蔵しておらず、下記のブラウザ拡張「日本語自動ルビ95」経由での対応となります。
+- **日本語自動ルビ95（Firefox アドオン）**: https://addons.mozilla.org/ja/firefox/addon/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%87%AA%E5%8B%95%E3%83%AB%E3%83%9395/  
+  Web ページ上の日本語に自動でルビを振る Firefox 拡張機能です（横書き青空文庫ブラウザ版でも利用できます）。
 
 ---
 
