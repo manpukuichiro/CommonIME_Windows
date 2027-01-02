@@ -1443,6 +1443,241 @@ void AddArrowCandidates(std::wstring_view reading, std::vector<ConversionCandida
     }
 }
 
+void AddReadingSymbolCandidates(
+    std::wstring_view reading, std::vector<ConversionCandidate>& candidates) {
+    struct SymbolEntry final {
+        std::wstring_view reading;
+        std::initializer_list<std::wstring_view> symbols;
+    };
+    static const SymbolEntry kEntries[] = {
+        // 注釈・反復・郵便
+        {L"こめ", {L"※"}},
+        {L"こめじるし", {L"※"}},
+        {L"しめ", {L"〆"}},
+        {L"のま", {L"々"}},
+        {L"おなじ", {L"々", L"〃"}},
+        {L"くりかえし", {L"々", L"ゝ", L"ゞ", L"〃"}},
+        {L"ゆうびん", {L"〒"}},
+        {L"ゆうびんばんごう", {L"〒"}},
+        {L"せくしょん", {L"§"}},
+        {L"だんらく", {L"¶"}},
+        // 中黒・リーダー・波・区切り
+        {L"てん", {L"・", L"…", L"‥", L"•"}},
+        {L"なかぐろ", {L"・"}},
+        {L"ぽち", {L"・", L"•"}},
+        {L"さんてん", {L"…", L"‥"}},
+        {L"りーだー", {L"…", L"‥"}},
+        {L"てんてん", {L"…", L"‥"}},
+        {L"なみ", {L"〜", L"～", L"~"}},
+        {L"から", {L"〜", L"～"}},
+        {L"ちるだ", {L"〜", L"～", L"~"}},
+        {L"だっしゅ", {L"―", L"ー", L"－"}},
+        {L"はいふん", {L"‐", L"－", L"-", L"ー"}},
+        {L"あんだーばー", {L"＿", L"_"}},
+        {L"かせん", {L"＿", L"_"}},
+        {L"すらっしゅ", {L"／", L"/"}},
+        {L"ばっくすらっしゅ", {L"＼", L"\\"}},
+        {L"えんまーく", {L"￥", L"¥"}},
+        // 感嘆符・疑問符・ASCII記号
+        {L"びっくり", {L"！", L"!", L"！？"}},
+        {L"かんたんふ", {L"！", L"!"}},
+        {L"はてな", {L"？", L"?", L"！？"}},
+        {L"ぎもんふ", {L"？", L"?"}},
+        {L"ころん", {L"：", L":"}},
+        {L"せみころん", {L"；", L";"}},
+        {L"あっと", {L"＠", L"@"}},
+        {L"あっとまーく", {L"＠", L"@"}},
+        {L"しゃーぷ", {L"＃", L"#", L"♯"}},
+        {L"いげた", {L"＃", L"#"}},
+        {L"はっしゅ", {L"＃", L"#"}},
+        {L"あんど", {L"＆", L"&"}},
+        {L"あすたりすく", {L"＊", L"*"}},
+        {L"どる", {L"＄", L"$"}},
+        {L"ゆーろ", {L"€"}},
+        {L"ぽんど", {L"£"}},
+        // 括弧類
+        {L"かっこ", {L"（）", L"「」", L"『』", L"【】", L"［］", L"〈〉", L"《》", L"〔〕", L"｛｝", L"()"}},
+        {L"かぎかっこ", {L"「」", L"『』", L"「", L"」"}},
+        {L"すみつき", {L"【】", L"【", L"】"}},
+        {L"すみつきかっこ", {L"【】", L"【", L"】"}},
+        {L"まるかっこ", {L"（）", L"()", L"（", L"）"}},
+        {L"かくかっこ", {L"［］", L"[]", L"［", L"］"}},
+        {L"だいかっこ", {L"［］", L"[]", L"［", L"］"}},
+        {L"なみかっこ", {L"｛｝", L"{}", L"｛", L"｝"}},
+        {L"ちゅうかっこ", {L"｛｝", L"{}", L"｛", L"｝"}},
+        {L"やまかっこ", {L"〈〉", L"《》", L"＜＞", L"<>"}},
+        {L"いんよう", {L"“”", L"\"\"", L"‘’"}},
+        // 図形・装飾
+        {L"まる", {L"○", L"●", L"◎", L"〇"}},
+        {L"にじゅうまる", {L"◎"}},
+        {L"くろまる", {L"●", L"•"}},
+        {L"しろまる", {L"○", L"〇"}},
+        {L"さんかく", {L"△", L"▲", L"▽", L"▼"}},
+        {L"しかく", {L"□", L"■", L"◇", L"◆"}},
+        {L"ひしがた", {L"◇", L"◆"}},
+        {L"だいや", {L"◇", L"◆", L"♦"}},
+        {L"ほし", {L"☆", L"★"}},
+        {L"おんぷ", {L"♪", L"♫", L"♭", L"♯"}},
+        {L"はーと", {L"♡", L"♥"}},
+        {L"ちぇっく", {L"✓", L"✔"}},
+        {L"ばつ", {L"×", L"✕", L"✖"}},
+        {L"ぺけ", {L"×", L"✕", L"✖"}},
+        {L"すぺーど", {L"♠"}},
+        {L"くらぶ", {L"♣"}},
+        {L"おす", {L"♂"}},
+        {L"めす", {L"♀"}},
+        // 数学・単位・商業記号
+        {L"ぷらす", {L"＋", L"+"}},
+        {L"たす", {L"＋", L"+"}},
+        {L"まいなす", {L"－", L"-"}},
+        {L"かける", {L"×"}},
+        {L"わる", {L"÷"}},
+        {L"いこーる", {L"＝", L"=", L"≠", L"≒"}},
+        {L"のっといこーる", {L"≠"}},
+        {L"にありーいこーる", {L"≒"}},
+        {L"ぷらまい", {L"±"}},
+        {L"ぷらすまいなす", {L"±"}},
+        {L"しょうなり", {L"＜", L"<", L"≦"}},
+        {L"だいなり", {L"＞", L">", L"≧"}},
+        {L"むげん", {L"∞"}},
+        {L"むげんだい", {L"∞"}},
+        {L"るーと", {L"√"}},
+        {L"ぱい", {L"π"}},
+        {L"ゆえに", {L"∴"}},
+        {L"なぜなら", {L"∵"}},
+        {L"ぱーせんと", {L"％", L"%"}},
+        {L"ぱーみる", {L"‰"}},
+        {L"ど", {L"℃", L"°", L"℉"}},
+        {L"せっし", {L"℃"}},
+        {L"へいほうめーとる", {L"㎡"}},
+        {L"りっぽうめーとる", {L"㎥"}},
+        {L"きろめーとる", {L"㎞"}},
+        {L"きろぐらむ", {L"㎏"}},
+        {L"せんちめーとる", {L"㎝"}},
+        {L"みりめーとる", {L"㎜"}},
+        {L"りっとる", {L"ℓ"}},
+        {L"なんばー", {L"№"}},
+        {L"こぴーらいと", {L"©"}},
+        {L"とれーどまーく", {L"™", L"®"}},
+        // 汎用記号一覧
+        {L"きごう", {
+            L"※", L"・", L"→", L"←", L"↑", L"↓", L"☆", L"★",
+            L"○", L"●", L"◎", L"△", L"□", L"♪", L"〒", L"〜",
+            L"…", L"【】", L"『』", L"「」", L"（）",
+        }},
+    };
+    for (const auto& entry : kEntries) {
+        if (reading != entry.reading) continue;
+        // Keep ordinary top candidates intact while surfacing symbols on page 1.
+        std::size_t position = (std::min)(std::size_t{2}, candidates.size());
+        for (const std::wstring_view sym : entry.symbols) {
+            const std::wstring text(sym);
+            const auto found = std::ranges::find(candidates, text, &ConversionCandidate::text);
+            if (found != candidates.end()) {
+                found->ui_flags |= kCandidateUiSymbol;
+                if (static_cast<std::size_t>(found - candidates.begin()) >= position) {
+                    std::rotate(candidates.begin() + static_cast<std::ptrdiff_t>(position), found, std::next(found));
+                    ++position;
+                }
+                continue;
+            }
+            ConversionCandidate candidate;
+            candidate.text = text;
+            candidate.score = candidates.empty() ? 0 : candidates.front().score;
+            if (!candidates.empty()) candidate.comparison_cost = candidates.front().comparison_cost;
+            candidate.ui_flags = kCandidateUiSymbol;
+            candidates.insert(candidates.begin() + static_cast<std::ptrdiff_t>(position++), std::move(candidate));
+        }
+        return;
+    }
+}
+
+[[nodiscard]] std::vector<ConversionCandidate> CommonPhrasePredictionsFor(
+    std::wstring_view reading, std::size_t max_results = 2) {
+    if (max_results == 0 || reading.size() < 2 || reading.size() > 10) return {};
+    struct PhraseEntry final {
+        std::wstring_view reading;
+        std::wstring_view text;
+    };
+    static constexpr PhraseEntry kPhrases[] = {
+        // Greetings & thanks
+        {L"ありがとうございます", L"ありがとうございます"},
+        {L"ありがとうございました", L"ありがとうございました"},
+        {L"よろしくおねがいします", L"よろしくお願いします"},
+        {L"よろしくおねがいいたします", L"よろしくお願いいたします"},
+        {L"おつかれさまです", L"お疲れ様です"},
+        {L"おつかれさまでした", L"お疲れ様でした"},
+        {L"おはようございます", L"おはようございます"},
+        {L"おやすみなさい", L"おやすみなさい"},
+        {L"こんにちは", L"こんにちは"},
+        {L"こんばんは", L"こんばんは"},
+        {L"おめでとうございます", L"おめでとうございます"},
+        {L"あけましておめでとうございます", L"あけましておめでとうございます"},
+        {L"ことしもよろしくおねがいします", L"今年もよろしくお願いします"},
+        {L"ことしもよろしくおねがいいたします", L"今年もよろしくお願いいたします"},
+        {L"ほんねんもよろしくおねがいします", L"本年もよろしくお願いします"},
+        {L"ほんねんもよろしくおねがいいたします", L"本年もよろしくお願いいたします"},
+        {L"よいおとしを", L"良いお年を"},
+        {L"おたんじょうびおめでとうございます", L"お誕生日おめでとうございます"},
+        {L"いつもありがとうございます", L"いつもありがとうございます"},
+        {L"おだいじになさってください", L"お大事になさってください"},
+        {L"ごちそうさまでした", L"ごちそうさまでした"},
+        {L"いただきます", L"いただきます"},
+        {L"いってきます", L"行ってきます"},
+        {L"おかえりなさい", L"おかえりなさい"},
+        {L"ただいまもどりました", L"ただいま戻りました"},
+        {L"おさきにしつれいします", L"お先に失礼します"},
+        // Apologies & polite business phrases
+        {L"もうしわけございません", L"申し訳ございません"},
+        {L"もうしわけありません", L"申し訳ありません"},
+        {L"ごめんなさい", L"ごめんなさい"},
+        {L"すみませんが", L"すみませんが"},
+        {L"おせわになっております", L"お世話になっております"},
+        {L"ごぶさたしております", L"ご無沙汰しております"},
+        {L"しつれいいたします", L"失礼いたします"},
+        {L"しつれいしました", L"失礼しました"},
+        {L"しょうちいたしました", L"承知いたしました"},
+        {L"かしこまりました", L"かしこまりました"},
+        {L"りょうかいしました", L"了解しました"},
+        {L"わかりました", L"わかりました"},
+        {L"だいじょうぶです", L"大丈夫です"},
+        {L"おねがいします", L"お願いします"},
+        {L"おねがいいたします", L"お願いいたします"},
+        {L"おてすうですが", L"お手数ですが"},
+        {L"おてすうをおかけします", L"お手数をおかけします"},
+        {L"おまちしております", L"お待ちしております"},
+        {L"おまちください", L"お待ちください"},
+        {L"ごれんらくありがとうございます", L"ご連絡ありがとうございます"},
+        {L"ごへんしんありがとうございます", L"ご返信ありがとうございます"},
+        {L"ごかくにんよろしくおねがいします", L"ご確認よろしくお願いします"},
+        {L"ごきょうりょくありがとうございます", L"ご協力ありがとうございます"},
+        {L"ひきつづきよろしくおねがいします", L"引き続きよろしくお願いします"},
+        {L"どうぞよろしくおねがいします", L"どうぞよろしくお願いします"},
+        {L"またよろしくおねがいします", L"またよろしくお願いします"},
+        {L"よろしければ", L"よろしければ"},
+        // Quick chat replies
+        {L"いまからむかいます", L"今から向かいます"},
+        {L"いまからかえります", L"今から帰ります"},
+        {L"これからむかいます", L"これから向かいます"},
+        {L"あとでれんらくします", L"後で連絡します"},
+        {L"すこしおくれます", L"少し遅れます"},
+        {L"たのしみにしています", L"楽しみにしています"},
+        {L"きをつけてね", L"気をつけてね"},
+    };
+    std::vector<ConversionCandidate> out;
+    out.reserve(max_results);
+    for (const auto& entry : kPhrases) {
+        if (entry.reading.size() > reading.size() && entry.reading.starts_with(reading)) {
+            ConversionCandidate cand;
+            cand.text = std::wstring(entry.text);
+            cand.ui_flags = kCandidateUiPrediction;
+            out.push_back(std::move(cand));
+            if (out.size() >= max_results) break;
+        }
+    }
+    return out;
+}
+
 [[nodiscard]] std::size_t BeamWidthForLength(std::size_t length) noexcept {
     if (length > 80) {
         return kLongBeamWidth;
@@ -3878,6 +4113,7 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
         }
     }
     AddArrowCandidates(reading, results);
+    AddReadingSymbolCandidates(reading, results);
     if (user_dictionary_ != nullptr) {
         user_dictionary_->InjectExactCandidates(reading, results);
     }
@@ -4257,7 +4493,28 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Suggest(
     // A stale key sequence must never add corrections to a different composition.
     const bool romaji_input = composer.CanCorrectRomaji(finalize_romaji) &&
         (finalize_romaji ? composer.FinalizedHiragana() : composer.CurrentText()) == reading;
-    if (!kana_input && !romaji_input) return ordinary;
+    if (!kana_input && !romaji_input) {
+        // Still offer curated common phrase predictions for 2-char hiragana prefixes
+        // (e.g., あり -> ありがとうございます, よろ -> よろしくお願いします) after ordinary candidates.
+        if (settings_.prediction && reading.size() == 2 &&
+            std::ranges::all_of(reading, [](wchar_t ch) {
+                return (ch >= L'ぁ' && ch <= L'ゖ') || ch == L'ー';
+            })) {
+            auto phrases = CommonPhrasePredictionsFor(reading, 2);
+            if (!phrases.empty()) {
+                std::unordered_set<std::wstring> seen_short;
+                for (const auto& candidate : ordinary) seen_short.insert(candidate.text);
+                std::size_t insert_pos = (std::min)(ordinary.size(), std::size_t{4});
+                for (auto& phrase_cand : phrases) {
+                    if (seen_short.insert(phrase_cand.text).second) {
+                        ordinary.insert(ordinary.begin() + static_cast<std::ptrdiff_t>(insert_pos++),
+                                        std::move(phrase_cand));
+                    }
+                }
+            }
+        }
+        return ordinary;
+    }
     // BuildSegment may already contain corrections. Rebuild the combined pool
     // once, outside ordinary learning/reranking.
     std::erase_if(ordinary, [](const ConversionCandidate& candidate) {
@@ -4265,18 +4522,24 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Suggest(
     });
     std::unordered_set<std::wstring> seen;
     for (const auto& candidate : ordinary) seen.insert(candidate.text);
+    auto phrases = kana_input && settings_.prediction ? CommonPhrasePredictionsFor(reading, 2) : std::vector<ConversionCandidate>{};
     auto names = kana_input && settings_.prediction ? PredictProperNames(reading) : std::vector<ConversionCandidate>{};
     auto words = kana_input && settings_.prediction ? Predict(reading) : std::vector<ConversionCandidate>{};
     std::vector<ConversionCandidate> predictions;
+    for (auto& phrase_cand : phrases) {
+        if (seen.insert(phrase_cand.text).second) {
+            predictions.push_back(std::move(phrase_cand));
+        }
+    }
     // Reserve one opportunity for each pool before taking a second name/word.
     for (std::size_t index = 0; index < (std::max)(names.size(), words.size()); ++index) {
         for (auto* pool : {&names, &words}) {
             if (index < pool->size() && seen.insert((*pool)[index].text).second) {
                 predictions.push_back(std::move((*pool)[index]));
             }
-            if (predictions.size() == 4) break;
+            if (predictions.size() >= 4) break;
         }
-        if (predictions.size() == 4) break;
+        if (predictions.size() >= 4) break;
     }
     auto corrections = Correct(reading);
     if (romaji_input) {

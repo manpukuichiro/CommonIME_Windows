@@ -4206,6 +4206,31 @@ int wmain(int argument_count, wchar_t** arguments) {
                             L"年を取って甘いものより辛いものを好むようになった。") &&
                         live_sess.DisplayText() == L"嗜好が変わった。");
                 }
+                {
+                    const auto kome = actual_converter.Convert(L"こめ");
+                    ExpectTrue(
+                        L"reading-to-symbol: こめ includes ※ on page 1 without displacing #1",
+                        !kome.empty() && kome.front().text != L"※" &&
+                        std::ranges::any_of(kome, [](const auto& c) { return c.text == L"※"; }));
+                    const auto kakko = actual_converter.Convert(L"かっこ");
+                    ExpectTrue(
+                        L"reading-to-symbol: かっこ includes 【】",
+                        std::ranges::any_of(kakko, [](const auto& c) { return c.text == L"【】"; }));
+                    const auto ari = actual_converter.Suggest(
+                        L"あり", actual_converter.Convert(L"あり"), {}, false);
+                    ExpectTrue(
+                        L"common phrase prediction: あり suggests ありがとうございます",
+                        std::ranges::any_of(ari, [](const auto& c) {
+                            return c.text == L"ありがとうございます";
+                        }));
+                    const auto yoro = actual_converter.Suggest(
+                        L"よろし", actual_converter.Convert(L"よろし"), {}, false);
+                    ExpectTrue(
+                        L"common phrase prediction: よろし suggests よろしくお願いします",
+                        std::ranges::any_of(yoro, [](const auto& c) {
+                            return c.text == L"よろしくお願いします";
+                        }));
+                }
                 ExpectEqual(
                     L"distilled transformer preserves ギターを弾く",
                     L"弾く",
