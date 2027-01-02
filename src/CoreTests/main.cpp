@@ -4183,6 +4183,14 @@ int wmain(int argument_count, wchar_t** arguments) {
                     L"ハーゾグ監督が",
                     actual_converter.Convert(L"はーぞぐかんとくが").front().text);
                 ExpectEqual(
+                    L"unknown katakana does not swallow preceding particle の (友人のデニース)",
+                    L"友人のデニース",
+                    actual_converter.Convert(L"ゆうじんのでにーす").front().text);
+                ExpectEqual(
+                    L"unknown katakana does not swallow preceding particle の (友達のデニース)",
+                    L"友達のデニース",
+                    actual_converter.Convert(L"ともだちのでにーす").front().text);
+                ExpectEqual(
                     L"distilled transformer preserves ギターを弾く",
                     L"弾く",
                     actual_converter.Convert(L"ひく", L"ギターを").front().text);

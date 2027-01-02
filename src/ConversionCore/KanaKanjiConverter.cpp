@@ -1659,6 +1659,20 @@ constexpr bool IsSynthesizedKatakanaBlockedEdge(wchar_t ch) noexcept {
             return false;
         }
     }
+    // Katakana loanwords never contain を, and a long pre-prolonged prefix (4+ chars)
+    // containing a particle like の/は/が usually merges a preceding Japanese word with
+    // a following katakana word (e.g., じんのでにーす -> ジンノデニース, だちのでにーす).
+    if (span_reading.find(L'を') != std::wstring_view::npos) {
+        return false;
+    }
+    if (prolonged_pos >= 4) {
+        for (std::size_t i = 1; i + 1 < prolonged_pos; ++i) {
+            const wchar_t ch = span_reading[i];
+            if (ch == L'の' || ch == L'は' || ch == L'が') {
+                return false;
+            }
+        }
+    }
     // Avoid swallowing a trailing particle or sokuon verb stem (e.g., マクネーアが, クリームおごっ).
     if (IsSynthesizedKatakanaBlockedEdge(span_reading.back())) {
         return false;
