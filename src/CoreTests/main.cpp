@@ -4190,6 +4190,22 @@ int wmain(int argument_count, wchar_t** arguments) {
                     L"unknown katakana does not swallow preceding particle の (友達のデニース)",
                     L"友達のデニース",
                     actual_converter.Convert(L"ともだちのでにーす").front().text);
+                {
+                    commonime::ConversionSession live_sess;
+                    ExpectTrue(
+                        L"UpdateLiveWhole converts punctuated sentence",
+                        live_sess.UpdateLiveWhole(L"きょうは、いいてんきです。", actual_converter, nullptr, L"") &&
+                        live_sess.DisplayText() != L"きょうは、いいてんきです。" &&
+                        live_sess.DisplayText().ends_with(L"。"));
+                    ExpectTrue(
+                        L"UpdateLiveWhole uses preceding-sentence topic across 。",
+                        live_sess.UpdateLiveWhole(
+                            L"しこうがかわった。",
+                            actual_converter,
+                            nullptr,
+                            L"年を取って甘いものより辛いものを好むようになった。") &&
+                        live_sess.DisplayText() == L"嗜好が変わった。");
+                }
                 ExpectEqual(
                     L"distilled transformer preserves ギターを弾く",
                     L"弾く",

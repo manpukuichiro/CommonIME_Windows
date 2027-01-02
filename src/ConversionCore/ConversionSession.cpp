@@ -449,10 +449,60 @@ bool ConversionSession::UpdateLiveWhole(
     prediction_ = false;
     boundary_adjusted_ = false;
 
-    // Use Convert(reading_, context) directly so whole-range live conversion
-    // benefits from both 2-pass topic embeddings and the distilled Transformer
-    // reranker without being overridden by Stage-1 SegmentReading.
-    Segment built = BuildSegment(0, reading_.size(), false);
+    // Split only on punctuation / bracket characters and convert each clause via
+    // Convert() so whole-range live conversion handles sentences with 、/。/（
+    // while using both 2-pass topic embeddings and the distilled Transformer
+    // reranker on every clause.
+    auto is_clause_delim = [](wchar_t ch) noexcept {
+        switch (ch) {
+        case L'、': case L'。': case L'，': case L'．':
+        case L'！': case L'？': case L'!': case L'?':
+        case L'；': case L';': case L'：': case L':':
+        case L'（': case L'）': case L'(': case L')':
+        case L'「': case L'」': case L'『': case L'』':
+        case L'【': case L'】': case L'・': case L'…':
+        case L'　': case L' ': case L'\n': case L'\r':
+            return true;
+        default:
+            return false;
+        }
+    };
+    bool has_delim = false;
+    for (const wchar_t ch : reading_) {
+        if (is_clause_delim(ch)) {
+            has_delim = true;
+            break;
+        }
+    }
+    std::wstring preferred_whole;
+    if (has_delim) {
+        std::wstring running_context = preceding_context_;
+        std::size_t pos = 0;
+        while (pos < reading_.size()) {
+            if (is_clause_delim(reading_[pos])) {
+                preferred_whole.push_back(reading_[pos]);
+                running_context.push_back(reading_[pos]);
+                ++pos;
+                continue;
+            }
+            std::size_t end = pos;
+            while (end < reading_.size() && !is_clause_delim(reading_[end])) {
+                ++end;
+            }
+            const std::wstring_view clause =
+                std::wstring_view(reading_).substr(pos, end - pos);
+            auto candidates = converter.Convert(clause, running_context);
+            if (!candidates.empty() && learning != nullptr) {
+                learning->ReorderCached(clause, candidates, running_context);
+            }
+            const std::wstring piece =
+                candidates.empty() ? std::wstring(clause) : candidates.front().text;
+            preferred_whole.append(piece);
+            running_context.append(piece);
+            pos = end;
+        }
+    }
+    Segment built = BuildSegment(0, reading_.size(), false, preferred_whole);
     if (!built.candidates.empty() &&
         ShouldHoldLiveKana(reading_, built.candidates.front())) {
         const auto kana = std::ranges::find(
