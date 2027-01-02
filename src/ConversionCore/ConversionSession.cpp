@@ -448,27 +448,10 @@ bool ConversionSession::UpdateLiveWhole(
     prediction_ = false;
     boundary_adjusted_ = false;
 
-    std::wstring preferred_whole;
-    const std::vector<ReadingSegment> reading_segments =
-        converter.SegmentReading(reading_, preceding_context_);
-    if (!reading_segments.empty()) {
-        std::size_t covered = 0;
-        for (const ReadingSegment& seg : reading_segments) {
-            if (seg.length == 0 || seg.start != covered ||
-                seg.length > reading_.size() - seg.start) {
-                covered = 0;
-                break;
-            }
-            covered += seg.length;
-        }
-        if (covered == reading_.size()) {
-            for (const ReadingSegment& seg : reading_segments) {
-                preferred_whole.append(seg.text);
-            }
-        }
-    }
-
-    Segment built = BuildSegment(0, reading_.size(), false, preferred_whole);
+    // Use Convert(reading_, context) directly so whole-range live conversion
+    // benefits from both 2-pass topic embeddings and the distilled Transformer
+    // reranker without being overridden by Stage-1 SegmentReading.
+    Segment built = BuildSegment(0, reading_.size(), false);
     if (!built.candidates.empty() &&
         ShouldHoldLiveKana(reading_, built.candidates.front())) {
         const auto kana = std::ranges::find(
