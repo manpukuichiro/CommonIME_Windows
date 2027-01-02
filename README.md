@@ -14,7 +14,7 @@
 ### 主な特徴
 
 - **完全オフライン・プライバシー重視**: 入力内容や学習データを外部へ一切送信しません（テレメトリ・広告なし）。
-- **直前文脈＋2 段階リランカー**: 同一行の確定済み文脈を参照し、UniDic + NDLSH + Wikidata 辞書、Kneser-Ney 3-gram 言語モデル、量子化ニューラルおよび 4 層 int8 小型 Transformer（`llm-jp/llm-jp-3-1.8b` から蒸留・AVX2+FMA 対応）で高精度かつ高速に変換します。
+- **直前文脈＋トピック埋め込み＋2 段階リランカー**: 同一行の確定済み文脈や文内トピックを参照し、UniDic + NDLSH + Wikidata 辞書、Kneser-Ney 3-gram 言語モデル、32 次元 int8 トピック埋め込み（2 パス補正）、量子化ニューラルおよび 4 層 int8 小型 Transformer（`llm-jp/llm-jp-3-1.8b` から蒸留・AVX2+FMA 対応）で高精度かつ高速に変換します。
 - **快適な入力 UX**: ライブ変換、前方一致予測・次語予測、かな／ローマ字タイプミス補正、ユーザー辞書・学習データ管理、ATOK 基準のキー操作（[docs/ATOK_KEY_BINDINGS.md](docs/ATOK_KEY_BINDINGS.md)）に対応。
 - **Fluent UI・英語 UI 対応**: Direct2D / DirectWrite 製の候補ウィンドウ・設定アプリ（[docs/SETTINGS.md](docs/SETTINGS.md)）。Windows のライト／ダーク／高コントラストに追従し、**UI 言語は Windows の表示言語に自動追従するほか、設定画面の「表示言語」から日本語／English へいつでも手動切替できます**。
 
@@ -22,8 +22,10 @@
 
 | ベンチマーク | Full Acc@1 | Space Acc@1 |
 |---|---:|---:|
-| **AJIMEE-Bench test（200件・長文完全一致）** | **60.00%** | 59.00% |
+| **AJIMEE-Bench test（200件・長文完全一致）** | **60.50%** | **61.00%** |
 | **Tatoeba 日常文（先頭 200件）** | **85.50%** | **85.50%** |
+
+- 実機ライブ変換（学習オフ）での [IME精度測定（ime-benchmark-system）](https://capitata-dev.github.io/ime-benchmark-system/) 計測結果（2027年1月）：**AJIMEE `61.5%`**（MinCER `0.051`）、**JA-CTX `46.0%`**（[結果に関する注意事項](https://capitata-dev.github.io/ime-benchmark-system/#note)）。
 
 ### インストール
 
@@ -62,7 +64,7 @@ No cloud APIs or Python runtime are used at runtime — the dictionary, Kneser-N
 ### Key Features
 
 - **100% Offline & Private**: Typed text, conversion history, and learning data are never sent over the network (zero telemetry, zero ads).
-- **Context-Aware 2-Stage Reranking**: Uses preceding committed text on the same line together with UniDic + NDLSH + Wikidata dictionaries, a Kneser-Ney 3-gram LM, a quantized neural reranker, and an AVX2+FMA accelerated 4-layer int8 Transformer distilled from `llm-jp/llm-jp-3-1.8b`.
+- **Context-Aware Topic & 2-Stage Reranking**: Uses preceding committed text and sentence-level topics together with UniDic + NDLSH + Wikidata dictionaries, a Kneser-Ney 3-gram LM, 32-dim int8 2-pass topic embeddings, a quantized neural reranker, and an AVX2+FMA accelerated 4-layer int8 Transformer distilled from `llm-jp/llm-jp-3-1.8b`.
 - **Smooth Input Experience**: Supports live conversion, prefix & next-word prediction, kana/romaji typo correction, user dictionary & learning backup/restore, and ATOK-style key bindings ([docs/ATOK_KEY_BINDINGS.md](docs/ATOK_KEY_BINDINGS.md)).
 - **Fluent UI & English UI Support**: Direct2D / DirectWrite candidate window and Settings app ([docs/SETTINGS.md](docs/SETTINGS.md)) following Windows Light / Dark / High Contrast themes. **The UI (Settings, User Dictionary, taskbar menu, and candidate badges/hints) automatically follows your Windows display language and can also be manually switched between Auto / Japanese / English in Settings.**
 
@@ -70,8 +72,10 @@ No cloud APIs or Python runtime are used at runtime — the dictionary, Kneser-N
 
 | Benchmark | Full Acc@1 | Space Acc@1 |
 |---|---:|---:|
-| **AJIMEE-Bench test (200 long sentences, exact match)** | **60.00%** | 59.00% |
+| **AJIMEE-Bench test (200 long sentences, exact match)** | **60.50%** | **61.00%** |
 | **Tatoeba Japanese (first 200 sentences)** | **85.50%** | **85.50%** |
+
+- Live conversion (learning off) measured via [IME Benchmark system](https://capitata-dev.github.io/ime-benchmark-system/) (Jan 2027): **AJIMEE `61.5%`** (MinCER `0.051`), **JA-CTX `46.0%`** ([Notes on results](https://capitata-dev.github.io/ime-benchmark-system/#note)).
 
 ### Installation
 
