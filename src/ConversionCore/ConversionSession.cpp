@@ -53,7 +53,8 @@ constexpr std::size_t kLiveHysteresisSearchLimit = 6;
 bool ConversionSession::ShouldHoldLiveKana(
     std::wstring_view segment_reading,
     const ConversionCandidate& top) noexcept {
-    if (!IsPureLiveHiragana(segment_reading) || top.text == segment_reading) {
+    if (!IsPureLiveHiragana(segment_reading) || top.text == segment_reading ||
+        segment_reading.size() > 6) {
         return false;
     }
     if (HasCandidateUiFlag(top.ui_flags, kCandidateUiLearned) ||
