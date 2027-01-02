@@ -116,6 +116,8 @@ public:
         std::size_t short_reading_beam_width = 0) const;
     [[nodiscard]] std::vector<ConversionCandidate> Predict(
         std::wstring_view prefix, std::size_t maximum_candidates = 24) const;
+    [[nodiscard]] std::vector<ConversionCandidate> PredictCommonPhrases(
+        std::wstring_view prefix, std::size_t maximum_candidates = 2) const;
     [[nodiscard]] std::vector<ConversionCandidate> PredictContinuation(
         std::wstring_view reading, std::size_t maximum_candidates = 24) const;
     [[nodiscard]] std::vector<ConversionCandidate> PredictNext(

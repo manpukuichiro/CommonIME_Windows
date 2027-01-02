@@ -512,6 +512,26 @@ bool ConversionSession::UpdateLiveWhole(
                 static_cast<std::size_t>(kana - built.candidates.begin());
         }
     }
+    // Surface curated common phrase predictions in the 4-item live hint popup
+    // right after the live-converted #1 candidate without altering #1 itself.
+    if (!has_delim && !built.candidates.empty()) {
+        auto phrase_preds = converter.PredictCommonPhrases(reading_, 2);
+        if (!phrase_preds.empty()) {
+            std::size_t insert_pos = (std::min)(built.candidates.size(), std::size_t{1});
+            if (built.selected_index >= insert_pos) {
+                // Keep selected_index pointing at the same candidate after insertion.
+                insert_pos = (std::min)(built.candidates.size(), built.selected_index + 1);
+            }
+            for (auto& pred : phrase_preds) {
+                if (std::ranges::find(built.candidates, pred.text, &ConversionCandidate::text) ==
+                    built.candidates.end()) {
+                    built.candidates.insert(
+                        built.candidates.begin() + static_cast<std::ptrdiff_t>(insert_pos++),
+                        std::move(pred));
+                }
+            }
+        }
+    }
     segments_.push_back(std::move(built));
     active_segment_index_ = 0;
     return !segments_.empty() && !segments_.front().candidates.empty();

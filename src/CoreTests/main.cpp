@@ -4230,6 +4230,13 @@ int wmain(int argument_count, wchar_t** arguments) {
                         std::ranges::any_of(yoro, [](const auto& c) {
                             return c.text == L"よろしくお願いします";
                         }));
+                    commonime::ConversionSession live_phrase;
+                    ExpectTrue(
+                        L"live hint popup surfaces よろしくお願いします for よろ in top 4",
+                        live_phrase.UpdateLiveWhole(L"よろ", actual_converter, nullptr, L"") &&
+                        live_phrase.VisibleActiveCandidates().size() >= 3 &&
+                        (live_phrase.VisibleActiveCandidates()[1].text == L"よろしくお願いします" ||
+                         live_phrase.VisibleActiveCandidates()[2].text == L"よろしくお願いします"));
                 }
                 ExpectEqual(
                     L"distilled transformer preserves ギターを弾く",

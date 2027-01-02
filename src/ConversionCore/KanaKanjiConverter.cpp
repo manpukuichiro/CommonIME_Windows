@@ -4132,6 +4132,18 @@ void KanaKanjiConverter::ClearCaches() const {
     corrected_prediction_cache_.clear();
 }
 
+std::vector<ConversionCandidate> KanaKanjiConverter::PredictCommonPhrases(
+    std::wstring_view prefix, std::size_t maximum_candidates) const {
+    if (!settings_.prediction) return {};
+    if (prefix.size() < 2 || prefix.size() > 10) return {};
+    if (!std::ranges::all_of(prefix, [](wchar_t ch) {
+            return (ch >= L'ぁ' && ch <= L'ゖ') || ch == L'ー';
+        })) {
+        return {};
+    }
+    return CommonPhrasePredictionsFor(prefix, maximum_candidates);
+}
+
 std::vector<ConversionCandidate> KanaKanjiConverter::Predict(
     std::wstring_view prefix, std::size_t maximum_candidates) const {
     auto results = PredictDictionary(prefix, maximum_candidates, false);
@@ -4495,7 +4507,7 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Suggest(
         (finalize_romaji ? composer.FinalizedHiragana() : composer.CurrentText()) == reading;
     if (!kana_input && !romaji_input) {
         // Still offer curated common phrase predictions for 2-char hiragana prefixes
-        // (e.g., あり -> ありがとうございます, よろ -> よろしくお願いします) after ordinary candidates.
+        // (e.g., あり -> ありがとうございます, よろ -> よろしくお願いします) right after #1/#2.
         if (settings_.prediction && reading.size() == 2 &&
             std::ranges::all_of(reading, [](wchar_t ch) {
                 return (ch >= L'ぁ' && ch <= L'ゖ') || ch == L'ー';
@@ -4504,7 +4516,7 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Suggest(
             if (!phrases.empty()) {
                 std::unordered_set<std::wstring> seen_short;
                 for (const auto& candidate : ordinary) seen_short.insert(candidate.text);
-                std::size_t insert_pos = (std::min)(ordinary.size(), std::size_t{4});
+                std::size_t insert_pos = (std::min)(ordinary.size(), std::size_t{2});
                 for (auto& phrase_cand : phrases) {
                     if (seen_short.insert(phrase_cand.text).second) {
                         ordinary.insert(ordinary.begin() + static_cast<std::ptrdiff_t>(insert_pos++),
@@ -4573,7 +4585,7 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Suggest(
             result.push_back(std::move(source[index]));
         }
     };
-    const auto ordinary_head = (std::min)(ordinary.size(), std::size_t{4});
+    const auto ordinary_head = (std::min)(ordinary.size(), phrases.empty() ? std::size_t{4} : std::size_t{2});
     const auto prediction_head = (std::min)(predictions.size(), std::size_t{2});
     take(ordinary, 0, ordinary_head);
     take(predictions, 0, prediction_head);
