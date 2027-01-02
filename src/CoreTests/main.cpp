@@ -469,6 +469,17 @@ int RunRerankerServer(
             return 4;
         }
     }
+    const std::filesystem::path topic_path =
+        neural_reranker_path.parent_path() / L"commonime-topic-embeddings.bin";
+    std::vector<std::byte> topic_embeddings;
+    if (std::filesystem::exists(topic_path)) {
+        topic_embeddings = ReadBinaryFile(topic_path);
+        (void)converter.ResetTopicEmbeddings(std::span<const std::byte>(topic_embeddings));
+        wchar_t topic_buf[32]{};
+        if (GetEnvironmentVariableW(L"COMMONIME_TOPIC_WEIGHT", topic_buf, 32) > 0) {
+            converter.SetTopicWeight(static_cast<float>(_wtof(topic_buf)));
+        }
+    }
     std::string line;
     while (std::getline(std::cin, line)) {
         const std::size_t context_separator = line.find('\t');
@@ -591,6 +602,17 @@ int RunTimingAudit(
             converter.SetTransformerBlendAlpha(static_cast<float>(_wtof(alpha_buf)));
         }
     }
+    const std::filesystem::path topic_path =
+        neural_reranker_path.parent_path() / L"commonime-topic-embeddings.bin";
+    std::vector<std::byte> topic_embeddings;
+    if (std::filesystem::exists(topic_path)) {
+        topic_embeddings = ReadBinaryFile(topic_path);
+        (void)converter.ResetTopicEmbeddings(std::span<const std::byte>(topic_embeddings));
+        wchar_t topic_buf[32]{};
+        if (GetEnvironmentVariableW(L"COMMONIME_TOPIC_WEIGHT", topic_buf, 32) > 0) {
+            converter.SetTopicWeight(static_cast<float>(_wtof(topic_buf)));
+        }
+    }
     std::cout << "load_ms\t" << milliseconds(load_start) << '\n';
     // --verify: every cached result must equal a cold converter's result.
     const auto same = [](const auto& left, const auto& right) {
@@ -685,6 +707,17 @@ int RunSessionServer(
         wchar_t alpha_buf[32]{};
         if (GetEnvironmentVariableW(L"COMMONIME_TRANSFORMER_ALPHA", alpha_buf, 32) > 0) {
             converter.SetTransformerBlendAlpha(static_cast<float>(_wtof(alpha_buf)));
+        }
+    }
+    const std::filesystem::path topic_path =
+        neural_reranker_path.parent_path() / L"commonime-topic-embeddings.bin";
+    std::vector<std::byte> topic_embeddings;
+    if (std::filesystem::exists(topic_path)) {
+        topic_embeddings = ReadBinaryFile(topic_path);
+        (void)converter.ResetTopicEmbeddings(std::span<const std::byte>(topic_embeddings));
+        wchar_t topic_buf[32]{};
+        if (GetEnvironmentVariableW(L"COMMONIME_TOPIC_WEIGHT", topic_buf, 32) > 0) {
+            converter.SetTopicWeight(static_cast<float>(_wtof(topic_buf)));
         }
     }
     std::string line;
@@ -4116,6 +4149,19 @@ int wmain(int argument_count, wchar_t** arguments) {
                 L"real dict: unknown katakana with prolonged mark ハーゾグ監督が",
                 L"ハーゾグ監督が",
                 actual_converter.Convert(L"はーぞぐかんとくが").front().text);
+            const std::filesystem::path topic_path =
+                std::filesystem::path(arguments[1]).parent_path() /
+                L"commonime-topic-embeddings.bin";
+            if (std::filesystem::exists(topic_path)) {
+                const auto topic_bytes = ReadBinaryFile(topic_path);
+                ExpectTrue(
+                    L"topic embeddings load",
+                    actual_converter.ResetTopicEmbeddings(
+                        std::span<const std::byte>(topic_bytes)));
+                ExpectTrue(
+                    L"topic embeddings active",
+                    actual_converter.HasTopicEmbeddings());
+            }
             const std::filesystem::path transformer_path =
                 std::filesystem::path(arguments[1]).parent_path() /
                 L"commonime-transformer-reranker.bin";

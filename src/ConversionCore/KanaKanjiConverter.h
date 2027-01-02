@@ -97,12 +97,15 @@ public:
     bool ResetReranker(std::span<const std::byte> data);
     bool ResetNeuralReranker(std::span<const std::byte> data);
     bool ResetTransformerReranker(std::span<const std::byte> data);
+    bool ResetTopicEmbeddings(std::span<const std::byte> data);
     [[nodiscard]] bool IsReady() const noexcept;
     [[nodiscard]] bool HasLanguageModel() const noexcept;
     [[nodiscard]] bool HasReranker() const noexcept;
     [[nodiscard]] bool HasNeuralReranker() const noexcept;
     [[nodiscard]] bool HasTransformerReranker() const noexcept;
+    [[nodiscard]] bool HasTopicEmbeddings() const noexcept;
     void SetTransformerBlendAlpha(float alpha) noexcept;
+    void SetTopicWeight(float weight) noexcept;
     [[nodiscard]] bool HasConnectionCosts() const noexcept;
     // Last phrase, excluding surrounding punctuation. Used by both TSF and suggestions.
     [[nodiscard]] static std::wstring_view SuggestionReading(std::wstring_view reading) noexcept;
@@ -284,6 +287,9 @@ private:
     const UserDictionary* user_dictionary_ = nullptr;
     TransformerReranker transformer_reranker_;
     float transformer_blend_override_ = -1.0F;
+    struct TopicEmbeddingTable;
+    std::shared_ptr<TopicEmbeddingTable> topic_embeddings_;
+    float topic_weight_ = 600.0F;
     mutable std::mutex cache_mutex_;
     mutable std::unordered_map<std::wstring, std::vector<DictionaryCandidate>>
         lookup_cache_;

@@ -8,9 +8,11 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <cwctype>
 #include <ctime>
+#include <fstream>
 #include <limits>
 #include <iterator>
 #include <optional>
@@ -2571,6 +2573,170 @@ bool KanaKanjiConverter::HasTransformerReranker() const noexcept {
     return transformer_reranker_.IsReady();
 }
 
+struct KanaKanjiConverter::TopicEmbeddingTable final {
+    static constexpr std::size_t kDim = 32;
+
+    struct TopicContext final {
+        std::array<float, kDim> sum{};
+        std::vector<std::uint32_t> source_ids;
+        int count = 0;
+        int from_preceding = 0;
+    };
+
+    std::uint32_t vocab_size = 0;
+    std::vector<std::byte> storage;
+    const std::uint32_t* offsets = nullptr;
+    const wchar_t* pool = nullptr;
+    const std::int8_t* embeddings = nullptr;
+
+    [[nodiscard]] bool Ready() const noexcept {
+        return vocab_size > 0 && offsets != nullptr && pool != nullptr && embeddings != nullptr;
+    }
+
+    [[nodiscard]] std::wstring_view WordAt(std::uint32_t id) const noexcept {
+        const std::uint32_t start = offsets[id];
+        const std::uint32_t end = offsets[id + 1];
+        return std::wstring_view(pool + start, end - start);
+    }
+
+    [[nodiscard]] const std::int8_t* VecAt(std::uint32_t id) const noexcept {
+        return embeddings + static_cast<std::size_t>(id) * kDim;
+    }
+
+    [[nodiscard]] std::optional<std::uint32_t> FindWord(std::wstring_view word) const noexcept {
+        if (!Ready() || word.empty()) return std::nullopt;
+        std::uint32_t lo = 0;
+        std::uint32_t hi = vocab_size;
+        while (lo < hi) {
+            const std::uint32_t mid = lo + (hi - lo) / 2;
+            const int cmp = WordAt(mid).compare(word);
+            if (cmp == 0) return mid;
+            if (cmp < 0) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        return std::nullopt;
+    }
+
+    [[nodiscard]] TopicContext ExtractContext(
+        std::wstring_view preceding_context,
+        std::wstring_view pass1_text) const {
+        TopicContext ctx;
+        if (!Ready()) return ctx;
+        auto scan = [&](std::wstring_view text, bool is_preceding) {
+            std::size_t i = 0;
+            while (i < text.size()) {
+                std::size_t best_len = 0;
+                std::uint32_t best_id = 0;
+                const std::size_t max_len =
+                    (std::min)(static_cast<std::size_t>(12), text.size() - i);
+                for (std::size_t len = max_len; len >= 1; --len) {
+                    if (auto id = FindWord(text.substr(i, len)); id.has_value()) {
+                        best_len = len;
+                        best_id = *id;
+                        break;
+                    }
+                }
+                if (best_len > 0) {
+                    if (std::ranges::find(ctx.source_ids, best_id) == ctx.source_ids.end()) {
+                        ctx.source_ids.push_back(best_id);
+                        const std::int8_t* v = VecAt(best_id);
+                        const float scale = is_preceding ? 1.25f : 1.0f;
+                        for (std::size_t d = 0; d < kDim; ++d) {
+                            ctx.sum[d] += static_cast<float>(v[d]) * (scale / 127.0f);
+                        }
+                        ++ctx.count;
+                        if (is_preceding) ++ctx.from_preceding;
+                    }
+                    i += best_len;
+                } else {
+                    ++i;
+                }
+            }
+        };
+        if (!preceding_context.empty()) {
+            const std::size_t tail =
+                (std::min)(preceding_context.size(), static_cast<std::size_t>(80));
+            scan(preceding_context.substr(preceding_context.size() - tail), true);
+        }
+        if (!pass1_text.empty()) {
+            scan(pass1_text, false);
+        }
+        return ctx;
+    }
+
+    [[nodiscard]] std::int64_t CostAdjustment(
+        const TopicContext& ctx, std::wstring_view word, float weight) const noexcept {
+        if (!Ready() || ctx.count == 0 || weight <= 0.0F) return 0;
+        const auto id_opt = FindWord(word);
+        if (!id_opt.has_value()) return 0;
+        const std::uint32_t id = *id_opt;
+        const bool in_src = std::ranges::find(ctx.source_ids, id) != ctx.source_ids.end();
+        if (ctx.count - (in_src ? 1 : 0) <= 0) return 0;
+
+        const std::int8_t* v = VecAt(id);
+        float dot = 0.0F;
+        float norm_sq = 0.0F;
+        for (std::size_t d = 0; d < kDim; ++d) {
+            const float vd = static_cast<float>(v[d]) / 127.0F;
+            const float od = ctx.sum[d] - (in_src ? vd : 0.0F);
+            dot += od * vd;
+            norm_sq += od * od;
+        }
+        if (norm_sq < 1e-6F) return 0;
+        const float sim = (std::clamp)(dot / std::sqrt(norm_sq), -0.30F, 0.85F);
+        return -static_cast<std::int64_t>(std::llround(sim * weight));
+    }
+};
+
+bool KanaKanjiConverter::ResetTopicEmbeddings(std::span<const std::byte> data) {
+    topic_embeddings_.reset();
+    ClearCaches();
+    constexpr std::size_t kHeaderBytes = 8 + 16;
+    if (data.size() < kHeaderBytes || std::memcmp(data.data(), "CMTE0001", 8) != 0) {
+        return false;
+    }
+    std::uint32_t header[4]{};
+    std::memcpy(header, data.data() + 8, sizeof(header));
+    if (header[0] != 1 || header[1] == 0 || header[2] != TopicEmbeddingTable::kDim) {
+        return false;
+    }
+    const std::size_t vocab = header[1];
+    const std::size_t offsets_bytes = (vocab + 1) * sizeof(std::uint32_t);
+    if (data.size() < kHeaderBytes + offsets_bytes) {
+        return false;
+    }
+    const auto* offsets =
+        reinterpret_cast<const std::uint32_t*>(data.data() + kHeaderBytes);
+    const std::size_t pool_chars = offsets[vocab];
+    const std::size_t pool_bytes = pool_chars * sizeof(wchar_t);
+    const std::size_t emb_bytes = vocab * TopicEmbeddingTable::kDim;
+    if (data.size() < kHeaderBytes + offsets_bytes + pool_bytes + emb_bytes) {
+        return false;
+    }
+    auto table = std::make_shared<TopicEmbeddingTable>();
+    table->storage.assign(data.begin(), data.end());
+    const std::byte* base = table->storage.data();
+    table->vocab_size = header[1];
+    table->offsets = reinterpret_cast<const std::uint32_t*>(base + kHeaderBytes);
+    table->pool = reinterpret_cast<const wchar_t*>(base + kHeaderBytes + offsets_bytes);
+    table->embeddings = reinterpret_cast<const std::int8_t*>(
+        base + kHeaderBytes + offsets_bytes + pool_bytes);
+    topic_embeddings_ = std::move(table);
+    return true;
+}
+
+bool KanaKanjiConverter::HasTopicEmbeddings() const noexcept {
+    return topic_embeddings_ != nullptr && topic_embeddings_->Ready();
+}
+
+void KanaKanjiConverter::SetTopicWeight(float weight) noexcept {
+    topic_weight_ = weight;
+    ClearCaches();
+}
+
 void KanaKanjiConverter::SetTransformerBlendAlpha(float alpha) noexcept {
     transformer_blend_override_ = alpha;
     ClearCaches();
@@ -2894,6 +3060,12 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
     const bool continues_context = ContinuesContext(preceding_context);
 
     const auto exact_entries = Lookup(reading);
+    const bool topic_enabled = HasTopicEmbeddings() && topic_weight_ > 0.0F;
+    const bool use_exact_topic =
+        topic_enabled && !preceding_context.empty() && !exact_entries.empty();
+    const TopicEmbeddingTable::TopicContext exact_topic_ctx =
+        use_exact_topic ? topic_embeddings_->ExtractContext(preceding_context, {})
+                        : TopicEmbeddingTable::TopicContext{};
     for (std::size_t entry_index = 0; entry_index < exact_entries.size(); ++entry_index) {
         const DictionaryCandidate& candidate = exact_entries[entry_index];
         const std::int64_t connection =
@@ -2905,8 +3077,13 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
         // can be absent from the tokenized corpus, so absence alone must not
         // demote an exact dictionary entry against a segmented homophone.
         const std::int64_t frequency_baseline = HasLanguageModel() ? kUnknownUnigramAdjustment : 0;
+        const std::int64_t exact_topic_cost =
+            (use_exact_topic && exact_topic_ctx.from_preceding >= 1 && IsContentPos(candidate.pos))
+                ? topic_embeddings_->CostAdjustment(exact_topic_ctx, candidate.text, topic_weight_)
+                : 0;
         const std::int64_t language_model = LanguageModelAdjustment(
-            context_seed.previous_two, context_seed.previous, candidate.text) - frequency_baseline;
+            context_seed.previous_two, context_seed.previous, candidate.text) -
+            frequency_baseline + exact_topic_cost;
         const std::int64_t semantic =
             ObjectVerbAffinity(context_seed.object, candidate.text);
         const std::int64_t structure = -ExactMatchBonus(reading.size());
@@ -2969,13 +3146,25 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
             : BeamWidthForLength(reading.size());
         const std::size_t ordinary_candidate_limit =
             CandidateLimitForLength(reading.size());
+        const bool may_run_pass2 =
+            topic_enabled && (reading.size() >= 8 || !preceding_context.empty());
+        // Cache Pass-1 span lookups so Pass-2 skips all dictionary binary searches.
+        std::vector<std::vector<DictionaryCandidate>> cached_spans;
+        std::vector<bool> span_cached;
+        if (may_run_pass2) {
+            const std::size_t slots = reading.size() * kMaximumSegmentLength;
+            cached_spans.resize(slots);
+            span_cached.assign(slots, false);
+        }
+        const auto run_beam = [&](const TopicEmbeddingTable::TopicContext* topic_ctx,
+                                  bool use_cache) -> std::vector<Path> {
         std::vector<std::vector<Path>> beams(reading.size() + 1);
         // Typing extends the previous reading, so the beams before the shared
         // prefix's end are already known. Positions [0, reused) are copied from
         // the cached search; only expansions ending at or after `reused` run.
         // The result is identical to searching from the start.
         std::size_t reused = 0;
-        {
+        if (use_cache) {
             const std::scoped_lock lock(cache_mutex_);
             const BeamCacheEntry* best = nullptr;
             for (const auto& entry : beam_cache_) {
@@ -3017,50 +3206,62 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
             const std::size_t last = (std::min)(reading.size(), position + kMaximumSegmentLength);
             for (std::size_t end = (std::max)(position + 1, reused); end <= last; ++end) {
                 const std::wstring_view span_reading = reading.substr(position, end - position);
-                auto entries = Lookup(span_reading);
-                if (entries.empty()) {
-                    if (ShouldSynthesizeNumericSpan(reading, position, end)) {
-                        DictionaryCandidate numeral{
-                            std::wstring(span_reading), 1000, 0, kPosNoun, 0, 0,
-                            kNoContext, kNoContext};
-                        for (const DictionaryCandidate& sample : Lookup(L"いち")) {
-                            if (sample.text == L"一") {
-                                numeral.pos = sample.pos;
-                                numeral.morphology = sample.morphology;
-                                numeral.forms = sample.forms;
-                                numeral.left_context = sample.left_context;
-                                numeral.right_context = sample.right_context;
-                                break;
+                const std::size_t span_slot =
+                    position * kMaximumSegmentLength + (end - position - 1);
+                std::vector<DictionaryCandidate> local_entries;
+                const std::vector<DictionaryCandidate>* entries_ptr = nullptr;
+                if (may_run_pass2 && span_cached[span_slot]) {
+                    entries_ptr = &cached_spans[span_slot];
+                } else {
+                    auto& entries = may_run_pass2 ? cached_spans[span_slot] : local_entries;
+                    entries = Lookup(span_reading);
+                    if (entries.empty()) {
+                        if (ShouldSynthesizeNumericSpan(reading, position, end)) {
+                            DictionaryCandidate numeral{
+                                std::wstring(span_reading), 1000, 0, kPosNoun, 0, 0,
+                                kNoContext, kNoContext};
+                            for (const DictionaryCandidate& sample : Lookup(L"いち")) {
+                                if (sample.text == L"一") {
+                                    numeral.pos = sample.pos;
+                                    numeral.morphology = sample.morphology;
+                                    numeral.forms = sample.forms;
+                                    numeral.left_context = sample.left_context;
+                                    numeral.right_context = sample.right_context;
+                                    break;
+                                }
                             }
+                            entries.push_back(std::move(numeral));
+                        } else if (end - position == 1 &&
+                                   IsNumericSuffixSymbol(span_reading.front())) {
+                            entries.push_back(
+                                {std::wstring(span_reading), 1500, 0, kPosSuffix, 0, 0,
+                                 kNoContext, kNoContext});
+                        } else if (end - position == 1 &&
+                                   IsPassThroughNumericSymbol(span_reading.front())) {
+                            entries.push_back(
+                                {std::wstring(span_reading), 2000, 0, kPosSymbol, 0, 0,
+                                 kNoContext, kNoContext});
+                        } else if (ShouldSynthesizeUnknownKatakana(span_reading)) {
+                            const std::int32_t synth_cost =
+                                7500 + static_cast<std::int32_t>(span_reading.size() - 3) * 4000;
+                            entries.push_back(
+                                {RomajiComposer::ToKatakana(span_reading), synth_cost, 0, kPosNoun, 0, 0,
+                                 kNoContext, kNoContext});
                         }
-                        entries.push_back(std::move(numeral));
-                    } else if (end - position == 1 &&
-                               IsNumericSuffixSymbol(span_reading.front())) {
-                        entries.push_back(
-                            {std::wstring(span_reading), 1500, 0, kPosSuffix, 0, 0,
-                             kNoContext, kNoContext});
-                    } else if (end - position == 1 &&
-                               IsPassThroughNumericSymbol(span_reading.front())) {
-                        entries.push_back(
-                            {std::wstring(span_reading), 2000, 0, kPosSymbol, 0, 0,
-                             kNoContext, kNoContext});
-                    } else if (ShouldSynthesizeUnknownKatakana(span_reading)) {
-                        const std::int32_t synth_cost =
-                            7500 + static_cast<std::int32_t>(span_reading.size() - 3) * 4000;
-                        entries.push_back(
-                            {RomajiComposer::ToKatakana(span_reading), synth_cost, 0, kPosNoun, 0, 0,
-                             kNoContext, kNoContext});
                     }
-                }
-                if (IsNumericRangeProlongedMark(reading, position, end)) {
-                    entries.insert(
-                        entries.begin(),
-                        {L"～", -2000, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
-                    if (std::ranges::find(entries, L"ー", &DictionaryCandidate::text) == entries.end()) {
-                        entries.push_back(
-                            {L"ー", 2500, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
+                    if (IsNumericRangeProlongedMark(reading, position, end)) {
+                        entries.insert(
+                            entries.begin(),
+                            {L"～", -2000, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
+                        if (std::ranges::find(entries, L"ー", &DictionaryCandidate::text) == entries.end()) {
+                            entries.push_back(
+                                {L"ー", 2500, 0, kPosSuffix, 0, 0, kNoContext, kNoContext});
+                        }
                     }
+                    if (may_run_pass2) span_cached[span_slot] = true;
+                    entries_ptr = &entries;
                 }
+                const auto& entries = *entries_ptr;
                 const bool has_numeral_beam = position > 0 && (end - position) <= 3 &&
                     std::ranges::any_of(beams[position], [](const Path& p) {
                         return Detail(p.last_morphology) == kDetailNumeral;
@@ -3069,6 +3270,16 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
                 const std::size_t entry_count = (std::min)(
                     entries.size(),
                     has_numeral_beam ? (std::max)(base_limit, std::size_t{32}) : base_limit);
+                std::array<std::int64_t, 64> entry_topic_costs{};
+                if (topic_ctx != nullptr) {
+                    const std::size_t limit = (std::min)(entry_count, entry_topic_costs.size());
+                    for (std::size_t i = 0; i < limit; ++i) {
+                        if (IsContentPos(entries[i].pos)) {
+                            entry_topic_costs[i] = topic_embeddings_->CostAdjustment(
+                                *topic_ctx, entries[i].text, topic_weight_);
+                        }
+                    }
+                }
                 for (const Path& path : beams[position]) {
                     const bool allow_mid_prefix =
                         path.last_pos == kPosParticle && !path.text.empty() &&
@@ -3134,13 +3345,18 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
                                  : 0);
                         const std::int64_t semantic_cost =
                             ObjectVerbAffinity(path.object, entry.text);
+                        const std::int64_t topic_cost =
+                            (topic_ctx != nullptr && index < entry_topic_costs.size())
+                                ? entry_topic_costs[index]
+                                : 0;
                         const std::int64_t language_model_cost =
                             LanguageModelAdjustment(
                                 path.previous_two_token,
                                 path.previous_token,
                                 entry.text,
                                 path.previous_three_token,
-                                path.previous_four_token);
+                                path.previous_four_token) +
+                            topic_cost;
                         const std::int64_t structure_cost =
                             penalty + ContentLengthBonus(entry.pos, end - position);
                         Path next = path;
@@ -3235,7 +3451,7 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
                 }
             }
         }
-        {
+        if (use_cache) {
             auto entry = std::make_shared<BeamCacheEntry>();
             entry->reading = std::wstring(reading);
             entry->context = std::wstring(preceding_context);
@@ -3260,7 +3476,18 @@ std::vector<ConversionCandidate> KanaKanjiConverter::Convert(
             path.score = HasReranker() ? RerankerScore(path.features) : path.raw_score;
         }
         Prune(beams.back(), beam_width, true);
-        for (const Path& path : beams.back()) {
+        return std::move(beams.back());
+        };
+
+        std::vector<Path> final_paths = run_beam(nullptr, true);
+        if (may_run_pass2 && !final_paths.empty()) {
+            const auto topic_ctx =
+                topic_embeddings_->ExtractContext(preceding_context, final_paths.front().text);
+            if (topic_ctx.count >= 2 || topic_ctx.from_preceding >= 1) {
+                final_paths = run_beam(&topic_ctx, false);
+            }
+        }
+        for (const Path& path : final_paths) {
             if (path.segment_count > 1) {
                 ConversionCandidate converted{
                     path.text,

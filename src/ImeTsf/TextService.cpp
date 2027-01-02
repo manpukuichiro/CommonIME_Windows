@@ -497,6 +497,7 @@ TextService::TextService()
     converter_.ResetReranker(EmbeddedResource(IDR_RERANKER_MODEL));
     converter_.ResetNeuralReranker(EmbeddedResource(IDR_NEURAL_RERANKER_MODEL));
     converter_.ResetTransformerReranker(EmbeddedResource(IDR_TRANSFORMER_RERANKER_MODEL));
+    converter_.ResetTopicEmbeddings(EmbeddedResource(IDR_TOPIC_EMBEDDINGS));
     converter_.SetUserDictionary(&user_dictionary_);
 }
 

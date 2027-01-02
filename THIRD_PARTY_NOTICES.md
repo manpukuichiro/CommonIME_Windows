@@ -113,3 +113,11 @@ https://creativecommons.org/publicdomain/zero/1.0/
 https://huggingface.co/llm-jp/llm-jp-3-1.8b
 
 Apache License, Version 2.0（https://www.apache.org/licenses/LICENSE-2.0）のもとで公開されています。
+
+## トピック埋め込みモデル（`assets/commonime-topic-embeddings.bin`）
+
+同梱の軽量トピック埋め込み（32次元 int8、26,000 語、`CMTE v1`）は、以下のオープンコーパスの共起統計（PPMI + SVD）から生成しています。元の本文は同梱しません。
+
+- **Wikipedia 日本語版（2026-10-01）**: Creative Commons Attribution-ShareAlike 4.0（CC BY-SA 4.0）
+- **SNOW T15 / T23（やさしい日本語コーパス）**: 長岡技術科学大学自然言語処理研究室、Creative Commons Attribution 4.0（CC BY 4.0）
+- **青空文庫（パブリックドメイン作品）**: Public Domain
